@@ -1,11 +1,44 @@
 # Supplemental Framework for VTOL Vehicle: features and hooks
 
-Build 03n (2026-12-18). RimWorld 1.7. packageId `potemkinvillager.vtolsupplemental`.
+Build 05h (2026-12-21). RimWorld 1.7. packageId `potemkinvillager.vtolsupplemental`.
 
-This reference lists every mechanic the framework holds (113 in all, 111 ported and running, 2 listed but not ported) and every hook an aircraft mod uses to switch them on: the def extensions, comps, def types and XML classes, with their fields and defaults. It was generated from the 03n defs and source.
+This reference lists every mechanic the framework holds (130 in all, 128 ported and running, 2 listed but not ported) and every hook an aircraft mod uses to switch them on: the def extensions, comps, def types and XML classes, with their fields and defaults. It was generated from the 05h defs and source.
+
+## 0. What's new since 03n
+
+Builds 03o to 05h (2026-12-19 to 2026-12-21). All untested in game unless noted.
+
+**Mod compatibility and build costs**
+- **RimThunder:** its active protection no longer shoots down our bombs, bomblets and cannon rounds (rockets and missiles stay interceptable). Its cargo trucks refuse our aircraft, and the C-130/C-295 bay refuses a tractor with a trailer hitched.
+- **RimThunder or Engine Industries engines** replace VVE engine blocks in every aircraft's build cost (turbofan for the Harrier and A-10, turbojet for the rest, 4 on the C-130). Without VVE, RimThunder fuel tanks, transmissions and tyres join the cost in the numbers VVE car parts would be.
+- **Cost balance:** +20% steel on the A-10, Su-25, Harrier, Hind and Mongoose; advanced components on the Mongoose (4) and Hind (6); the Harrier with VVE takes 700 steel and a light set of car parts.
+- **Shared bombs under Combat Extended:** one Mk. 82 item for the A-10 and Harrier, one FAB-250 for the Su-25 (old items convert on load).
+- **Gas counts as an attack:** chlorine and phosgene oxime on another faction's people angers them like any harm, from the sprayer (C-130/C-295) and the Harrier's chlorine Mk 84 (patched from VSF, the Harrier unchanged).
+- **Geneva Checklist** support was built and then shelved (kept outside the mod until Geneva reaches 1.7).
+
+**Research**
+- Every aircraft project now sits on its own **Aircraft Industries** tab (section 4), behind a new **Powered Flight** root. The Griffon moved to Light Helicopters. With VVE the tab is hidden and everything unlocks from Aerial Vehicles.
+
+**Helicopter weapons and survival** (built for the Ka-52 and AH-64, all opt-in from defs; some also given to the Hind and Mongoose)
+- **Targeting displays** in the A-10's style for guns, rockets and missiles, from one sight point on the nose, with firing-arc wedges and missile marks that stay on the target until impact. Hind and Mongoose turrets have them.
+- **Multi-target (Longbow) missiles:** the game pauses for the player to pick up to 4 targets inside the turret's arc; drifted targets get a replacement at launch. A **fire-mode button** cycles turret modes.
+- **Beam-riding missiles**, **pylon stores** drawn on the airframe (staged as they fire), **dual-feed cannons**, **cannon shell blast**, missile-style **rocket trails**, and guided missiles that strike a vehicle's hull edge with internal damage and a capped Combat Extended penetration.
+- **Ejection seats** (automatic and manual), with parachutes, a shock condition and a chance of a limb injury.
+- **Attack orders out of reach:** any VTOL aircraft flies into range, or turns into the arc, for a hand-picked target. Aircraft with no auto-targeting no longer turn on their own. Missile turrets that steer last hold one target.
+- **Helicopter rules of engagement:** a switch that lets chosen guns also finish off downed enemies and scaria animals.
+- **Losses in the air:** 30% of those aboard die outright, the rest take crash injuries; emptying a crewless aircraft that blows up no longer errors.
+
+**Fixed-wing and transport**
+- Group boarding for every fixed-wing aircraft, a scaled bomb-run preview for large aircraft, and a safer landing approach (entry point and alignment before final).
+- A **wide vehicle airlift** setting lets the C-130 and C-295 load vehicles 3 cells wide.
+- Rescue hoist **hot keys** (unassigned by default), set in the mod settings with a conflict warning.
+
+**Fixes and quality of life**
+- Hits and armour mechanics are always on. Startup warnings from VTOL Vehicle and two RimThunder packs are silenced. A vanilla raider job loop under parked aircraft is fixed. Several red load errors from 03y to 04g are fixed.
 
 ## Contents
 
+0. What's new since 03n
 1. How an aircraft opts in
 2. Takeover of older mods
 3. Mod settings
@@ -53,23 +86,29 @@ The A-10 & Su-25, Harrier and Prowler fly on their own copies of the flight code
 - **Takeover switches.** One switch per mechanic decides whether older mods use the framework's copy. Restart to apply.
 - **World range rings.** Shown or hidden.
 - **Aircraft research.** Handled by the `VSF_NoVVEResearch` mechanic, so the same takeover switch turns it off.
+- **Wide vehicle airlift.** Off by default. When on, the C-130 and C-295 take vehicles up to 3 cells wide (length and mass limits unchanged).
+- **Rescue hoist hot keys.** Lift and lower, unassigned by default; assigning a key already in use asks whether to share it, move it or cancel.
+- **Always on.** The hits and armour mechanics have no switch.
 
 ## 4. Aircraft research
 
-Without Vanilla Vehicles Expanded, the framework sets the cost, prerequisites, bench and place of each aircraft research project that a loaded mod uses. Projects no loaded mod needs stay hidden. With VVE there are no aircraft projects: everything unlocks from Aerial Vehicles.
+Without Vanilla Vehicles Expanded, the framework sets the cost, prerequisites, bench and place of each aircraft research project that a loaded mod uses, and puts them all on their own research tab, **Aircraft Industries** (`VSF_AircraftIndustries`). Helicopters sit in the top lane and fixed-wing aircraft in the lane below; empty places close up. Projects no loaded mod needs stay hidden, and the tab is removed when none is in use. With VVE there are no aircraft projects: everything unlocks from Aerial Vehicles.
 
-| Research | Label | Cost | Place |
-|---|---|---|---|
-| VSF_LightHelicopters | light helicopters | 2000, no hi-tech bench | Directly above Microelectronics. |
-| VSF_TransportHelicopters | transport helicopters | 3000, hi-tech bench | Above Light Helicopters. Needs Light Helicopters when both are used. |
-| TA_LightTransportAircraft | light transport aircraft | 1500 | Directly below Microelectronics. |
-| Hercules_TransportAircraft | transport aircraft | 2500 | Below Light Transport. Needs Light Transport when both are used. |
-| Prowler_JetAircraft | jet aircraft | 4000, hi-tech bench | New column right of Recon Armour, level with it. Needs Fabrication and Autocannon Turret. |
-| Mongoose_Helicopters | combat helicopters | 3000, hi-tech bench | Level with Archogenetics. Needs Fabrication and Autocannon Turret. |
+| Research | Label | Cost | Prerequisites | Place on the tab |
+|---|---|---|---|---|
+| VSF_PoweredFlight | powered flight | 1000 | Biofuel Refining | Column 0, between the lanes. Leads to the first project of each lane. |
+| VSF_LightHelicopters | light helicopters | 2000 | Microelectronics | Helicopter lane, first. Griffon. |
+| VSF_TransportHelicopters | transport helicopters | 3000, hi-tech bench | Microelectronics (and Light Helicopters when both are used) | Helicopter lane, second. Chinook, Caracal. |
+| Mongoose_Helicopters | combat helicopters | 3000, hi-tech bench | Fabrication, Autocannon Turret | Helicopter lane, third. |
+| TA_LightTransportAircraft | light transport aircraft | 1500 | Microelectronics | Fixed-wing lane, first. |
+| Hercules_TransportAircraft | transport aircraft | 2500 | Microelectronics (and Light Transport when both are used) | Fixed-wing lane, second. C-130, C-295. |
+| Prowler_JetAircraft | jet aircraft | 4000, hi-tech bench | Fabrication, Autocannon Turret | Fixed-wing lane, third. |
+
+Saves from older builds get Light Helicopters if Transport Helicopters was finished, and Powered Flight if any tab project was.
 
 **Hooks:**
-- **`VTOLSupplemental.AircraftResearchDef`** (`Defs/Research/VSF_AircraftResearch.xml`): one per project. Fields: research, order, label, description, baseCost, techLevel, prerequisites, prerequisitesWithVVE, requiredResearchBuilding, layout, stack/side, stackOn, below, rightOf, levelWith, chainAfter, foldWithVVE, retarget/retargetFrom.
-- **`VTOLSupplemental.ResearchGateDef`**: gates buildings on "any one of" several projects. `VSF_Gate_Runway` covers beacons, take-off points and parking spots (Light Transport, Transport Aircraft or Jet Aircraft). `VSF_Gate_CargoNet` covers the cargo net (Transport Helicopters). With VVE both need Aerial Vehicles. When no gating project is loaded, the parts are hidden.
+- **`VTOLSupplemental.AircraftResearchDef`** (`Defs/Research/VSF_AircraftResearch.xml`): one per project. Fields: research, order, label, description, baseCost, techLevel, prerequisites, prerequisitesWithVVE, requiredResearchBuilding, layout (`tab`; the older stack/side layout is still supported), tab, lane, column, root, chainAfter, foldWithVVE, retarget/retargetFrom.
+- **`VTOLSupplemental.ResearchGateDef`**: gates buildings on "any one of" several projects. `VSF_Gate_Runway` covers beacons, take-off points and parking spots (Light Transport, Transport Aircraft or Jet Aircraft). `VSF_Gate_CargoNet` covers the cargo net (Light or Transport Helicopters). With VVE both need Aerial Vehicles. When no gating project is loaded, the parts are hidden.
 - **A new aircraft** names one of these projects in its blueprint's research prerequisites, and the node appears.
 
 ## 5. Features by group
@@ -121,6 +160,7 @@ Each entry gives the mechanic's name, what it does, its scope (Helicopters, Jets
 - **take-off block** (`VSF_TakeOffBlock`). No take-off with every engine or the cockpit wrecked, or too little engine power, until repaired. Scope: Both. Source: Transport Helicopters. Takes over: Transport Helicopters.
 - **no flight without cockpit** (`VSF_NoFlightWithoutCockpit`). A destroyed cockpit grounds the aircraft. Scope: Both. Source: Transport Helicopters. Takes over: Transport Helicopters.
 - **armour fuel penalty** (`VSF_ArmourFuelPenalty`). Armour upgrades burn more fuel. Scope: Both. Source: Transport Helicopters, A-10. Takes over: Transport Helicopters.
+- **ejection seats** (`VSF_EjectionSeats`). Opt-in (EjectionSeatsExtension on the vehicle def). In flight only: the seats fire on their own when the aircraft is destroyed or goes down with its pilot lost, or by hand with the Eject button, after which it goes down. The blades are blown off first; the crew land a few cells away, downed for a while and lightly hurt. Scope: Both. Source: Ka-52.
 
 ### Ground loading and rearm
 
@@ -143,13 +183,22 @@ Each entry gives the mechanic's name, what it does, its scope (Helicopters, Jets
 - **airborne roof** (`VSF_AirborneRoof`). Weapons fire from over a roof. Scope: Both. Source: Transport Helicopters. Takes over: Transport Helicopters.
 - **smoking rockets** (`VSF_SmokingRockets`). Smoke trail, flare and flash on rockets. Scope: Both. Source: Transport Helicopters. Takes over: Hind, Mongoose.
 - **guided missile** (`VSF_GuidedMissile`). Generic guided missile projectile with a direct hit and a warhead. Scope: Both. Source: Hind. Takes over: Hind, Mongoose.
+- **beam-riding missile** (`VSF_BeamRiding`). Opt-in (Projectile_BeamRidingMissile with a BeamRidingExtension). A guided missile that homes only while the gunner holds the beam: in the seat and conscious, the target in sight, the launcher not switched to another target. Once the beam is lost it flies straight on and lands wide. Scope: Both. Source: Ka-52.
+- **pylon stores** (`VSF_PylonStores`). Opt-in (PylonStoresTurret with a PylonStoresExtension on its turret def). Missile racks and rocket pods drawn as one texture under the airframe at its heading, swapped with the turrets an upgrade fits. Racks with a firing order and staged textures show each missile leaving: every drawn slot has its own launch point and goes from the rack when its missile fires. Scope: Both. Source: Ka-52.
+- **dual-feed gun** (`VSF_DualFeed`). Opt-in (DualFeedTurret with a DualFeedExtension on its turret def). Each fire mode fires its own round (armour-piercing or high-explosive). Without Combat Extended; under CE the ammo menu picks the round. Scope: Both. Source: Ka-52.
 - **cluster bomb** (`VSF_ClusterBomb`). Standby option for jets on the framework's flight code: a bomb def with thingClass VTOLSupplemental.Weapons.Projectile_ClusterBomb and a ClusterBombExtension opens where it would burst and scatters its bomblets over an oval down its line of flight; the run preview follows the oval. The A-10 & Su-25 keep their own copy. Scope: Both. Source: A-10.
 - **door gun turret** (`VSF_DoorGunTurret`). Side gun drawn behind the door frame, shown through the window. Scope: Helicopters. Source: Transport Helicopters. Takes over: Transport Helicopters.
 - **burst pause on gizmo** (`VSF_BurstPauseOnGizmo`). The turret button shows the pause between bursts. Scope: Both. Source: Hind. Takes over: Hind, Mongoose.
 - **turret queue save fix** (`VSF_TurretQueueSaveFix`). Saving no longer fails on a queued turret target. Scope: Both. Source: Transport Helicopters. Takes over: Transport Helicopters.
 - **no auto targeting** (`VSF_NoAutoTargeting`). Turret kinds that never auto-target. Scope: Both. Source: Transport Helicopters. Takes over: Transport Helicopters.
+- **Longbow multi-target** (`VSF_LongbowRipple`). Opt-in (LongbowRippleExtension on a guided-missile turret def). In the multi-target fire mode the gunner picks one target; the radar adds up to a few more hostiles close to it and the burst sends one fire-and-forget missile at each in turn. When the gunner picks the first target by hand, the game pauses for the gunner to pick a target for each other missile. Scope: Both. Source: AH-64.
+- **targeting display** (`VSF_TargetingDisplay`). Opt-in (TargetingDisplayExtension on a turret def). A-10 style target marks for helicopter guns, rocket pods and guided missiles: the weapon's arc or range rings and the turn to face the target while picking one, then the line of fire, spread or scatter, the burst's walk or one pip per rocket, numbered missile paths and lock brackets. Also given to the Hind's and Mongoose's weapons when those mods are loaded (Patches/VSF_TargetingDisplay.xml). On aircraft in flight only the line of fire or missile paths are added; the air-target marks stay as they are. 04r: every line starts at the aircraft's sight (TargetingSightExtension on the vehicle def), missile numbers sit only under the targets, and the locked marks show only for targets the player picked. Scope: Both. Source: AH-64.
+- **fire mode button** (`VSF_FireModeButton`). Opt-in (FireModeButtonExtension on a turret def). A button of its own that switches the weapon between its fire modes and shows the mode it is in. Scope: Both. Source: AH-64.
 - **half damage to corpses** (`VSF_CorpseDamage`). Every hit an aircraft with CorpseDamageExtension is the instigator of (cannon, bombs and blasts, cluster bomblets, rockets, CE fragments) deals factor (0.5) of its damage to corpses. Same aircraft as before: the A-10, Su-25 and Harrier. Scope: Both. Source: A-10 & Su-25, Harrier (17 Dec.). Takes over: A-10 & Su-25, Harrier.
-- **burst sweep** (`VSF_BurstSweep`). Vanilla only: a shell def with BurstSweepExtension walks its aim point by sweepCells through each burst, side to side or along the line of fire. Same guns as before: the Mongoose 20 mm and the Hind 30 mm. Scope: Helicopters. Source: Mongoose, Hind (17 Dec.). Takes over: Mongoose, Hind.
+- **burst sweep** (`VSF_BurstSweep`). Vanilla only: a shell def with BurstSweepExtension walks its aim point by sweepCells through each burst, side to side or along the line of fire. Same guns as before: the Mongoose 20 mm and the Hind 30 mm. 04r: under Combat Extended a BurstSweepExtension on the turret def walks the burst the same way (each shot aimed at its own cell); the Attack Helicopters cannons use it. Scope: Helicopters. Source: Mongoose, Hind (17 Dec.). Takes over: Mongoose, Hind.
+- **shared Mk. 82 bombs** (`VSF_SharedMk82`). Under Combat Extended, one Mk. 82 HE item (the framework's) loads on every aircraft that carries Mk. 82s: the A-10 and the Harrier no longer need their own. Old bombs in stock, inventories and magazines turn into it, and the old recipes are hidden. Without CE they load steel and share already. Scope: Jets. Source: A-10 & Su-25, Harrier.
+- **shared FAB-250 bombs** (`VSF_SharedFAB250`). Under Combat Extended, one FAB-250 item (the framework's) loads on every aircraft that carries FAB-250s: the Su-25 and the Tu-16. Old Su-25 bombs in stock, inventories and magazines turn into it, and the old recipe is hidden. Without CE they load steel and share already. Scope: Jets. Source: A-10 & Su-25, Strategic Bombers.
+- **gas counts as an attack** (`VSF_GasAttacks`). Chlorine or phosgene oxime reaching another faction's people counts as an attack by the aircraft that used it, as any other harm does: neutral and friendly factions turn hostile and groups react. Covers the sprayer (the C-130 and C-295 with VSF loaded) and the Harrier's chlorine Mk 84 bombs. Scope: Both. Source: Framework; Harrier chlorine Mk 84.
 
 ### Upgrade tree
 
@@ -219,6 +268,19 @@ Each entry gives the mechanic's name, what it does, its scope (Helicopters, Jets
 - **aircraft research** (`VSF_NoVVEResearch`). Aircraft research nodes: the framework sets their cost, prerequisites and text (Defs/Research). Light Helicopters and Transport Helicopters stand on Microelectronics, Light Transport and Transport Aircraft hang below it (without VVE the light node comes first when both are in use); Jet Aircraft and Combat Helicopters sit right of Archogenetics and Recon Armour. Only nodes a loaded mod uses appear. Runway parts need any one of Light Transport, Transport or Jet Aircraft, the cargo net Transport Helicopters (with VVE, Aerial Vehicles); with none loaded they are hidden. Scope: Both. Source: Mongoose, Prowler, C-130, Transport Aircraft.
 - **keyed text and textures** (`VSF_KeyedTextAndTextures`). Strings, gizmo pictures, markings, propeller and flare art, and the jobs, work givers, hediffs and thoughts the mechanics use all ship inside VSF, so no feature depends on an aircraft mod's files. Scope: Both. Source: All.
 
+### Mod compatibility
+
+- **RimThunder: active protection ignores bombs and rounds** (`VSF_RimThunderAps`). With RimThunder, tank active protection no longer shoots down bombs, bomblets, shells or gun rounds fired by our aircraft. Rockets and missiles can still be intercepted. Scope: Both. Source: RimThunder.
+- **RimThunder: cargo trucks refuse aircraft** (`VSF_RimThunderCargo`). With RimThunder, its cargo trucks won't load our helicopters or planes, whatever their size. Scope: Both. Source: RimThunder.
+- **RimThunder: no towing tractors in the vehicle bay** (`VSF_RimThunderTowing`). With RimThunder, a tractor towing a trailer can't be loaded into the C-130 or C-295 vehicle bay; unhitch the trailer first. A tractor or a trailer on its own loads like any vehicle. Scope: Both. Source: RimThunder.
+- **RimThunder / Engine Industries: engines in build costs** (`VSF_EngineParts`). When RimThunder or Engine Industries is loaded, the Harrier takes 1 turbine engine; the Prowler, Hind, Chinook, Caracal and Griffon 2 turbojets each; the C-130 4 turbojets and the C-295 2. Also takes over the A-10 (2 turbine engines), Su-25 and Mongoose (2 turbojets each), whose own patches lowered the rest of the cost: those reductions are put back. The engines replace VVE's engine blocks; the rest of each cost is unchanged. Engines are assembled at a machining table. Takes effect after a restart. Scope: Both. Source: RimThunder; A-10 & Su-25, Mongoose Compat patches.
+- **RimThunder: fuel tanks, transmissions and tyres in build costs** (`VSF_RimThunderParts`). With RimThunder and without VVE, aircraft also take RimThunder's fuel tanks, transmissions and tyres, in the numbers they take of VVE's fuel tanks, transmissions and wheels when VVE is loaded. The rest of each cost is unchanged. Takes effect after a restart. Scope: Both. Source: RimThunder.
+
+### Build costs
+
+- **more steel for combat aircraft** (`VSF_SteelCosts`). The A-10, Su-25, Harrier, Hind and Mongoose take 20% more steel to build (rounded to the nearest 5), with or without VVE and after any RimThunder or Engine Industries engine swap. Takes effect after a restart. Scope: Both. Source: Framework.
+- **build cost balance** (`VSF_CostBalance`). The Mongoose takes 4 advanced components and the Hind 6, with or without VVE. With VVE, the Harrier takes 700 steel and a light set of car parts (2 wiring, 2 alternators, 1 battery, 1 exhaust, 2 fuel tanks, 2 suspension, 3 wheels) like the other jets. Takes effect after a restart. Scope: Both. Source: Framework.
+
 ## 6. Hooks: def extensions and comps
 
 Each hook's full class name goes in a `Class="..."` attribute. A field left out keeps the default shown. Fields with no default shown are empty or zero unless filled.
@@ -233,7 +295,10 @@ Kind: def type. File: `Source/VTOLSupplemental/Core/AircraftResearch.cs`.
 |---|---|---|---|
 | research | `string` |  | Def name of the research project this entry dictates. |
 | order | `int` |  | Place in its column: counted up from the stack's anchor, or down the side column. |
-| layout | `string` | `"stack"` | "stack": same column as stackOn, above it. "side": a column right of rightOf, level with levelWith. |
+| layout | `string` | `"stack"` | "stack": same column as stackOn, above it. "side": a column right of rightOf, level with levelWith. "tab": on its own research tab (tab), in lane (0 = top) at column (left to right; empty spots close up). |
+| tab | `string` | `"VSF_AircraftIndustries"` |  |
+| lane | `int` |  |  |
+| column | `int` |  |  |
 | stackOn | `string` | `"MicroelectronicsBasics"` |  |
 | below | `bool` |  | Stack downward under stackOn instead of upward over it. |
 | chainAfter | `string` |  | Without VVE: when this project is in use too, it becomes the only prerequisite (a chain). |
@@ -247,6 +312,7 @@ Kind: def type. File: `Source/VTOLSupplemental/Core/AircraftResearch.cs`.
 | prerequisites | `List<string>` |  |  |
 | prerequisitesWithVVE | `List<string>` |  | Used when Vanilla Vehicles Expanded's Aerial Vehicles exists; null keeps the mod's own. |
 | requiredResearchBuilding | `string` |  |  |
+| root | `bool` |  | 05f, layout "tab": the tab's first project. It becomes a prerequisite of every project in use on the tab that has no other project of the tab before it, sits left of them between the lanes, and is in use while any of them is. lane and column are ignored. |
 
 #### `VTOLSupplemental.ResearchGateDef`
 
@@ -280,6 +346,7 @@ Kind: def type. File: `Source/VTOLSupplemental/Core/SupplementalMechanicDef.cs`.
 | scope | `MechanicScope` | `MechanicScope.Both` |  |
 | source | `string` |  | Where the framework's copy comes from (newest source), for the settings page. |
 | ported | `bool` |  |  |
+| alwaysOn | `bool` |  | 03x (on request): always on, with no switch in the mod settings (the Hits and armour group). |
 | takeover | `List<TakeoverTarget>` | `new List<TakeoverTarget>()` |  |
 
 #### `VTOLSupplemental.CompProperties_VsfAntiAirCE`
@@ -361,8 +428,9 @@ The airframe numbers every mechanic reads (the VTOL & Fixed-Wing Framework's Air
 | cockpitComponentKey | `string` | `"Cockpit"` |  |
 | saveKeyPrefix | `string` |  | Prefix of the transport comps' save keys (Transport Helicopters: "caracal", "chinook", "griffon"; empty = "heli"), so an older mod's saves load into the framework's comps unchanged. |
 | criticalComponents | `List<string>` | `new List<string>()` | Critical damage (from the Hind): the aircraft is wrecked as soon as one of these shows 0% (empty = off). The wreck explodes with crashRadius/crashDamage/crashFireChance. |
-| crashHitsPerCrew | `IntRange` | `new IntRange(2, 4)` | Crash injuries for each crew member thrown clear when it is wrecked in the air. |
-| crashHitDamage | `FloatRange` | `new FloatRange(8f, 18f)` |  |
+| crashHitsPerCrew | `IntRange` | `new IntRange(3, 5)` | Crash injuries for each crew member thrown clear when it is wrecked in the air (and, since 04z, when it blows up in the air), blunt and burn in turn. 04z (2026-12-21, "Harsh"): 3-5 hits of 10-22, from 2-4 of 8-18. |
+| crashHitDamage | `FloatRange` | `new FloatRange(10f, 22f)` |  |
+| airLossKillChance | `float` | `0.3f` | 04z: the chance that each occupant still aboard dies outright when the aircraft is destroyed in the air (shot down, or blown up by a cook-off or after losing its pilot). Ejected crew are clear of it. |
 | crashFires | `int` | `5` | Fires around the crash site (only when wreckFires is 0). |
 | crashFireRadius | `float` | `2.5f` |  |
 | crewWoundComponents | `List<string>` | `new List<string>()` | Components whose loss also wounds the crew in crewWoundRoles (empty roles = everyone aboard). |
@@ -452,6 +520,18 @@ Kind: comp. File: `Source/VTOLSupplemental/Mechanics/StoredMunitionCookOff.cs`.
 
 ### Rotorcraft (from the Hind and Mongoose)
 
+#### `VTOLSupplemental.Rotorcraft.BeamRidingExtension`
+
+Kind: def extension. File: `Source/VTOLSupplemental/Rotorcraft/BeamRiding.cs`.
+
+How a beam-riding missile's beam is held (on the projectile def).
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| gunnerRoles | `List<string>` | `new List<string>()` | Role keys whose crew hold the beam. Empty: the roles that operate the launching turret. |
+| sightGraceTicks | `int` | `20` | Ticks the aircraft may lose sight of the target before the beam is lost. |
+| lostDrift | `FloatRange` | `new FloatRange(0.4f, 1.2f)` | Once lost, the missile wanders this many degrees a tick (picked once, either way). |
+
 #### `VTOLSupplemental.Rotorcraft.BurstPersistsExtension`
 
 Kind: def extension. File: `Source/VTOLSupplemental/Rotorcraft/BurstPersists.cs`.
@@ -459,6 +539,16 @@ Kind: def extension. File: `Source/VTOLSupplemental/Rotorcraft/BurstPersists.cs`
 Marks a turret whose burst finishes even if its target dies mid-burst. Vehicle Framework clears the target the moment it is killed or downed, which ends the burst; instead the target becomes the cell it was standing on until the last round of the burst is fired.
 
 No fields: it is a marker.
+
+#### `VTOLSupplemental.Rotorcraft.CloseToRangeExtension`
+
+Kind: def extension. File: `Source/VTOLSupplemental/Rotorcraft/CloseToRange.cs`.
+
+On a turret def: how close the aircraft flies in when the player aims it at a hostile out of range (05a: every turret flies in without it; the default share is 0.8).
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| rangeShare | `float` | `0.8f` | How far from the target the aircraft stops, as a share of the turret's range (some slack for a target that moves). |
 
 #### `VTOLSupplemental.Rotorcraft.DefaultAmmoExtension`
 
@@ -469,6 +559,49 @@ Put on a VehicleTurretDef: a newly created turret starts with this ammunition ch
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | ammo | `ThingDef` |  |  |
+
+#### `VTOLSupplemental.Rotorcraft.DualFeedExtension`
+
+Kind: def extension. File: `Source/VTOLSupplemental/Rotorcraft/DualFeed.cs`.
+
+On the turret def: the projectile for each fire mode, in the order of fireModes.
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| projectiles | `List<ThingDef>` | `new List<ThingDef>()` |  |
+
+#### `VTOLSupplemental.Rotorcraft.EjectionSeatsExtension`
+
+Kind: def extension. File: `Source/VTOLSupplemental/Rotorcraft/EjectionSeats.cs`.
+
+On the vehicle def: which seats eject, where the crew land and what flies off.
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| roles | `List<string>` | `new List<string>()` | Role keys whose seats eject. Empty: every crew role (any role that drives or works a turret). |
+| landDistance | `IntRange` | `new IntRange(3, 6)` | How far from the aircraft the crew come down, in cells. |
+| bladeFleck | `FleckDef` |  | Thrown when the seats fire, one per blade (a FleckBase_Thrown with the blade's picture). |
+| blades | `int` | `4` |  |
+| rotorHub | `Vector2` |  | The rotor hub, in cells from the aircraft's centre (nose up). |
+| shockHediff | `HediffDef` |  | Downs the crew for a while after landing. |
+| injuryHits | `IntRange` | `new IntRange(1, 2)` | Light injuries from the ride: this many blunt hits of this much damage. |
+| injuryDamage | `IntRange` | `new IntRange(3, 7)` |  |
+| limbInjuryChance | `float` |  | 04n: chance (0-1) of one harder blunt hit to an arm or leg on top of the light injuries, which can crack the bone. 0: never. |
+| limbInjuryDamage | `IntRange` | `new IntRange(8, 12)` |  |
+| iconPath | `string` | `"VSF/Roles/UI/AirdropPawns"` |  |
+| parachutes | `bool` | `true` | 04v: the crew come down under a parachute (chuteDef, else VSF_EjectionChute). |
+| chuteDef | `ThingDef` |  |  |
+
+#### `VTOLSupplemental.Rotorcraft.FireModeButtonExtension`
+
+Kind: def extension. File: `Source/VTOLSupplemental/Rotorcraft/FireModeButton.cs`.
+
+On a turret def: a fire mode button, with one icon per fire mode (in the def's fireModes order).
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| icons | `List<string>` | `new List<string>()` |  |
+| labelKey | `string` | `"VSF_FireMode"` | 04r: the button's label, a translation key taking the mode's name as {0} (e.g. "Missile firing mode: {0}" in the aircraft mod's own Keyed file). |
 
 #### `VTOLSupplemental.Rotorcraft.GroundRearmExtension`
 
@@ -490,6 +623,9 @@ Flight and warhead settings for Projectile_GuidedMissile (Defs/TurretDefs/Hind_S
 | directDamage | `int` |  |  |
 | directArmorPenetration | `float` |  |  |
 | boostTicks | `int` | `8` | Ticks after launch before the missile starts to steer. |
+| vehicleDirectDamage | `int` |  | 04v: the direct hit on a vehicle, when it should differ from directDamage (0: directDamage). |
+| vehicleInternalShare | `float` |  | 04x, Vehicle Framework's own armour (not Combat Extended's): the share of the direct hit on a vehicle that the warhead carries past the armour it strikes into a part inside (engine, crew space, ammunition), when its penetration beats that armour. Vehicle Framework stops a hit in the first part it meets unless it destroys it, so a missile only wore down the outer plate it struck. 0: off. |
+| vehicleOverpenetrationCap | `float` |  | 04x, Combat Extended's vehicle armour: the direct hit's penetration against a vehicle is held to this many times its thickest outer armour. CE gives a part less of a shot the further the shot's penetration exceeds its armour, so a warhead made for tanks went straight through a thin-skinned aircraft and left little damage. 0: off. |
 | turnRate | `float` | `6f` | Greatest turn per tick, in degrees. |
 | maxFlightTicks | `int` | `600` | Motor burn: the missile comes down where it is after this many ticks. |
 | trail | `List<MissileTrailFleck>` |  | Exhaust trail. Empty: the rockets' light smoke. Combat Extended fills it with the flame and smoke of its 57 mm rockets, so the missile trails like the Hind's rockets do under CE. |
@@ -510,7 +646,17 @@ The underwing missile rails and gun pods (put on the VehicleDef's comps), and th
 | fitted | `RetextureDef` |  | The Hind's 9M114 tubes are the launchers: the missile leaves through the tube's front cap and the empty tube stays on the rack until the ground crew swap it. With this set, the body shows `fitted` whenever the missile turret is fitted, loaded or not, instead of one stage per missile left. |
 | paints | `List<RotorPaint>` | `new List<RotorPaint>()` | 29b: paint schemes (2026-11-29). With one of these nodes fitted, the body shows "<body>_<suffix>" (the plain body is "<plainBody>_<suffix>"), made by hind-upgrades/paint/make_hind_paints.py. A paint with no suffix (Grey) is the def's own textures. |
 | plainBody | `string` |  |  |
+| paintedRotors | `List<string>` | `new List<string>()` | 04u: rotor layer textures (stopped or spinning path) drawn from "<texture>_<suffix>" while a paint with a suffix is fitted, so they take the paint with the body: the Apache's Longbow radome. |
 | defaultPaint | `string` |  | 29b: the paint node fitted on a Hind that has none (Grey comes installed on new Hinds). |
+
+#### `VTOLSupplemental.Rotorcraft.CompProperties_HeliRulesOfEngagement`
+
+Kind: comp. File: `Source/VTOLSupplemental/Rotorcraft/HeliRulesOfEngagement.cs`.
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| turrets | `List<string>` | `new List<string>()` | Keys of the turrets the switch covers. |
+| iconPath | `string` | `"VSF/Roles/UI/RulesOfEngagement"` |  |
 
 #### `VTOLSupplemental.Rotorcraft.HoverTargetsFromSteeringTurretsExtension`
 
@@ -532,11 +678,49 @@ Hides Vehicle Framework's "Load cargo" and "Load pawn" buttons. Cargo capacity i
 | loadPawn | `bool` | `true` |  |
 | showLoadCargoWithNode | `string` |  | Upgrade node key: while that node is fitted, "Load cargo" is shown again. |
 
+#### `VTOLSupplemental.Rotorcraft.LongbowRippleExtension`
+
+Kind: def extension. File: `Source/VTOLSupplemental/Rotorcraft/LongbowRipple.cs`.
+
+On the missile turret def: which fire mode ripples and how the radar adds targets.
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| rippleFireMode | `int` | `1` | Index in the turret def's fireModes of the ripple mode. |
+| radius | `float` | `8f` | Cells around the picked target the radar looks for more hostiles. |
+| extraTargets | `int` | `3` | Most targets the radar adds to the picked one. |
+
+#### `VTOLSupplemental.Rotorcraft.PylonStoresExtension`
+
+Kind: def extension. File: `Source/VTOLSupplemental/Rotorcraft/PylonStores.cs`.
+
+On the turret def: the stores texture, its size in cells and its centre from the aircraft's centre.
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| texPath | `string` |  |  |
+| drawSize | `Vector2` | `Vector2.one` |  |
+| offset | `Vector2` |  |  |
+| firingOrder | `List<string>` |  | 04t: fire point keys on the turret, one per drawn missile slot, in the order the slots empty. |
+| missilesPerSlot | `int` | `1` | 04t: missiles each drawn slot stands for (the hidden ones under it launch after it). |
+| stageTexPath | `string` |  | 04t: the stores texture with some slots empty, {0} = drawn missiles still on the racks (0 up to one less than the slots; a full load uses texPath). |
+| Staged | `bool` | `> !firingOrder.NullOrEmpty() && !stageTexPath.NullOrEmpty()` |  |
+
+#### `VTOLSupplemental.Rotorcraft.RocketTrailExtension`
+
+Kind: def extension. File: `Source/VTOLSupplemental/Rotorcraft/SmokingRocket.cs`.
+
+04m (Ka-52, 2026-12-21): on a rocket def, an exhaust trail like Combat Extended's rockets (flame flicker, a thin smoke line, thicker puffs near the launch), as the Hind's and Mongoose's rockets have in vanilla (their RocketTrail.cs, bulk update batch 2). Each part is read like CE's ProjectileFleckDataCE, so CE's settings copy across. It replaces the light smoke; the engine flare is still drawn.
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| trail | `List<MissileTrailFleck>` |  |  |
+
 #### `VTOLSupplemental.Rotorcraft.SteeringPriorityExtension`
 
 Kind: def extension. File: `Source/VTOLSupplemental/Rotorcraft/SteeringPriority.cs`.
 
-VTOL lets the first turret in the list that has a manual target steer the airframe, so a wide-arc gun listed first keeps turning the nose away from narrow-arc weapons. Turrets with this extension outrank those without it (higher priority wins; ties keep list order), so a fixed forward weapon such as the rocket pods keeps the nose on its target while it has one.
+VTOL lets the first turret in the list that has a manual target steer the airframe, so a wide-arc gun listed first keeps turning the nose away from narrow-arc weapons. Turrets with this extension outrank those without it (higher priority wins; ties keep list order), so a fixed forward weapon such as the rocket pods keeps the nose on its target while it has one. 04v: a priority below 0 ranks under every weapon, the default combat-hover turret (the cannon) included: under auto-targeting such a turret turns the nose to centre its target in its arc only while no other weapon is steering (the Apache's missiles, for targets beyond the gun's reach). 04w: that low-priority steering locks on to one target and keeps the nose on it until the target is gone or out of range, instead of following whichever target the turret or VTOL's scan happens to report from tick to tick (those change as the nose turns, so the nose snapped from target to target). 04x: under auto-targeting the combat-hover gun (the cannon) also turns the nose to hostiles outside its arc. Vehicle Framework only lets a turret pick up a target inside its own arc, so VTOL found nothing to turn to while every hostile in the gun's reach was off to the side (the Alligator's cannon, a few degrees either side of the nose, seldom got a target at all). It ranks above the low-priority missiles and below the priority turrets.
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
@@ -549,6 +733,30 @@ Kind: def extension. File: `Source/VTOLSupplemental/Rotorcraft/SteeringPriority.
 Once a hovering VTOL has stopped and its nose is lined up on a combat target, VTOL stops applying the combat facing and hands the nose back to the facing from the last move order. The nose then turns away until it is far enough off target to re-engage, turns back, lines up, lets go again, and so on: the wobble. Vehicles with this extension keep the combat facing applied while they have a target, so the nose simply stays on it.
 
 No fields: it is a marker.
+
+#### `VTOLSupplemental.Rotorcraft.TargetingDisplayExtension`
+
+Kind: def extension. File: `Source/VTOLSupplemental/Rotorcraft/TargetingDisplay.cs`.
+
+On a turret def: draw the A-10 style target marks for it.
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| style | `TargetingDisplayStyle` | `TargetingDisplayStyle.Gun` |  |
+| minSpread | `float` | `0.6f` | Gun: the spread ring is never drawn smaller than this (cells). |
+| muzzleLength | `float` | `1f` | Gun: the line of fire starts this far out from the turret's pivot (the muzzle). |
+| noseOffset | `float` | `3.5f` | Rockets and missiles without fire points: the line starts this far ahead of the aircraft's centre. |
+| turnArcRadius | `float` | `7.5f` | Radius of the dashed arc showing the turn to face the target (cells from the aircraft's centre). |
+
+#### `VTOLSupplemental.Rotorcraft.TargetingSightExtension`
+
+Kind: def extension. File: `Source/VTOLSupplemental/Rotorcraft/TargetingDisplay.cs`.
+
+On a vehicle def (04r): where every targeting line starts, in cells from the aircraft's centre (x to starboard, z forward), turned and scaled with it. Without one, lines start noseOffset ahead of the centre.
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| offset | `Vector2` | `new Vector2(0f, 3.5f)` |  |
 
 #### `VTOLSupplemental.Rotorcraft.AlignNewTurretsToFacingExtension`
 
@@ -1018,6 +1226,7 @@ Put on a VehicleTurretDef to let a fixed-wing aircraft fly attack runs with it: 
 | bombsPerSalvo | `int` |  | Bomb (18u): bombs released together in each salvo. 0 (the default) drops the whole rack at once, side by side. Above 0, the rack goes in salvos of this many, side by side and bombSpacing apart, one salvo after another salvoSpacing apart down the run, so the bombs walk along the target. |
 | salvoSpacing | `float` | `8f` | Bomb (18u): cells between the aim lines of successive salvos, along the run. |
 | blastRadius | `float` |  | Bomb: radius of the drawn blast rings; 0 uses the projectile's explosion radius. |
+| previewScale | `float` | `1f` | Bomb: size of the run preview's lines, brackets, chevrons and reticles (1 = the A-10/Su-25's). A big bomber's run is two or three times as large, so the player zooms out to see it and the marks need to grow with it. |
 | primaryMunition | `bool` | `true` | 19c: a primary munition. When every primary weapon is empty the aircraft returns to base (or, at home, lands). True by default for every attack-run weapon: bombs, and future rockets. Set false for weapons that shouldn't end a sortie, such as the Typhoon's cannons. Turrets without an attack-run extension never count. |
 | leadIn | `float` | `15f` | Straight flight before the box, so the aircraft is lined up when it starts firing. |
 | runOut | `float` | `4f` | 18u: straight flight past the far end of the run before turning to circle it. Bomb runs with a slowed fall need enough to stay clear of the last bombs until they burst. |
@@ -1084,6 +1293,8 @@ Marks an aircraft as fixed-wing and holds its runway and flight numbers. Speeds 
 | orbitClockwise | `bool` | `true` |  |
 | climbTicks | `int` | `120` |  |
 | approachLength | `float` | `30f` |  |
+| approachSpeed | `float` | `-1f` | 03u: airspeed on final approach (cells a tick); 0 or less = the old rule, max(minAirspeed, rotateSpeed). A heavy jet lands slower than it rotates, and needs the slower approach to settle onto the glide in time. |
+| ApproachSpeed | `float` | `> approachSpeed > 0f ? Mathf.Max(minAirspeed, approachSpe...` |  |
 | landingRolloutCells | `float` |  | 03k (short rollout, from the Prowler): stop this many cells after touchdown instead of braking over the whole runway (0 = the whole runway). Mechanic VSF_ShortRolloutAndRoughFieldGear. |
 | roughFieldGearNode | `string` |  | 03k (rough-field gear, from the Su-25): with this upgrade node fitted, runway cells may be dry natural ground colonists can walk on (soil, gravel, sand), not only floors or smoothed stone. Marsh, mud and water still don't count. Empty = no such gear. Mechanic VSF_ShortRolloutAndRoughFieldGear. |
 | brakeDeceleration | `float` | `0.005f` |  |
@@ -1882,6 +2093,19 @@ Cluster bomb settings, on the falling bomb's projectile def: bomblets scattered 
 | delayTicks | `IntRange` | `new IntRange(6, 66)` | Ticks over which the bomblets go off after the casing opens (spread at random). |
 | soundEvery | `int` | `4` | One bomblet in this many plays the full blast sound; the rest are silent flashes, so 30 don't deafen. |
 
+#### `VTOLSupplemental.Weapons.ShellBlastExtension`
+
+Kind: def extension. File: `Source/VTOLSupplemental/Weapons/ShellBlast.cs`.
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| radius | `float` | `0.5f` | Blast radius in cells (0.5 = only the cell where the shell lands). |
+| damage | `int` | `8` |  |
+| armorPenetration | `float` | `-1f` | Below 0: the damage def's own armour penetration. |
+| damageDef | `DamageDef` |  | Null: Bomb. |
+| spareHitThing | `bool` | `true` | The thing the shell hit directly takes only the shell's own damage, not the blast too. |
+| sound | `SoundDef` |  | Null: the damage def's own explosion sound. |
+
 #### `VTOLSupplemental.Weapons.CorpseDamageExtension`
 
 Kind: def extension. File: `Source/VTOLSupplemental/Weapons/WeaponsCore.cs`.
@@ -1959,14 +2183,16 @@ These go in `thingClass`, `driverClass`, `giverClass`, `placeWorkers` or a turre
   - `VtolVehicleTurret` (fixed-wing base)
   - `DoorGunTurret`, `SearchlightTurret` and `OpticsTurret` (Transport)
   - `GunshipTurret` and the C-130-style `SearchlightTurret` (Roles)
+  - `PylonStoresTurret` and `DualFeedTurret` (Rotorcraft)
 - **Turret upgrades:** `SwapUpgradeTurretUpgrade` (Rotorcraft) and `GunshipLoadoutUpgrade` (Roles).
 - **Projectiles:**
-  - `Projectile_SmokingRocket` and `Projectile_GuidedMissile` (Rotorcraft)
+  - `Projectile_SmokingRocket`, `Projectile_GuidedMissile` and `Projectile_BeamRidingMissile` (Rotorcraft)
   - `Projectile_HeavyBomb` and `Projectile_StrafeRound` (FixedWing)
   - `Projectile_HerculesTracer` and `Projectile_HerculesShell` (Roles)
   - `Projectile_ClusterBomb` (Weapons)
   - `Projectile_AntiRadiationMissile` (ElectronicWarfare)
 - **Skyfallers and things:**
+  - `Skyfaller_EjectionChute` (Rotorcraft)
   - `Skyfaller_Parachute`, `Skyfaller_FreeFall`, `Skyfaller_VehicleDrop`, `SpentParachute` and `IlluminationFlare` (Roles)
   - `VsfAircraftFire` (FixedWing)
   - `Building_CargoNet` (Transport)
@@ -1982,7 +2208,7 @@ These go in `thingClass`, `driverClass`, `giverClass`, `placeWorkers` or a turre
   - Transport: `WorkGiver_LoadFlares`
   - Roles: `WorkGiver_ServiceSprayTank`, `WorkGiver_LoadFlareRack`
   - ElectronicWarfare: `WorkGiver_ProwlerMissileParts`, `WorkGiver_ProwlerLoadEWPods`
-- **Framework defs** (use these names; an aircraft mod needs no copies): jobs and work givers `VSF_LoadSprayTank`, `VSF_DrainSprayTank`, `VSF_ServiceSprayTank`, `VSF_LoadFlareRack`, `VSF_LoadMissileParts`, `VSF_LoadEWPods`; hediff `VSF_Jammed`; thought `VSF_PrisonersVanished`.
+- **Framework defs** (use these names; an aircraft mod needs no copies): jobs and work givers `VSF_LoadSprayTank`, `VSF_DrainSprayTank`, `VSF_ServiceSprayTank`, `VSF_LoadFlareRack`, `VSF_LoadMissileParts`, `VSF_LoadEWPods`; hediffs `VSF_Jammed` and `VSF_EjectionShock`; thought `VSF_PrisonersVanished`; ejection parachutes `VSF_EjectionChute` and `VSF_SpentParachute`; research tab `VSF_AircraftIndustries`. Under Combat Extended, the shared bomb items `VSFW_Bomb500lb` (Mk. 82) and `VSFW_FAB250Bomb` (FAB-250).
 - **Place workers:** `PlaceWorker_FwaAirfieldBeacon`, `PlaceWorker_FwaPadSpacing` and `PlaceWorker_FwaTakeoffSpacing` (FixedWing), and `PlaceWorker_CargoNet` (Transport).
 - **Shared airfield buildings:** `AircraftParkingSpot`, take-off points (5x3, 7x3, 9x3) and runway beacons. Their def names are identical across the jet mods, so all the copies load as one.
 
@@ -1991,7 +2217,7 @@ Namespaces: Core is `VTOLSupplemental`, then `VTOLSupplemental.Mechanics`, `.Rot
 
 ## 8. Fuel consumption reference
 
-Reference rates from the released aircraft (builds of 2026-12-18), so a new aircraft can be pitched against them. Range tiers: helicopters below jets, jets below transport planes on the world map.
+Reference rates from the released aircraft (builds of 2026-12-18), plus the Ka-52 and AH-64 from the Attack Helicopters mod in development, so a new aircraft can be pitched against them. Range tiers: helicopters below jets, jets below transport planes on the world map.
 
 **Where the numbers live:**
 - **World map** (Vehicle Framework): `fuelCapacity` and `fuelConsumptionRate` in `Vehicles.CompProperties_FueledTravel` (with `fuelConsumptionCondition` Flying), and `fuelConsumptionWorldMultiplier`. Set the multiplier to the same value in both `CompProperties_FueledTravel` and `CompProperties_VehicleLauncher`. `FlightSpeed` is the vehicle stat.
@@ -2006,6 +2232,8 @@ Reference rates from the released aircraft (builds of 2026-12-18), so a new airc
 |---|---|---|---|---|---|---|---|---|---|---|
 | Mongoose | Combat helicopter | 250 | 60 | 27.73 | 10 | 2.77 | 90 | 0.00936 | 23.4 | 10.7 |
 | Hind | Combat helicopter | 350 | 75 | 28.27 | 10 | 3.53 | 99 | 0.00936 | 23.4 | 15.0 |
+| Ka-52 | Combat helicopter | 300 | 70 | 28.27 | 10 | 3.30 | 91 | 0.008736 | 21.8 | 13.7 |
+| AH-64 | Combat helicopter | 380 | 65 | 28.27 | 10 | 3.06 | 124 | 0.008112 | 20.3 | 18.7 |
 | Griffon | Transport helicopter | 320 | 60 | 27.33 | 10 | 2.73 | 117 | 0.0078 | 19.5 | 16.4 |
 | Caracal | Transport helicopter | 450 | 70 | 31.47 | 11 | 3.34 | 135 | 0.00936 | 23.4 | 19.2 |
 | Chinook | Transport helicopter | 800 | 126 | 26.4 | 10 | 5.54 | 144 | 0.0168 | 42.0 | 19.0 |

@@ -168,6 +168,12 @@ Within each era, aircraft are grouped by role. Each role table lists made aircra
 |---|---|---|---|
 | P-64 Ferret | ⏸️ On hold | *P-64 Ferret* | Single-seat spacer light fighter. Built but not released. |
 
+### 📦 Transport Aircraft
+
+| Aircraft | Status | Mod | Notes |
+|---|---|---|---|
+| Pelican-1 (Helldivers 2) | 🤔 Maybe | — | Armoured VTOL dropship for troop and vehicle drops. |
+
 ### ⚔️ Attack Helicopters
 
 | Aircraft | Status | Mod | Notes |

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Compatibility with other mods. Each part only runs when that mod is loaded. -->
+<Defs>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_RimThunderAps</defName>
+    <label>RimThunder: active protection ignores bombs and rounds</label>
+    <description>With RimThunder, tank active protection no longer shoots down bombs, bomblets, shells or gun rounds fired by our aircraft. Rockets and missiles can still be intercepted.</description>
+    <group>Mod compatibility</group>
+    <scope>Both</scope>
+    <source>RimThunder</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_RimThunderCargo</defName>
+    <label>RimThunder: cargo trucks refuse aircraft</label>
+    <description>With RimThunder, its cargo trucks won't load our helicopters or planes, whatever their size.</description>
+    <group>Mod compatibility</group>
+    <scope>Both</scope>
+    <source>RimThunder</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_RimThunderTowing</defName>
+    <label>RimThunder: no towing tractors in the vehicle bay</label>
+    <description>With RimThunder, a tractor towing a trailer can't be loaded into the C-130 or C-295 vehicle bay; unhitch the trailer first. A tractor or a trailer on its own loads like any vehicle.</description>
+    <group>Mod compatibility</group>
+    <scope>Both</scope>
+    <source>RimThunder</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_EngineParts</defName>
+    <label>RimThunder / Engine Industries: engines in build costs</label>
+    <description>When RimThunder or Engine Industries is loaded, the Harrier takes 1 turbine engine; the Prowler, Hind, Chinook, Caracal and Griffon 2 turbojets each; the C-130 4 turbojets and the C-295 2. Also takes over the A-10 (2 turbine engines), Su-25 and Mongoose (2 turbojets each), whose own patches lowered the rest of the cost: those reductions are put back. The engines replace VVE's engine blocks; the rest of each cost is unchanged. Engines are assembled at a machining table. Takes effect after a restart.</description>
+    <group>Mod compatibility</group>
+    <scope>Both</scope>
+    <source>RimThunder; A-10 &amp; Su-25, Mongoose Compat patches</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_SteelCosts</defName>
+    <label>more steel for combat aircraft</label>
+    <description>The A-10, Su-25, Harrier, Hind and Mongoose take 20% more steel to build (rounded to the nearest 5), with or without VVE and after any RimThunder or Engine Industries engine swap. Takes effect after a restart.</description>
+    <group>Build costs</group>
+    <scope>Both</scope>
+    <source>Framework</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CostBalance</defName>
+    <label>build cost balance</label>
+    <description>The Mongoose takes 4 advanced components and the Hind 6, with or without VVE. With VVE, the Harrier takes 700 steel and a light set of car parts (2 wiring, 2 alternators, 1 battery, 1 exhaust, 2 fuel tanks, 2 suspension, 3 wheels) like the other jets. Takes effect after a restart.</description>
+    <group>Build costs</group>
+    <scope>Both</scope>
+    <source>Framework</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_RimThunderParts</defName>
+    <label>RimThunder: fuel tanks, transmissions and tyres in build costs</label>
+    <description>With RimThunder and without VVE, aircraft also take RimThunder's fuel tanks, transmissions and tyres, in the numbers they take of VVE's fuel tanks, transmissions and wheels when VVE is loaded. The rest of each cost is unchanged. Takes effect after a restart.</description>
+    <group>Mod compatibility</group>
+    <scope>Both</scope>
+    <source>RimThunder</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+</Defs>

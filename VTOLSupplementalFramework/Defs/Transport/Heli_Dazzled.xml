@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Given to each eye of every flesh pawn standing in the searchlight's spot (any faction, as VFE Security's searchlight),
+       renewed every 10 ticks while they stay there, gone a second after they leave it. -->
+  <HediffDef>
+    <defName>Heli_Dazzled</defName>
+    <label>dazzled</label>
+    <labelNoun>a dazzled eye</labelNoun>
+    <description>Blinded for the moment by a searchlight shining straight into the eyes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.9, 0.6)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <partEfficiencyOffset>-0.7</partEfficiencyOffset>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+    </comps>
+  </HediffDef>
+
+  <!-- 02g ("the searchlight dazzle should also reduce moving to 70%"): one for the whole body, given and renewed
+       with the eye hediffs, so the slowdown is applied once however many eyes are dazzled (and with none). -->
+  <HediffDef>
+    <defName>Heli_DazzledStumbling</defName>
+    <label>stumbling in the light</label>
+    <description>Half blind in a searchlight's glare, picking a way forward slowly.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.9, 0.6)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <postFactor>0.7</postFactor>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+    </comps>
+  </HediffDef>
+</Defs>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <VSF_FastRope>Fast rope ({0})</VSF_FastRope>
+  <VSF_FastRopeDesc>Put the passengers down by fast rope. Pick the spot: the helicopter flies over it and holds the hover while the passengers slide down two ropes (from the cabin doors on the Caracal and the Griffon; over the rear ramp on the Chinook, which turns so they hang onto the spot), one on each rope every second and a half. Landed colonists are drafted.\n\nEveryone in a passenger seat goes; right-click to keep people aboard. Pilots, door gunners and any hoist operator stay at their posts. Anyone whose moving or manipulation is under 75% has a 1 in 4 chance of landing hard.\n\nDown only: use the rescue hoist to bring people up. Moving the helicopter stops it.</VSF_FastRopeDesc>
+  <VSF_FastRopeHere>Fast rope: {0} down here</VSF_FastRopeHere>
+  <VSF_FastRopeCancel>Stop fast rope</VSF_FastRopeCancel>
+  <VSF_FastRopeCancelDesc>Stop putting people down. Anyone on a rope gets down; the ropes are cut away.</VSF_FastRopeCancelDesc>
+  <VSF_FastRopeNotFlying>The helicopter must be flying</VSF_FastRopeNotFlying>
+  <VSF_FastRopeNobody>No passengers who can go down a rope</VSF_FastRopeNobody>
+  <VSF_FastRopeAllStaying>Everyone is set to stay aboard (right-click the fast rope button to choose)</VSF_FastRopeAllStaying>
+  <VSF_FastRopeBusy>The hoist or the cargo hook is in use</VSF_FastRopeBusy>
+  <VSF_FastRopeNoGround>No clear, open ground under the ropes there</VSF_FastRopeNoGround>
+  <VSF_FastRopeEveryone>Everyone goes ({0})</VSF_FastRopeEveryone>
+  <VSF_FastRopeGoes>{0}: goes down (click to keep aboard)</VSF_FastRopeGoes>
+  <VSF_FastRopeStays>{0}: stays aboard (click to send down)</VSF_FastRopeStays>
+  <VSF_FastRopeAtRisk>(may land hard)</VSF_FastRopeAtRisk>
+  <VSF_FastRopeHardLanding>{0} landed hard coming off the rope.</VSF_FastRopeHardLanding>
+  <VSF_FastRopeDone>Fast rope finished: the ropes are cut away.</VSF_FastRopeDone>
+  <VSF_FastRopeStopped>Fast rope stopped: the ropes are cut away.</VSF_FastRopeStopped>
+  <VSF_FastRopeTimeout>Fast rope called off: the helicopter couldn't get into position.</VSF_FastRopeTimeout>
+  <VSF_FastRopeStatusApproach>Fast rope: getting into position</VSF_FastRopeStatusApproach>
+  <VSF_FastRopeStatusRoping>Fast rope: {0} to go</VSF_FastRopeStatusRoping>
+</LanguageData>

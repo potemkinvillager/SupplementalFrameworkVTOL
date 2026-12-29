@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Burst sweep (03l): the same guns as before, now swept by the framework. Nothing happens when the shell isn't loaded. -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Bullet_Mongoose_20mm"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Bullet_Mongoose_20mm"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Weapons.BurstSweepExtension">
+          <sweepCells>1</sweepCells>
+          <shotsPerBurst>10</shotsPerBurst>
+          <ticksBetweenShots>4</ticksBetweenShots>
+          <alongLine>false</alongLine>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Bullet_Hind_30mm"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Bullet_Hind_30mm"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Weapons.BurstSweepExtension">
+          <sweepCells>1</sweepCells>
+          <shotsPerBurst>8</shotsPerBurst>
+          <ticksBetweenShots>5</ticksBetweenShots>
+          <alongLine>true</alongLine>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

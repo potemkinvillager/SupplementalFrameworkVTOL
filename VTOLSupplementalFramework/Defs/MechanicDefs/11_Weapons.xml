@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weapon mechanics ported in 03l. ported = its code is in this build; takeover = where older mods keep their own copy. -->
+<Defs>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CorpseDamage</defName>
+    <label>half damage to corpses</label>
+    <description>Every hit an aircraft with CorpseDamageExtension is the instigator of (cannon, bombs and blasts, cluster bomblets, rockets, CE fragments) deals factor (0.5) of its damage to corpses. Same aircraft as before: the A-10, Su-25 and Harrier.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>A-10 &amp; Su-25, Harrier (17 Dec.)</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.CloseAirSupport</mod>
+        <classes>
+          <li>Patch_CorpseDamage</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.av8bharrier</mod>
+        <classes>
+          <li>Patch_CorpseDamage</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_BurstSweep</defName>
+    <label>burst sweep</label>
+    <description>Vanilla only: a shell def with BurstSweepExtension walks its aim point by sweepCells through each burst, side to side or along the line of fire. Same guns as before: the Mongoose 20 mm and the Hind 30 mm. 04r: under Combat Extended a BurstSweepExtension on the turret def walks the burst the same way (each shot aimed at its own cell); the Attack Helicopters cannons use it.</description>
+    <group>Turrets and weapons</group>
+    <scope>Helicopters</scope>
+    <source>Mongoose, Hind (17 Dec.)</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_BurstSweep</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_BurstSweep</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_StrafeOverWalls</defName>
+    <label>strafe over walls</label>
+    <description>With StrafeOverWallsExtension, cannon run shells from an airborne fixed-wing aircraft pass over walls and buildings in flight; a wall right in front of the target still gives coverChance (0.25) cover. Opt-in for framework fixed-wing aircraft; the A-10, Su-25 and Harrier fly their own flight code and keep their own copy.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>A-10 &amp; Su-25, Harrier</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CeHunkerFix</defName>
+    <label>CE hunker fix</label>
+    <description>Under CE, a pawn whose suppression has run out stops hunkering instead of hunkering without suppression.</description>
+    <group>Combat Extended</group>
+    <scope>Both</scope>
+    <source>A-10 &amp; Su-25, Harrier (9 Dec.)</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.CloseAirSupport</mod>
+        <classes>
+          <li>Patch_CE_WarthogHunkerReset</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.av8bharrier</mod>
+        <classes>
+          <li>Patch_CE_HarrierHunkerReset</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CeOverpenetrationFloor</defName>
+    <label>CE over-penetration floor</label>
+    <description>Under CE, over-penetrating hits on the parts an OverpenetrationFloorExtension lists keep at least floor armour efficiency, so a hit that passes clean through still does real damage.</description>
+    <group>Combat Extended</group>
+    <scope>Both</scope>
+    <source>Hind 08b, Mongoose, A-10 &amp; Su-25, Harrier</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_CE_OverpenetrationFloor</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_CE_OverpenetrationFloor</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.CloseAirSupport</mod>
+        <classes>
+          <li>Patch_CE_OverpenetrationFloor</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.av8bharrier</mod>
+        <classes>
+          <li>Patch_CE_OverpenetrationFloor</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CeFragmentReach</defName>
+    <label>CE fragment reach cap</label>
+    <description>Under CE, fragments from a projectile with FragmentReachExtension land no further than maxRange cells from the burst (twice the blast). The jets' own bomb caps are kept.</description>
+    <group>Combat Extended</group>
+    <scope>Both</scope>
+    <source>A-10 &amp; Su-25, Harrier (8 Dec.)</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.CloseAirSupport</mod>
+        <classes>
+          <li>Patch_CE_WarthogFragmentReachThrow</li>
+          <li>Patch_CE_WarthogFragmentReachRoutine</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.av8bharrier</mod>
+        <classes>
+          <li>Patch_CE_HarrierFragmentReachThrow</li>
+          <li>Patch_CE_HarrierFragmentReachRoutine</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_SharedMk82</defName>
+    <label>shared Mk. 82 bombs</label>
+    <description>Under Combat Extended, one Mk. 82 HE item (the framework's) loads on every aircraft that carries Mk. 82s: the A-10 and the Harrier no longer need their own. Old bombs in stock, inventories and magazines turn into it, and the old recipes are hidden. Without CE they load steel and share already.</description>
+    <group>Turrets and weapons</group>
+    <scope>Jets</scope>
+    <source>A-10 &amp; Su-25, Harrier</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_BombWeights</defName>
+    <label>haulable heavy bombs</label>
+    <description>Under Combat Extended, the Mk. 82 (33 kg) and FAB-250 (36 kg) weigh about 0.145 of their real weight, the same scale as the cluster bombs, and the Harrier's Mk. 84s weigh 80 kg, instead of their full weight, which made them impossible to haul. Covers the shared bombs and the A-10, Su-25 and Harrier's own items. Takes effect after a restart.</description>
+    <group>Combat Extended</group>
+    <scope>Jets</scope>
+    <source>Framework</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_SharedFAB250</defName>
+    <label>shared FAB-250 bombs</label>
+    <description>Under Combat Extended, one FAB-250 item (the framework's) loads on every aircraft that carries FAB-250s: the Su-25 and the Tu-16. Old Su-25 bombs in stock, inventories and magazines turn into it, and the old recipe is hidden. Without CE they load steel and share already.</description>
+    <group>Turrets and weapons</group>
+    <scope>Jets</scope>
+    <source>A-10 &amp; Su-25, Strategic Bombers</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_GasAttacks</defName>
+    <label>gas counts as an attack</label>
+    <description>Chlorine or phosgene oxime reaching another faction's people counts as an attack by the aircraft that used it, as any other harm does: neutral and friendly factions turn hostile and groups react. Covers the sprayer (the C-130 and C-295 with VSF loaded) and the Harrier's chlorine Mk 84 bombs.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>Framework; Harrier chlorine Mk 84</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+</Defs>

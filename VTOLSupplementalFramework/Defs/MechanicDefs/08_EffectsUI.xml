@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mechanics in the "Effects and UI" group. ported = its code is in this build; takeover = where older mods keep their own copy. -->
+<Defs>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_RotorWash</defName>
+    <label>rotor wash</label>
+    <description>A steady downwash under a helicopter whenever its rotor turns, strongest on take-off and landing: dust, grit, snow, spray or mud by terrain. Replaces the take-off and landing dust where a def sets rotorWashIntensity.</description>
+    <group>Effects and UI</group>
+    <scope>Helicopters</scope>
+    <source>Hind, Mongoose, Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <components>
+          <li>MapComponent_RotorWash</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <components>
+          <li>MapComponent_RotorWash</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <components>
+          <li>MapComponent_HeliHoverWash</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_TakeoffDust</defName>
+    <label>take-off and landing dust</label>
+    <description>Dust, grit, snow or spray thrown up under the aircraft as it takes off and lands, by terrain and weather.</description>
+    <group>Effects and UI</group>
+    <scope>Both</scope>
+    <source>Fixed-Wing Framework, Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <components>
+          <li>MapComponent_AircraftMechanics</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <keep>true</keep>   <!-- their rotor wash (VSF_RotorWash) throws the take-off and landing dust -->
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <keep>true</keep>   <!-- their rotor wash (VSF_RotorWash) throws the take-off and landing dust -->
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_RotorSweepBlur</defName>
+    <label>rotor sweep blur</label>
+    <description>Blade-sweep rotor blur.</description>
+    <group>Effects and UI</group>
+    <scope>Helicopters</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_SmoothRotorSweep</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_StoppedRotorsInUI</defName>
+    <label>stopped rotors in UI</label>
+    <description>Rotors drawn still on buttons and menus.</description>
+    <group>Effects and UI</group>
+    <scope>Helicopters</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_StoppedRotorsInUi</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_EngineEffects</defName>
+    <label>engine effects</label>
+    <description>Nozzle flame, glow levels and heat shimmer.</description>
+    <group>Effects and UI</group>
+    <scope>Both</scope>
+    <source>A-10, Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <components>
+          <li>MapComponent_AircraftMechanics</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CrashDust</defName>
+    <label>crash dust</label>
+    <description>Dust, sparks and shake on crashes and rough touchdowns.</description>
+    <group>Effects and UI</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters, A-10</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_FwaCrashDust</li>
+        </classes>
+        <components>
+          <li>MapComponent_AircraftMechanics</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_EmergencyLandingDust</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_EmergencyLandingDust</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_UIIcons</defName>
+    <label>UI icons</label>
+    <description>Tight build-menu icon; button pictures swapped by path.</description>
+    <group>Effects and UI</group>
+    <scope>Both</scope>
+    <source>Hind, Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_HelicopterIcons</li>
+          <li>Patch_BuildGizmoScope</li>
+          <li>Patch_BuildGizmoIcon</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_DrawVehicleOnGUI_Icon</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_DrawVehicleOnGUI_Icon</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_DevFlightReadoutToggle</defName>
+    <label>dev flight readout toggle</label>
+    <description>VTOL Vehicle's god-mode readout stays off unless toggled.</description>
+    <group>Effects and UI</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_FlightReadoutOff</li>
+          <li>Patch_FlightReadoutGizmo</li>
+          <li>RenderHelper_DrawLinesBetweenTargets_VtolPatch</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_VtolDebugLabel_Hide</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_VtolDebugLabel_Hide</li>
+          <li>Patch_VehicleGizmos_DebugLabelToggle</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CrewReportFix</defName>
+    <label>crew report fix</label>
+    <description>No "inspectible despawned pawn" errors for crew.</description>
+    <group>Effects and UI</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_IdleWhileDespawnedReport</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_IdleWhileDespawnedReport</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_IdleWhileDespawnedReport</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_FlightReport</defName>
+    <label>flight report</label>
+    <description>The info box says where it is bound; no "Ready for launch" in flight.</description>
+    <group>Effects and UI</group>
+    <scope>Both</scope>
+    <source>A-10</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_LauncherInspect_Airborne</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_VehicleJobCounter</defName>
+    <label>vehicle job counter</label>
+    <description>No false "10 jobs in one tick" alarm.</description>
+    <group>Effects and UI</group>
+    <scope>Both</scope>
+    <source>Hind</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_JobTrackerTickInterval_ResetVehicleJobCount</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_FleeNullGuard</defName>
+    <label>flee null guard</label>
+    <description>Guard for a vanilla null in flee searches.</description>
+    <group>Effects and UI</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_FleeNullInstigator</li>
+          <li>Patch_ClamorImpactNoLauncher</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+</Defs>

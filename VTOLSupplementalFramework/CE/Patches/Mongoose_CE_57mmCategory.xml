@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>Defs/ThingDef[defName="Ammo_57mmRocket_HE" or defName="Ammo_57mmRocket_HEAT" or defName="Ammo_57mmRocket_Thermobaric"]</xpath>
+    <attribute>ParentName</attribute>
+    <value>57mmRocketBase</value>
+  </Operation>
+</Patch>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SHARED AIRFIELD (handoff/fixes/SHARED_AIRFIELD.md). Every aircraft mod that carries the kit ships this file byte for
+     byte the same, with no mod classes in it, so the parking spot, take-off points and runway beacon read and work the
+     same whichever of those mods are loaded, in any order. Each mod's code finds them by defName and adds their
+     behaviour (comps, place workers) at startup, one copy between them. Art in Textures/Airfield/. -->
+<Defs>
+  <!-- Aircraft parking spot: a 4x4 painted pad with the nose arrow on its rim, numbered 1-9. Assign one aircraft to it;
+       after landing that aircraft taxis here and shuts down. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>AircraftParkingSpot</defName>
+    <label>aircraft parking spot</label>
+    <description>A painted landing and parking pad for an aircraft: it parks centred on the pad with its nose toward the arrow on the rim. Assign an aircraft to it; after a landing or a sortie that aircraft comes here by itself and shuts down. Each pad shows its own number, 1 to 9. Pads can't overlap; leave room for the whole aircraft around it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Airfield/Markings/Pad</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(4, 4)</drawSize>
+    </graphicData>
+    <uiIconPath>Airfield/Markings/Pad_Icon</uiIconPath>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <pathCost>0</pathCost>
+    <rotatable>true</rotatable>
+    <useHitPoints>false</useHitPoints>
+    <castEdgeShadows>false</castEdgeShadows>
+    <staticSunShadowHeight>0</staticSunShadowHeight>
+    <tickerType>Never</tickerType>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <statBases>
+      <WorkToBuild>0</WorkToBuild>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <designationCategory>VF_Vehicles</designationCategory>
+    <selectable>true</selectable>
+  </ThingDef>
+
+  <!-- Take-off points: painted threshold stripes in three widths, one build-menu dropdown, smallest first, one 1-9
+       number list between them. An aircraft's Line up button taxis to the nearest one it can take off from. -->
+  <DesignatorDropdownGroupDef>
+    <defName>AircraftTakeoffPoints</defName>
+    <label>take-off point</label>
+  </DesignatorDropdownGroupDef>
+
+  <ThingDef Name="AircraftTakeoffPointBase" ParentName="BuildingBase" Abstract="True">
+    <description>Painted threshold stripes at the end of a runway, with the runway's number: an aircraft lines up centred on the stripes with its nose toward the number, ready to roll. The aircraft's Line up button taxis to the nearest take-off point it can use. Place it inside a beacon runway with the whole strip ahead of it clear. Comes in three widths (5x3, 7x3 and 9x3) to match your runway; they work the same. Every take-off point on the map, whatever its size, gets its own number, 1 to 9.</description>
+    <thingClass>Building</thingClass>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <pathCost>0</pathCost>
+    <rotatable>true</rotatable>
+    <useHitPoints>false</useHitPoints>
+    <castEdgeShadows>false</castEdgeShadows>
+    <staticSunShadowHeight>0</staticSunShadowHeight>
+    <tickerType>Never</tickerType>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <statBases>
+      <WorkToBuild>0</WorkToBuild>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <designationCategory>VF_Vehicles</designationCategory>
+    <designatorDropdown>AircraftTakeoffPoints</designatorDropdown>
+    <selectable>true</selectable>
+  </ThingDef>
+
+  <ThingDef ParentName="AircraftTakeoffPointBase">
+    <defName>AircraftTakeoffPoint</defName>
+    <label>take-off point (5x3)</label>
+    <graphicData>
+      <texPath>Airfield/Markings/TakeoffPoint_5x3</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5, 3)</drawSize>
+    </graphicData>
+    <uiIconPath>Airfield/Markings/TakeoffPoint_5x3_Icon</uiIconPath>
+    <uiOrder>2999.1</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="AircraftTakeoffPointBase">
+    <defName>AircraftTakeoffPointSevenWide</defName>
+    <label>take-off point (7x3)</label>
+    <graphicData>
+      <texPath>Airfield/Markings/TakeoffPoint_7x3</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(7, 3)</drawSize>
+    </graphicData>
+    <uiIconPath>Airfield/Markings/TakeoffPoint_7x3_Icon</uiIconPath>
+    <uiOrder>2999.2</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="AircraftTakeoffPointBase">
+    <defName>AircraftTakeoffPointNineWide</defName>
+    <label>take-off point (9x3)</label>
+    <graphicData>
+      <texPath>Airfield/Markings/TakeoffPoint_9x3</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(9, 3)</drawSize>
+    </graphicData>
+    <uiIconPath>Airfield/Markings/TakeoffPoint_9x3_Icon</uiIconPath>
+    <uiOrder>2999.3</uiOrder>
+  </ThingDef>
+
+  <!-- Runway beacon: four on the corner tiles of a rectangle mark a runway (the whole rectangle, beacon tiles included).
+       Flat and walk-over, so it never blocks the strip it marks. Its light colour can be picked; the lens follows it.
+       Research: Aerial Vehicles with Vanilla Vehicles Expanded, else Microelectronics (Patches/Airfield_BeaconResearch.xml). -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>AircraftRunwayBeacon</defName>
+    <label>runway beacon</label>
+    <description>A flush-mounted runway marker light. Place four on the corner tiles of a rectangle to mark a runway: fixed-wing aircraft take off from and land on marked runways only, and the strip inside must be built floor or smoothed stone with no roof (some aircraft can also use dry, level ground). Aircraft taxi straight over it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Airfield/RunwayBeacon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <pathCost>0</pathCost>
+    <rotatable>false</rotatable>
+    <castEdgeShadows>false</castEdgeShadows>
+    <staticSunShadowHeight>0</staticSunShadowHeight>
+    <tickerType>Never</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+      <Mass>4</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <building>
+      <isEdifice>false</isEdifice>
+      <ai_neverTrashThis>true</ai_neverTrashThis>
+    </building>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>VF_Vehicles</designationCategory>
+    <constructEffect>ConstructMetal</constructEffect>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,170,80,0)</glowColor>
+        <colorPickerEnabled>true</colorPickerEnabled>
+        <darklightToggle>true</darklightToggle>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

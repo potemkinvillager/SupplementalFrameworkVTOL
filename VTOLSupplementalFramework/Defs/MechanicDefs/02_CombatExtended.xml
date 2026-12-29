@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mechanics in the "Combat Extended" group. ported = its code is in this build; takeover = where older mods keep their own copy. -->
+<Defs>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CeCollisionBox</defName>
+    <label>CE collision box</label>
+    <description>Airframe-sized collision box instead of one cell.</description>
+    <group>Combat Extended</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_CE_FwaCollision</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_CE_CollisionBodyFactors</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_CE_CollisionBodyFactors</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CeOneOuterPart</defName>
+    <label>CE one outer part</label>
+    <description>Every footprint cell has a component, so hits count.</description>
+    <group>Combat Extended</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_CE_FwaOneOuterPart</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_CE_TryPenetrateComponents_OnePart</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_CE_TryPenetrateComponents_OnePart</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CeConvergingPods</defName>
+    <label>CE converging pods</label>
+    <description>Off-axis launch points aim at the target.</description>
+    <group>Combat Extended</group>
+    <scope>Both</scope>
+    <source>Hind, Mongoose</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_FireTurret_Converge</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_FireTurret_Converge</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CeShotHeightInFlight</defName>
+    <label>CE shot height in flight</label>
+    <description>Rounds are drawn from the airframe, not 10 cells up. Rocket pods aim at the ground at the target, so misses land beside it.</description>
+    <group>Combat Extended</group>
+    <scope>Helicopters</scope>
+    <source>Mongoose</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_VtolCeShotHeight_Flat</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CeTimeFuze</defName>
+    <label>CE time fuze</label>
+    <description>Airburst rounds from turrets don't burst at the muzzle.</description>
+    <group>Combat Extended</group>
+    <scope>Both</scope>
+    <source>Hind</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_ProjectileCEBursting_VehicleDistance</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CeOneFleeATick</defName>
+    <label>CE one flee a tick</label>
+    <description>Cannon bursts no longer spam flee jobs.</description>
+    <group>Combat Extended</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters, A-10</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_OneFleePerTick</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_OneFleePerTick</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_OneFleePerTick</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CeBombDamageAndFragments</defName>
+    <label>CE bomb damage and fragments</label>
+    <description>Framework heavy bombs with BombFragmentsExtension throw CE fragments from their burst (Mk 82 class: 700 damage, 70 MPa, 60/120 fragments), capped by maxRange. The jets' own bombs keep their own copy.</description>
+    <group>Combat Extended</group>
+    <scope>Both</scope>
+    <source>A-10 zzzzd</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CeAmmoLoopFix</defName>
+    <label>CE ammo loop fix</label>
+    <description>Rearming with two ammo kinds no longer loops.</description>
+    <group>Combat Extended</group>
+    <scope>Both</scope>
+    <source>A-10 zzzw, Mongoose</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CeSharedAmmoDefs</defName>
+    <label>CE shared ammo defs</label>
+    <description>57 mm rocket set (AP, impact, penetrator), its category, research and descriptions: byte-identical copies in CE/, so older mods' copies and the framework's load as one.</description>
+    <group>Combat Extended</group>
+    <scope>Both</scope>
+    <source>Mongoose, Hind</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CeRealNameLabels</defName>
+    <label>CE real-name labels</label>
+    <description>CE real names refreshed on saved turrets.</description>
+    <group>Combat Extended</group>
+    <scope>Both</scope>
+    <source>A-10, Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_TurretLabelsOnSpawn</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_TurretLabelsOnSpawn</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_StoredMunitionCookOff</defName>
+    <label>stored munition cook-off</label>
+    <description>Stored bombs and missiles cook off when set alight or badly hit (CompProperties_StoredMunitionCookOff); older mods' own cook-off comps are swapped for it.</description>
+    <group>Combat Extended</group>
+    <scope>Both</scope>
+    <source>A-10, Hind, Mongoose</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+</Defs>

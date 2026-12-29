@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Loaded only without Vanilla Vehicles Expanded (LoadFolders.xml). Transport Helicopters, split off the shared
+     Helicopters project (Mongoose_Helicopters, now Combat Helicopters) on 2026-12-18. The transport helicopters'
+     blueprints are moved onto it at start-up, and it is hidden when no loaded mod needs it. Its particulars and place
+     on the research tab come from Defs/Research/VSF_AircraftResearch.xml.
+     Light Helicopters (2026-12-18): for light helicopter mods to name in their blueprints; hidden until one does. -->
+<Defs>
+  <ResearchProjectDef>
+    <defName>VSF_TransportHelicopters</defName>
+    <label>transport helicopters</label>
+    <description>Build rotary-wing transports: turbine-driven rotors, heavy-lift gearboxes and the flight controls to carry troops and slung cargo. Unlocks transport helicopters.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <researchViewX>0</researchViewX>
+    <researchViewY>0</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>VSF_LightHelicopters</defName>
+    <label>light helicopters</label>
+    <description>Build small, light rotary-wing aircraft: a single turbine, a simple rotor head and basic flight instruments. Unlocks light helicopters.</description>
+    <baseCost>2000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <researchViewX>0</researchViewX>
+    <researchViewY>0</researchViewY>
+  </ResearchProjectDef>
+</Defs>

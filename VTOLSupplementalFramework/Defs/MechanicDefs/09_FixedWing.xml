@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mechanics in the "Fixed-wing module" group. ported = its code is in this build; takeover = where older mods keep their own copy. -->
+<Defs>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_FixedWingFlightCore</defName>
+    <label>fixed-wing flight core</label>
+    <description>Fixed-wing take-off, flight, landing and taxi, with the 1.7 fixes.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>Fixed-Wing Framework 20h</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_RunwaysAndBeacons</defName>
+    <label>runways and beacons</label>
+    <description>Runways from four beacons, beacon research and colour.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>Fixed-Wing Framework 20h</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_SharedAirfield</defName>
+    <label>shared airfield</label>
+    <description>One neutral parking spot, take-off point and beacon set.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>A-10 zzzzc</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_RunwayMarkingsAndPadClearing</defName>
+    <label>runway markings and pad clearing</label>
+    <description>Numbered pads, 5/7/9-wide take-off points, plants kept off pads.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>Harrier 19w</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_ShortRolloutAndRoughFieldGear</defName>
+    <label>short rollout and rough-field gear</label>
+    <description>Brake within landingRolloutCells of touchdown; with the upgrade node named in roughFieldGearNode fitted, runways on dry natural ground (not marsh, mud or water). Opt in through FixedWingProperties.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>Prowler, Su-25</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_Strafing</defName>
+    <label>strafing</label>
+    <description>Targeted strafe, line-up timing, re-aim and lead on movers, drag runs.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>A-10 zzzzk, Harrier 26l</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_RunPreview</defName>
+    <label>run preview</label>
+    <description>Strike zone, reticles and chevrons.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>A-10</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_Bombing</defName>
+    <label>bombing</label>
+    <description>Bomb runs on the real load, heavy bomb projectile, dive bombing.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>A-10, Fixed-Wing Framework</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_RocketPasses</defName>
+    <label>rocket passes</label>
+    <description>N rockets a pass instead of the whole rack.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>Harrier</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_FreeHeadingMissileRuns</defName>
+    <label>free-heading missile runs</label>
+    <description>Missile runs on any heading.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>A-10</source>
+    <ported>false</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_AirToAir</defName>
+    <label>air-to-air</label>
+    <description>Gun passes on aircraft; AAM reach over roofs and fog.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>Harrier, A-10</source>
+    <ported>false</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_SortiesAndWorldFlight</defName>
+    <label>sorties and world flight</label>
+    <description>Sorties and raids on the world map, sortie fuel fix.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>Fixed-Wing Framework, A-10</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_ReturnToBase</defName>
+    <label>return to base</label>
+    <description>Home when munitions are spent or fuel runs low.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>Harrier</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_VerticalLanding</defName>
+    <label>vertical landing</label>
+    <description>Hover-capable jets slow to a hover and land on any spot.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>Harrier</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_BombSprites</defName>
+    <label>bomb sprites</label>
+    <description>Standby option for jets on the framework's flight code: with a BombSpritesExtension on the vehicle def, the body sprite follows a rack's loaded count (retexture prefix + One to Ten). The A-10, Su-25 and Harrier keep their own copies.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>Harrier</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_PropWashAndShortMessages</defName>
+    <label>prop wash and short messages</label>
+    <description>Downwash flecks; shorter framework messages.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>Fixed-Wing Framework, Harrier</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_FloatWake</defName>
+    <label>float wake and ripples</label>
+    <description>Aircraft on floats (FloatWakeExtension) disturb the water: ripple rings while afloat, a V wake and foam behind the floats while taxiing, white water thrown off the floats on the take-off run and the landing rollout, and a splash on touching down on water.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>Twin Otter &amp; Caravan</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_MapEdgeFlight</defName>
+    <label>map-edge flight</label>
+    <description>Every fixed-wing aircraft on the framework bends its heading away from a map edge it can't turn short of, slides an off-map landing join point back onto the map, and flies a move order straight to its cell before starting the orbit. FixedWingEdgeExtension.flightMargin lets an aircraft fly closer to the edge (the C-130: 1 cell).</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>C-130 &amp; C-295, Twin Otter &amp; Caravan</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.c130hercules</mod>
+        <classes>
+          <li>Patch_HerculesEdgeAvoidance</li>
+          <li>Patch_HerculesFlightMargin</li>
+          <li>Patch_HerculesHitboxAtEdge</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.transportaircraft</mod>
+        <classes>
+          <li>Patch_AircraftEdgeAvoidance</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_AirLighting</defName>
+    <label>lighting over mountains</label>
+    <description>With AirLightingExtension an airborne aircraft is lit evenly by the sky over roofs and fog instead of darkening patch by patch, its guns follow, and its shadow fades with the open sky under it instead of blinking.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>C-130 &amp; C-295, Twin Otter &amp; Caravan</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.c130hercules</mod>
+        <classes>
+          <li>Patch_HerculesDrawAirborneAbove</li>
+          <li>Patch_HerculesSkipFogRedraw</li>
+          <li>Patch_HerculesBodyTint</li>
+          <li>Patch_HerculesSmoothShadow</li>
+          <li>Patch_HerculesTurretsAbove</li>
+          <li>Patch_HerculesTurretTint</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.transportaircraft</mod>
+        <classes>
+          <li>Patch_AircraftDrawAirborneAbove</li>
+          <li>Patch_AircraftSkipFogRedraw</li>
+          <li>Patch_AircraftBodyTint</li>
+          <li>Patch_AircraftSmoothShadow</li>
+          <li>Patch_AircraftTurretsAbove</li>
+          <li>Patch_AircraftTurretTint</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_WingClearance</defName>
+    <label>wing clearance on narrow runways</label>
+    <description>With WingClearanceExtension the runway only needs to be fuselage-wide; the wing zone beside it must be clear of tall things, outlined on the runway preview and shown red where blocked.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>C-130 &amp; C-295, Twin Otter &amp; Caravan</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.c130hercules</mod>
+        <classes>
+          <li>Patch_HerculesWingClearance</li>
+          <li>Patch_HerculesWingZoneDraw</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.transportaircraft</mod>
+        <classes>
+          <li>Patch_AircraftWingClearance</li>
+          <li>Patch_AircraftWingZoneDraw</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CrashFires</defName>
+    <label>crash-landing fires</label>
+    <description>With CrashFireExtension a crash landing starts 1-2 real fires on the airframe that burn the part under them until put out (the framework already takes 20-30% off every part).</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>C-130 &amp; C-295, Twin Otter &amp; Caravan</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.c130hercules</mod>
+        <classes>
+          <li>Patch_AircraftFireCalcs</li>
+          <li>Patch_CrashLandingFires</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.transportaircraft</mod>
+        <classes>
+          <li>Patch_AircraftFireCalcs</li>
+          <li>Patch_CrashLandingFires</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_Propellers</defName>
+    <label>spinning propellers</label>
+    <description>With PropellerExtension edge-on propellers are drawn from the framework's rotor spin: crisp at spin-up, blurred at speed, one steady band near full spin.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>C-130 &amp; C-295, Twin Otter &amp; Caravan</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.c130hercules</mod>
+        <classes>
+          <li>Patch_DrawPropellers</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.transportaircraft</mod>
+        <classes>
+          <li>Patch_DrawPropellers</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_FixedWingFlareEvasion</defName>
+    <label>fixed-wing flare evasion</label>
+    <description>While a fixed-wing aircraft's flares are in the air, shots from turrets, vehicles and mechanoids miss it with the flares' evasionWithFlares in all (the in-flight evasion is rolled first).</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>C-130 &amp; C-295</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.c130hercules</mod>
+        <classes>
+          <li>Patch_HerculesFlareMiss</li>
+          <li>Patch_CE_HerculesFlareMiss</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_LandingRoll</defName>
+    <label>landing roll profile</label>
+    <description>With LandingRollExtension the aircraft holds most of its speed after touchdown, then brakes firmly over the last part of the roll, stopping on the same spot with no slow creep.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>C-130 &amp; C-295</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.c130hercules</mod>
+        <classes>
+          <li>Patch_HerculesLandingRoll</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_FixedWingRoles</defName>
+    <label>fixed-wing role conversions</label>
+    <description>Airdrop of cargo, pawns and vehicles with parachutes or free fall (and prisoner drops), the gunship orbit and its guns, the crop sprayer (Agent Orange, retardant, gas, and the pollution it leaves), the vehicle bay, Search and Rescue searchlight, illumination and disruptor flares, Anomaly sensors, settlement visits, cargo loading, safe disembark, build-terrain checks, the either-or upgrade tab and the dev buttons. Any aircraft whose def carries their comps or extensions gets them; the C-130 and C-295 are taken over with their own numbers.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>C-130 &amp; C-295 18a</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.c130hercules</mod>
+        <classes>
+          <li>Patch_AgentOrangeNotInPollutionPercent</li>
+          <li>Patch_AgentOrangeNotInTotalPollution</li>
+          <li>Patch_AgentOrangeOtherPollution</li>
+          <li>Patch_DropMoodOnlyOnMap</li>
+          <li>Patch_DropMoodOnlyOnMapDef</li>
+          <li>Patch_GunshipKeepAutoTargeting</li>
+          <li>Patch_GunshipNoClockwiseOrbit</li>
+          <li>Patch_GunshipOrbitGuidance</li>
+          <li>Patch_HerculesBayCargoShare</li>
+          <li>Patch_HerculesBayDrawOffset</li>
+          <li>Patch_HerculesBayPawnsAll</li>
+          <li>Patch_HerculesBayPawnsOfPlayer</li>
+          <li>Patch_HerculesBuildTerrain</li>
+          <li>Patch_HerculesCrewReport</li>
+          <li>Patch_HerculesKeepLoadButtons</li>
+          <li>Patch_HerculesLoadCargo</li>
+          <li>Patch_HerculesSafeDisembarkAll</li>
+          <li>Patch_HerculesSettlementVisits</li>
+          <li>Patch_HerculesUpgradesTab_EitherOr</li>
+          <li>Patch_HerculesUpgradesTab_FittedMark</li>
+          <li>Patch_RetardantNoAttachFire</li>
+          <li>Patch_RetardantNoFireChance</li>
+          <li>Patch_RetardantNoFireStart</li>
+          <li>Patch_SprayerNeedsBiotech</li>
+          <li>Patch_StandardNodeReadFitted</li>
+        </classes>
+        <components>
+          <li>MapComponent_AgentOrange</li>
+          <li>MapComponent_Searchlight</li>
+          <li>GameComponent_HerculesDrops</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_ElectronicWarfare</defName>
+    <label>jamming, EW pods and anti-radiation missiles</label>
+    <description>Standby option for jets on the framework's flight code (ElectronicWarfareExtension and CompProperties_ElectronicWarfare on the vehicle def): "Jam area" circles a cell and silences turrets, shields and flickers power inside the field; under CE the field depends on the EW pods loaded; anti-radiation missiles (Projectile_AntiRadiationMissile) home on turrets, built from parts loaded aboard. The Prowler keeps its own copy.</description>
+    <group>Fixed-wing module</group>
+    <scope>Jets</scope>
+    <source>EA-6B Prowler 18a</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+</Defs>

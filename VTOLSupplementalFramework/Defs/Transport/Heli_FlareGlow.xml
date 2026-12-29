@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The flares' real light: one invisible glower per dispenser side, moved to the middle of that side's burning flares
+       (MapComponent_Flares respawns it on the new cell at most every 15 ticks) and destroyed when they burn out. Never
+       drawn, ticked, selected or damaged; any left over from a save are cleared away on load. -->
+  <ThingDef>
+    <defName>Heli_FlareGlow</defName>
+    <label>flare light</label>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Ethereal</category>
+    <drawerType>None</drawerType>
+    <tickerType>Never</tickerType>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <passability>Standable</passability>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <rotatable>false</rotatable>
+    <comps>
+      <!-- Four flares a side: a warm white light, full-bright core 2.5 cells, fading out to 7 cells. -->
+      <li Class="CompProperties_Glower">
+        <glowRadius>7</glowRadius>
+        <overlightRadius>2.5</overlightRadius>
+        <glowColor>(255,240,210,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Fixed-wing roles (03n): VSF's own jobs, work givers and thought for the spray tank, flare racks and prisoner
+       drops (Source/VTOLSupplemental/Roles), so they work with no aircraft mod supplying them. -->
+  <JobDef>
+    <defName>VSF_LoadSprayTank</defName>
+    <driverClass>VTOLSupplemental.Roles.JobDriver_LoadSprayTank</driverClass>
+    <reportString>loading TargetA into the spray tank of TargetB.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+  <JobDef>
+    <defName>VSF_DrainSprayTank</defName>
+    <driverClass>VTOLSupplemental.Roles.JobDriver_DrainSprayTank</driverClass>
+    <reportString>draining the spray tank of TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+  <WorkGiverDef>
+    <defName>VSF_ServiceSprayTank</defName>
+    <label>fill an aircraft's spray tank</label>
+    <giverClass>VTOLSupplemental.Roles.WorkGiver_ServiceSprayTank</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>80</priorityInType>
+    <verb>fill the spray tank of</verb>
+    <gerund>filling the spray tank of</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+  <JobDef>
+    <defName>VSF_LoadFlareRack</defName>
+    <driverClass>VTOLSupplemental.Roles.JobDriver_LoadFlareRack</driverClass>
+    <reportString>loading flares into TargetB.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+  <WorkGiverDef>
+    <defName>VSF_LoadFlareRack</defName>
+    <label>load illumination flares into an aircraft</label>
+    <giverClass>VTOLSupplemental.Roles.WorkGiver_LoadFlareRack</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>79</priorityInType>
+    <verb>load flares into</verb>
+    <gerund>loading flares into</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+  <ThoughtDef>
+    <defName>VSF_PrisonersVanished</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>prisoners disappeared</label>
+        <description>Those prisoners just disappeared, and nobody's saying where they went. I've got questions.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

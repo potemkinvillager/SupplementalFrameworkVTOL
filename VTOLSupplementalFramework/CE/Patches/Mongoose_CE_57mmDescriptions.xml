@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Ammo_57mmRocket_HE" and not(description)]</xpath>
+    <success>Always</success>
+    <value>
+      <description>An unguided 57mm rocket with a high-explosive fragmentation warhead, effective against infantry and light structures.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Ammo_57mmRocket_HEAT" and not(description)]</xpath>
+    <success>Always</success>
+    <value>
+      <description>An unguided 57mm rocket with a shaped-charge warhead that punches through armour.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Ammo_57mmRocket_Thermobaric" and not(description)]</xpath>
+    <success>Always</success>
+    <value>
+      <description>An unguided 57mm rocket with a thermobaric warhead that produces a wide, intense fire blast.</description>
+    </value>
+  </Operation>
+</Patch>

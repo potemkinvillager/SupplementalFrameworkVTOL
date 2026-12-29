@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mechanics in the "Shared defs" group. ported = its code is in this build; takeover = where older mods keep their own copy. -->
+<Defs>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_NoVVEResearch</defName>
+    <label>aircraft research</label>
+    <description>Aircraft research nodes: the framework sets their cost, prerequisites and text (Defs/Research). Light Helicopters and Transport Helicopters stand on Microelectronics, Light Transport and Transport Aircraft hang below it (without VVE the light node comes first when both are in use); Jet Aircraft and Combat Helicopters sit right of Archogenetics and Recon Armour. Only nodes a loaded mod uses appear. Runway parts need any one of Light Transport, Transport or Jet Aircraft, the cargo net Transport Helicopters (with VVE, Aerial Vehicles); with none loaded they are hidden.</description>
+    <group>Shared defs</group>
+    <scope>Both</scope>
+    <source>Mongoose, Prowler, C-130, Transport Aircraft</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_KeyedTextAndTextures</defName>
+    <label>keyed text and textures</label>
+    <description>Strings, gizmo pictures, markings, propeller and flare art, and the jobs, work givers, hediffs and thoughts the mechanics use all ship inside VSF, so no feature depends on an aircraft mod's files.</description>
+    <group>Shared defs</group>
+    <scope>Both</scope>
+    <source>All</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+</Defs>

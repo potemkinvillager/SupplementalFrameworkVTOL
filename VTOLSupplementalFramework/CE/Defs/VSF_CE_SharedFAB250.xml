@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 03q, shared FAB-250 (Source/VTOLSupplemental/Weapons/SharedMk82.cs, mechanic VSF_SharedFAB250), on request: under
+     Combat Extended one FAB-250 item loads on every aircraft that carries FAB-250s (the Su-25 and the Tu-16). The Su-25's
+     own item (Frogfoot_FAB250Bomb) turns into it. Same numbers as the Su-25's: 60 steel, 45 chemfuel, 2 components,
+     4500 work, one to a stack, 36 kg (05s, about 0.145 of the real 250 kg like the cluster bombs), bulk 20, its sprite. Without CE both aircraft load steel (60 a bomb) and share
+     already, so this file loads only with CE. A stored one that catches fire or is badly hit cooks off as a FAB-250:
+     700 damage at 70 MPa over 7.5 cells plus 60 large and 120 small fragments within 15 cells (as the Su-25's bomb). -->
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>VSFW_FAB250Bomb</defName>
+    <label>FAB-250</label>
+    <description>A 250 kg FAB-250 general-purpose high-explosive aircraft bomb. Too heavy to carry more than one at a time; colonists load it onto a landed aircraft's bomb racks. Fits every aircraft that carries FAB-250s. Keep it away from fire: set alight or badly damaged, it cooks off.</description>
+    <graphicData>
+      <texPath>VSF/FixedWing/Ammo/VSFW_FAB250</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tickerType>Normal</tickerType>
+    <comps>
+      <li Class="VTOLSupplemental.FixedWing.Mechanics.CompProperties_FwaBombCookOff">
+        <projectile>VSFW_Projectile_FAB250Bomb</projectile>
+      </li>
+    </comps>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <MarketValue>200</MarketValue>
+      <Mass>36</Mass>
+      <Bulk>20</Bulk>
+      <Flammability>0.5</Flammability>
+      <WorkToMake>4500</WorkToMake>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeability>Sellable</tradeability>
+    <costList>
+      <Steel>60</Steel>
+      <Chemfuel>45</Chemfuel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- The cook-off's bomb (each aircraft drops its own projectile def, timed for its speed). -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>VSFW_Projectile_FAB250Bomb</defName>
+    <label>FAB-250</label>
+    <thingClass>VTOLSupplemental.FixedWing.Projectile_HeavyBomb</thingClass>
+    <graphicData>
+      <texPath>VSF/FixedWing/Projectiles/VSFW_FAB250_Falling</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2, 1.2)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>700</damageAmountBase>
+      <armorPenetrationBase>70</armorPenetrationBase>
+      <explosionRadius>7.5</explosionRadius>
+      <explosionDamageFalloff>true</explosionDamageFalloff>
+      <explosionChanceToStartFire>0.3</explosionChanceToStartFire>
+      <flyOverhead>true</flyOverhead>
+      <speed>30</speed>
+    </projectile>
+    <modExtensions>
+      <li Class="VTOLSupplemental.FixedWing.BombFallExtension">
+        <fallTicks>130</fallTicks>
+        <easePower>3</easePower>
+      </li>
+      <li Class="VTOLSupplemental.Weapons.BombFragmentsExtension">
+        <large>60</large>
+        <small>120</small>
+        <maxRange>15</maxRange>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

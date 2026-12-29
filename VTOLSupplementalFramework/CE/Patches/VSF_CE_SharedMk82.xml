@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 03o, shared Mk. 82 (Source/VTOLSupplemental/Weapons/SharedMk82.cs): under Combat Extended the framework's 500 lb bomb
+     item becomes the one Mk. 82 HE that the A-10 and the Harrier both load (their old items turn into it). Same
+     numbers as both jets' items: 60 steel, 45 chemfuel, 2 components, 4500 work, one to a stack, 33 kg (05s, about 0.145 of the real 227 kg like the cluster bombs), bulk 20;
+     the Harrier's sprite. A stored one that catches fire or is badly hit cooks off as a jet's Mk. 82. -->
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VSFW_Bomb500lb"]/label</xpath>
+    <value>
+      <label>Mk. 82 HE</label>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VSFW_Bomb500lb"]/description</xpath>
+    <value>
+      <description>A 500 lb (227 kg) Mk. 82 general-purpose high-explosive aircraft bomb. Too heavy to carry more than one at a time; colonists load it onto a landed aircraft's bomb rack. Fits every aircraft that carries Mk. 82s.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VSFW_Bomb500lb"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>60</Steel>
+        <Chemfuel>45</Chemfuel>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VSFW_Bomb500lb"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>4500</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VSFW_Bomb500lb"]/stackLimit</xpath>
+    <value>
+      <stackLimit>1</stackLimit>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VSFW_Bomb500lb"]/statBases/Mass</xpath>
+    <value>
+      <Mass>33</Mass>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="VSFW_Bomb500lb"]/statBases/Bulk</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="VSFW_Bomb500lb"]/statBases/Bulk</xpath>
+      <value>
+        <Bulk>20</Bulk>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="VSFW_Bomb500lb"]/statBases</xpath>
+      <value>
+        <Bulk>20</Bulk>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VSFW_Bomb500lb"]/graphicData/texPath</xpath>
+    <value>
+      <texPath>VSF/FixedWing/Ammo/VSFW_Mk82</texPath>
+    </value>
+  </Operation>
+  <!-- Cook-off: goes off as the Harrier's Mk. 82 if that mod is loaded, else the A-10's, else the framework's bomb. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="VSFW_Bomb500lb"]</xpath>
+    <value>
+      <tickerType>Normal</tickerType>
+      <comps>
+        <li Class="VTOLSupplemental.FixedWing.Mechanics.CompProperties_FwaBombCookOff">
+          <projectile>VSFW_Projectile_Bomb500lb</projectile>
+        </li>
+      </comps>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Harrier_Projectile_Mk82Bomb"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="VSFW_Bomb500lb"]/comps/li[@Class="VTOLSupplemental.FixedWing.Mechanics.CompProperties_FwaBombCookOff"]/projectile</xpath>
+      <value>
+        <projectile>Harrier_Projectile_Mk82Bomb</projectile>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="Warthog_Projectile_Mk82Bomb"]</xpath>
+      <match Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VSFW_Bomb500lb"]/comps/li[@Class="VTOLSupplemental.FixedWing.Mechanics.CompProperties_FwaBombCookOff"]/projectile</xpath>
+        <value>
+          <projectile>Warthog_Projectile_Mk82Bomb</projectile>
+        </value>
+      </match>
+    </nomatch>
+  </Operation>
+</Patch>

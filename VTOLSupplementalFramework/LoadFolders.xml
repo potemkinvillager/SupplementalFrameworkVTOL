@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<loadFolders>
+  <!-- CE/ loads only with Combat Extended: the shared 57 mm rocket set (byte-identical copies of the Mongoose's and
+       Hind's CE files; keep them identical, change all three together). -->
+  <v1.7>
+    <li>/</li>
+    <li IfModActive="CETeam.CombatExtended">CE</li>
+    <li IfModNotActive="OskarPotocki.VanillaVehiclesExpanded">NoVVE</li>   <!-- Powered Flight, Light and Transport Helicopters research -->
+  </v1.7>
+</loadFolders>

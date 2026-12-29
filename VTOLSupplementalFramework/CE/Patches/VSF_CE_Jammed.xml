@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- CE aims with AimingAccuracy as well as ShootingAccuracyPawn; jammed mechanoids lose half of both. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="VSF_Jammed"]/stages/li/statFactors</xpath>
+    <value>
+      <AimingAccuracy>0.5</AimingAccuracy>
+    </value>
+  </Operation>
+</Patch>

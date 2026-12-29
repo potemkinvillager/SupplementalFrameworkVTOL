@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 05x: float wake (MapComponent_FloatWake, FloatWakeExtension). Rings come from the game's own WaterRipple and
+       WaterSplash flecks; these three are the wake arms, the foam behind the floats and the white water thrown off them
+       on the take-off run, the landing rollout and the touchdown. All white; the colour and strength are set per fleck. -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>VSFW_FloatWakeLine</defName>
+    <graphicData>
+      <texPath>VSF/FixedWing/Effects/WakeLine</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>0.5</solidTime>
+    <fadeOutTime>2.6</fadeOutTime>
+    <growthRate>0.12</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>VSFW_FloatWakeFoam</defName>
+    <graphicData>
+      <texPath>VSF/FixedWing/Effects/WakeFoam</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.15</fadeInTime>
+    <solidTime>0.35</solidTime>
+    <fadeOutTime>1.9</fadeOutTime>
+    <growthRate>0.22</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>VSFW_FloatWhiteWater</defName>
+    <graphicData>
+      <texPath>VSF/FixedWing/Effects/WakeFoam</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.15</solidTime>
+    <fadeOutTime>0.6</fadeOutTime>
+    <growthRate>0.9</growthRate>
+  </FleckDef>
+</Defs>

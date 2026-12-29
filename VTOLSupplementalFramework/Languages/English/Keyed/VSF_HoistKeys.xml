@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <VSF_HoistKeyLift>Rescue hoist: winch up hotkey</VSF_HoistKeyLift>
+  <VSF_HoistKeyLower>Rescue hoist: winch down hotkey</VSF_HoistKeyLower>
+  <VSF_HoistKeyTip>Presses the rescue hoist's winch up or winch down button on a selected helicopter. Unassigned by default. Click the key button, then press the key to use; Escape cancels. Also listed in the game's keyboard options.</VSF_HoistKeyTip>
+  <VSF_HoistKeyNone>(not assigned)</VSF_HoistKeyNone>
+  <VSF_HoistKeyClear>Clear</VSF_HoistKeyClear>
+  <VSF_HoistKeyPress>Press a key for "{0}".\n\nEscape cancels.</VSF_HoistKeyPress>
+  <VSF_HoistKeyConflictTitle>Key already in use</VSF_HoistKeyConflictTitle>
+  <VSF_HoistKeyConflict>{0} is already bound to:\n\n{2}\n\nUse it for "{1}" anyway? Both would respond to the key. Or move it here and unbind it from the above.</VSF_HoistKeyConflict>
+  <VSF_HoistKeyAssignAnyway>Assign anyway</VSF_HoistKeyAssignAnyway>
+  <VSF_HoistKeyMove>Move it here</VSF_HoistKeyMove>
+</LanguageData>

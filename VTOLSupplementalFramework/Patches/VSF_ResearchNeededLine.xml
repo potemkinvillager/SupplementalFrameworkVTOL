@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Research-needed line (03m): the same trees as before. Nothing happens when the tree isn't loaded. -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Harrier_UpgradeTree"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Harrier_UpgradeTree"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Upgrades.ResearchNeededLineExtension" />
+      </value>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>VSFW_RearmVehicle</defName>
+    <driverClass>VTOLSupplemental.FixedWing.JobDriver_RearmVehicle</driverClass>
+    <reportString>rearming TargetB.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>VSFW_RearmVehicle</defName>
+    <label>rearm aircraft</label>
+    <giverClass>VTOLSupplemental.FixedWing.WorkGiver_RearmVehicle</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>80</priorityInType>
+    <verb>rearm</verb>
+    <gerund>rearming</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

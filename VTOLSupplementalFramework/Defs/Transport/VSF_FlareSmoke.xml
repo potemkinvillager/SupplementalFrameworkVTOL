@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Flare smoke over fog of war (from the A-10 zzzzp): drawn on a layer above the fog, so flares over unexplored ground
+       still trail smoke (Source/VTOLSupplemental/Transport/Flares/MapComponent_Flares.cs). Tinted by the flare's smokeColor. -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>VSF_FlareSmokeHigh</defName>
+    <graphicData>
+      <texPath>Things/Mote/Smoke</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>Silhouettes</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.3</solidTime>
+    <fadeOutTime>1.4</fadeOutTime>
+    <growthRate>0.5</growthRate>
+  </FleckDef>
+</Defs>

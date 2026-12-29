@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <VSFW_TakeOffLabel>Take off</VSFW_TakeOffLabel>
+  <VSFW_TakeOffDesc>Start the aircraft and enter flight mode.</VSFW_TakeOffDesc>
+  <VSFW_LandLabel>Land</VSFW_LandLabel>
+  <VSFW_LandDesc>Land at the aircraft's current position.</VSFW_LandDesc>
+  <VSFW_SaveLandingSpotLabel>Save landing spot</VSFW_SaveLandingSpotLabel>
+  <VSFW_AutoLandLabel>Auto land</VSFW_AutoLandLabel>
+  <VSFW_AutoLandDesc>Land to the saved landing spot at {0}. Right-click to clear the saved spot.</VSFW_AutoLandDesc>
+  <VSFW_AutoLandingStarted>{0}: auto landing at {1}.</VSFW_AutoLandingStarted>
+  <VSFW_LandingSpotSaved>{0}: landing spot saved at {1}.</VSFW_LandingSpotSaved>
+  <VSFW_LandingSpotCleared>{0}: landing spot cleared.</VSFW_LandingSpotCleared>
+  <VSFW_LandingSpotInvalid>{0}: saved landing spot is no longer valid.</VSFW_LandingSpotInvalid>
+  <VSFW_ClearLandingSpotLabel>Clear saved landing spot at {0}</VSFW_ClearLandingSpotLabel>
+  <VSFW_ClearLandingSpotNone>No saved landing spot for this map.</VSFW_ClearLandingSpotNone>
+  <VSFW_CannotLandBlocked>{0}: landing area is blocked.</VSFW_CannotLandBlocked>
+  <VSFW_EmergencyLanding>{0}: out of fuel, emergency landing.</VSFW_EmergencyLanding>
+  <VSFW_CrashLanding>{0}: crash landed after taking {1} collision damage.</VSFW_CrashLanding>
+  <VSFW_CrashDestroyed>{0}: destroyed during landing.</VSFW_CrashDestroyed>
+  <VSFW_BoardNearbyLabel>Board nearby</VSFW_BoardNearbyLabel>
+  <VSFW_BoardNearbyDesc>Board nearby pawns into this vehicle.</VSFW_BoardNearbyDesc>
+  <VSFW_DisembarkCrewLabel>Disembark crew</VSFW_DisembarkCrewLabel>
+  <VSFW_DisembarkCrewDesc>Land if needed, then disembark passenger-role pawns. Press again before landing to include gunner roles.</VSFW_DisembarkCrewDesc>
+  <VSFW_BoardNearbyLandingLabel>Board nearby</VSFW_BoardNearbyLandingLabel>
+  <VSFW_BoardNearbyLandingDesc>Land if needed, then order nearby pawns to board this vehicle.</VSFW_BoardNearbyLandingDesc>
+  <!-- <VSFW_CrewNoSeats>No crew seats configured.</VSFW_CrewNoSeats> -->
+  <VSFW_CrewCannotChangeNow>Crew can only board or disembark while the aircraft is grounded.</VSFW_CrewCannotChangeNow>
+  <VSFW_CannotBoardAirborne>{0} is airborne.</VSFW_CannotBoardAirborne>
+  <VSFW_CannotBoardOrLoadAirborne>{0} can only board pawns or load cargo while grounded.</VSFW_CannotBoardOrLoadAirborne>
+  <VSFW_CannotDisembarkCrewAirborne>{0} can only disembark crew while grounded.</VSFW_CannotDisembarkCrewAirborne>
+  <VSFW_CannotDisembarkPilotAirborne>{0}'s pilot cannot disembark while airborne.</VSFW_CannotDisembarkPilotAirborne>
+
+  <!-- <VSFW_BoardNearbyComplete>{0}: ordered {1} nearby pawns to board.</VSFW_BoardNearbyComplete> -->
+  <!-- <VSFW_DisembarkCrewComplete>{0}: disembarked {1} pawns.</VSFW_DisembarkCrewComplete> -->
+  <!-- <VSFW_BoardNearbyOrdered>{0}: ordered {1} nearby pawns to board.</VSFW_BoardNearbyOrdered> -->
+  
+
+  <!-- Fixed-wing -->
+  <VSFW_RunwayDiagonal>{0} must face north, east, south or west along a runway to take off.</VSFW_RunwayDiagonal>
+  <VSFW_RunwayInvalid>{0} needs a runway {1} cells long and {2} cells wide ahead of its nose: {3}.</VSFW_RunwayInvalid>
+  <VSFW_RunwayProblemEdge>the runway runs off the map</VSFW_RunwayProblemEdge>
+  <VSFW_RunwayProblemFog>part of it is unexplored</VSFW_RunwayProblemFog>
+  <VSFW_RunwayProblemRoof>part of it is roofed</VSFW_RunwayProblemRoof>
+  <VSFW_RunwayProblemSurface>some cells are not a built floor or smoothed rock</VSFW_RunwayProblemSurface>
+  <VSFW_RunwayProblemBlocked>{0} is in the way</VSFW_RunwayProblemBlocked>
+  <VSFW_OrbitClockwiseLabel>Orbit: clockwise</VSFW_OrbitClockwiseLabel>
+  <VSFW_OrbitCounterLabel>Orbit: counter-clockwise</VSFW_OrbitCounterLabel>
+  <VSFW_OrbitDesc>Switch the direction this aircraft circles its target.</VSFW_OrbitDesc>
+  <VSFW_CannotLandRunway>{0} can't land there. Pick the touchdown cell and drag along the runway. {1}</VSFW_CannotLandRunway>
+  <VSFW_GoAround>{0} missed the approach and is going around.</VSFW_GoAround>
+  <VSFW_LandingRunwayClear>Runway clear: touches down here, rolls toward the arrow</VSFW_LandingRunwayClear>
+  <VSFW_TurnLabel>Turn 90°</VSFW_TurnLabel>
+  <VSFW_TurnDesc>Turn the parked aircraft in place to the next heading (north, east, south or west) to line up on a runway. Left-click turns clockwise, right-click counter-clockwise.</VSFW_TurnDesc>
+  <VSFW_CannotTurnHere>{0} has no room to turn here.</VSFW_CannotTurnHere>
+  <VSFW_CannotTurnBlocked>{0} can't turn here: {1} is in the way.</VSFW_CannotTurnBlocked>
+  <VSFW_StrafeRunLabel>Strafe</VSFW_StrafeRunLabel>
+  <VSFW_BombRunLabel>Bomb</VSFW_BombRunLabel>
+  <VSFW_CancelRunLabel>Cancel run</VSFW_CancelRunLabel>
+  <VSFW_CancelRunDesc>Call off the attack run and keep circling.</VSFW_CancelRunDesc>
+  <VSFW_AttackBoxEdge>too close to the map edge</VSFW_AttackBoxEdge>
+  <VSFW_AttackBoxRoof>under a mountain roof</VSFW_AttackBoxRoof>
+  <VSFW_AttackBoxFriendly>warning, {0} friendly in the box</VSFW_AttackBoxFriendly>
+  <VSFW_LaunchToWorldLabel>Launch to World Map</VSFW_LaunchToWorldLabel>
+  <VSFW_AttackRunNeedsFlight>{0} must be flying to make an attack run.</VSFW_AttackRunNeedsFlight>
+
+  <!-- 19b: runway beacons and landing when the bombs are gone. -->
+  <VSFW_RunwayProblemNoBeacons>there is no marked runway: place four runway beacons on the corner tiles of a rectangle</VSFW_RunwayProblemNoBeacons>
+  <VSFW_RunwayProblemOutsideBeacons>it is not inside a runway marked by four runway beacons</VSFW_RunwayProblemOutsideBeacons>
+  <VSFW_BeaconNoRunway>Not part of a runway yet. Four beacons on the corner tiles of a rectangle mark one.</VSFW_BeaconNoRunway>
+  <VSFW_BeaconRunway>Runway {0} × {1} cells. Long and wide enough for: {2}.</VSFW_BeaconRunway>
+  <VSFW_BeaconFitsNone>no aircraft yet</VSFW_BeaconFitsNone>
+  <VSFW_AutoLandBombsLabel>Return when munitions spent</VSFW_AutoLandBombsLabel>
+  <VSFW_AutoLandBombsDesc>When every primary munition (bombs, rockets) has been used, return to base. Turret and cannon ammunition doesn't count. The attack run in progress is flown out first.\n\nOver a colony: land on the runway this aircraft took off from, in the opposite direction, or on the nearest clear beacon runway if that one is gone, blocked or has no room for the approach.\n\nOn a sortie: fly home over the world map and land there.</VSFW_AutoLandBombsDesc>
+  <VSFW_AutoLandBombsGone>{0}: munitions spent, returning to land.</VSFW_AutoLandBombsGone>
+  <VSFW_AutoLandNoRunway>{0}: there is no clear beacon runway to land on. The approach needs about {1} cells of open map before the runway's end. Circling.</VSFW_AutoLandNoRunway>
+  <!-- 19c: sorties -->
+  <VSFW_RTBLabel>Return to base</VSFW_RTBLabel>
+  <VSFW_RTBDesc>On a sortie: break off at once, even mid-run, and fly home over the world map, then land on a beacon runway there.\n\nOver a colony: land now on the best beacon runway, the takeoff runway reversed if it's here.</VSFW_RTBDesc>
+  <VSFW_RTBNoHomeShort>No colony with a beacon runway this aircraft fits.</VSFW_RTBNoHomeShort>
+  <VSFW_RTBMunitions>{0}: munitions spent, returning to {1}.</VSFW_RTBMunitions>
+  <VSFW_RTBBingo>{0}: bingo fuel, returning to {1}.</VSFW_RTBBingo>
+  <VSFW_RTBOrdered>{0}: returning to {1}.</VSFW_RTBOrdered>
+  <VSFW_RTBNoHome>{0} can't return to base: no colony has a beacon runway it fits. Circling.</VSFW_RTBNoHome>
+  <VSFW_RTBLandingHere>{0}: landing on the best runway.</VSFW_RTBLandingHere>
+  <VSFW_RTBArrivedHome>{0}: home, landing.</VSFW_RTBArrivedHome>
+  <VSFW_AutoLandNoRunwayArrived>{0}: arrived, but there is no clear beacon runway to land on. The approach needs about {1} cells of open map before the runway's end. Circling.</VSFW_AutoLandNoRunwayArrived>
+  <VSFW_SortieArrived>{0}: on station. It will circle here until given orders, and returns to base when its munitions are spent or its fuel runs low.</VSFW_SortieArrived>
+  <VSFW_LoiterHere>{0} will circle here</VSFW_LoiterHere>
+  <VSFW_FlySortieTo>Fly a sortie to {0}</VSFW_FlySortieTo>
+  <VSFW_LandAtColony>Land at {0}</VSFW_LandAtColony>
+  <VSFW_SortieNeedsOpenMap>{0} can only fly to a colony, a site or a faction base, not an empty tile.</VSFW_SortieNeedsOpenMap>
+  <VSFW_SortieNotEnoughFuel>{0} needs {1} fuel for this sortie (there and back, a minute over the target and a 10% reserve) and has {2}.</VSFW_SortieNotEnoughFuel>
+  <!-- 19d: parking, sortie button, bomb release mode, run-out room -->
+  <VSFW_ParkingAssignLabel>Parking spot</VSFW_ParkingAssignLabel>
+  <VSFW_ParkingAssignDesc>Choose the aircraft parking spot this aircraft uses: click a spot on the map. Right-click to clear it.\n\nAfter every landing the aircraft taxis to its spot, turns to face the way the spot's arrow points, and shuts down its engines. With no spot on this map it taxis back to the cell it took off from, facing down the runway again.</VSFW_ParkingAssignDesc>
+  <VSFW_ParkingCurrentSpot>Current spot: at {1} ({0}).</VSFW_ParkingCurrentSpot>
+  <VSFW_ParkingCurrentNone>No spot assigned: it returns to where it took off.</VSFW_ParkingCurrentNone>
+  <VSFW_ParkingAssignedMessage>{0} will park here.</VSFW_ParkingAssignedMessage>
+  <VSFW_ParkingSpotAssignDesc>Choose the aircraft that parks here. Each spot holds one aircraft; assigning another moves the first one off it.</VSFW_ParkingSpotAssignDesc>
+  <VSFW_ParkingAssigned>Assigned to: {0}</VSFW_ParkingAssigned>
+  <VSFW_ParkingUnassigned>No aircraft assigned.</VSFW_ParkingUnassigned>
+  <VSFW_ParkingUnassign>Unassign {0}</VSFW_ParkingUnassign>
+  <VSFW_ParkingNoAircraft>No fixed-wing aircraft on this map.</VSFW_ParkingNoAircraft>
+  <VSFW_ParkingCantReach>{0} can't taxi to its parking place from here.</VSFW_ParkingCantReach>
+  <VSFW_SortieLabel>Sortie</VSFW_SortieLabel>
+  <VSFW_SortieDesc>Send this aircraft on a strike: opens the world map to pick a target. A site whose map is already open: it circles a point you choose. A faction base or a site with no map yet: it raids, opening the map and arriving over it from the edge. It takes off from this runway if it is parked, and returns to base when its munitions are spent, its fuel runs low, or you order it.\n\nTo fly to another colony instead, use Launch to World Map.</VSFW_SortieDesc>
+  <VSFW_SortieNoTargets>No map is open to strike. Send a caravan to attack a site or accept a quest first.</VSFW_SortieNoTargets>
+  <VSFW_SortieOnlyStrike>A sortie strikes a site, not a colony. To fly {0} to a colony, use Launch to World Map.</VSFW_SortieOnlyStrike>
+  <VSFW_AttackRunOutEdge>too close to the map edge to pull away: the aircraft needs about {0} cells of straight flight past the start. Turn the arrow (drag, or Q/E) or move the run in from the edge</VSFW_AttackRunOutEdge>
+  <!-- 19e: repeat attack runs -->
+  <VSFW_RepeatRunsLabel>Repeat runs</VSFW_RepeatRunsLabel>
+  <VSFW_RepeatRunsDesc>After each run, go round and repeat it on the same target until the weapon is empty, the target is gone or the run can no longer be flown. Applies to all this aircraft's weapons. Cancel run or any move order stops it.</VSFW_RepeatRunsDesc>
+  <!-- 19h: line up, take-off point, dive bombing -->
+  <VSFW_LineUpLabel>Line up</VSFW_LineUpLabel>
+  <VSFW_LineUpDesc>Taxi to a take-off position and turn down the runway, ready to take off. It uses the nearest take-off point marker this aircraft can take off from; with none, the nearest end of a beacon runway it fits, tail at the runway's edge. The engines are started if they are off.</VSFW_LineUpDesc>
+  <VSFW_LineUpToMarker>{0}: taxiing to the take-off point.</VSFW_LineUpToMarker>
+  <VSFW_LineUpToRunwayEnd>{0}: taxiing to the end of the runway.</VSFW_LineUpToRunwayEnd>
+  <VSFW_LineUpDone>{0}: lined up, ready for take-off.</VSFW_LineUpDone>
+  <VSFW_LineUpCantReach>{0} can't taxi to the take-off position from here.</VSFW_LineUpCantReach>
+  <VSFW_LineUpNoRunway>{0} has no clear beacon runway it fits on this map.</VSFW_LineUpNoRunway>
+  <VSFW_LineUpMarkersBlocked>{0} can't use any take-off point here: {1}</VSFW_LineUpMarkersBlocked>
+  <VSFW_TakeoffPointInspect>Take-off point: aircraft line up here facing {0}.</VSFW_TakeoffPointInspect>
+  <VSFW_DiveRunLabel>Dive bomb</VSFW_DiveRunLabel>
+  <!-- 19j: rough landings -->
+  <VSFW_RoughLandingStarted>{0}: no usable runway ({1}). Making a rough landing: expect damage and possible crew injuries.</VSFW_RoughLandingStarted>
+  <VSFW_RoughLandingSwitched>{0}: the runway is no longer usable ({1}). Committing to a rough landing.</VSFW_RoughLandingSwitched>
+  <VSFW_RoughLandingAbandoned>{0}: the landing ground is gone and there is nowhere to put down here. Landing abandoned; circling.</VSFW_RoughLandingAbandoned>
+  <VSFW_RoughLandingImpossible>{0} can't land here: {1}, and the ground is too obstructed even for a rough landing ({2}).</VSFW_RoughLandingImpossible>
+  <VSFW_RoughLandingDone>{0} made a rough landing: the airframe is damaged, {1} crew hurt.</VSFW_RoughLandingDone>
+  <VSFW_RoughLandingTargeter>Rough landing ({0}): {1}</VSFW_RoughLandingTargeter>
+  <VSFW_RoughSeverityLight>open ground, light damage likely</VSFW_RoughSeverityLight>
+  <VSFW_RoughSeverityHeavy>rough ground, heavy damage likely, crew may be hurt</VSFW_RoughSeverityHeavy>
+  <VSFW_RoughSeveritySevere>trees or buildings in the way, severe damage, crew likely hurt</VSFW_RoughSeveritySevere>
+  <VSFW_RoughProblemTerrain>impassable ground ({0})</VSFW_RoughProblemTerrain>
+  <!-- 19k: raids -->
+  <VSFW_FlyRaidOn>Fly a raid on {0}</VSFW_FlyRaidOn>
+  <VSFW_RaidArrived>{0} is over {1}. It circles the middle of the map; give it attacks. It returns to base when its munitions are spent or its fuel runs low.</VSFW_RaidArrived>
+  <!-- 03k: wing clearance (from the C-130 & C-295 mod) -->
+  <VSFW_WingRunwayInvalid>{0} needs a runway {1} cells long and {2} cells wide, with nothing tall under its wings ({3} cells across): {4}.</VSFW_WingRunwayInvalid>
+  <VSFW_WingProblemBlocked>{0} is under a wing</VSFW_WingProblemBlocked>
+  <VSFW_WingProblemFog>part of the wing zone is unexplored</VSFW_WingProblemFog>
+  <VSFW_WingProblemRoof>part of the wing zone is roofed</VSFW_WingProblemRoof>
+  <!-- Runway queue (2026-12-28): aircraft in the air never block a runway; a blocked runway means circle, not a rough landing; arrivals land one at a time. -->
+  <VSFW_LandingRunwayWait>Runway blocked for now ({0}): the aircraft will circle until it clears.</VSFW_LandingRunwayWait>
+  <VSFW_LandingQueueWaitBlocked>{0} is circling until the runway clears: {1}.</VSFW_LandingQueueWaitBlocked>
+  <VSFW_LandingQueueWaitBusy>{0} is circling while {1} lands.</VSFW_LandingQueueWaitBusy>
+  <VSFW_LandingQueueWaitLine>{0} is circling, {1} in line to land.</VSFW_LandingQueueWaitLine>
+  <VSFW_LandingAborted>{0} aborted its landing ({1}) and is circling until it can land.</VSFW_LandingAborted>
+  <VSFW_LandingLowFuelRough>{0} is too low on fuel to keep circling and is making a rough landing on open ground.</VSFW_LandingLowFuelRough>
+  <VSFW_LandingLowFuelNoSite>{0} is too low on fuel to keep circling, but there is no open ground for a rough landing.</VSFW_LandingLowFuelNoSite>
+  <VSFW_LandingQueueInspect>Circling to land: {0} in line.</VSFW_LandingQueueInspect>
+  <VSFW_ClearRunwayToSpot>{0} is taxiing to a free parking spot to clear the runway for landing aircraft.</VSFW_ClearRunwayToSpot>
+  <VSFW_ClearRunwaySide>{0} is taxiing off the runway to make room for landing aircraft.</VSFW_ClearRunwaySide>
+  <VSFW_ClearRunwayCant>{0} is blocking a runway that aircraft are waiting to land on, and can't move off it.</VSFW_ClearRunwayCant>
+</LanguageData>

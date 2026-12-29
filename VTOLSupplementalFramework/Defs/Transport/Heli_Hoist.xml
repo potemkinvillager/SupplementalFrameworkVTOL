@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A pawn sent to the Caracal's rescue hoist: walk under it and wait to be winched up. -->
+  <JobDef>
+    <defName>Heli_GoToHoist</defName>
+    <driverClass>VTOLSupplemental.Transport.JobDriver_GoToHoist</driverClass>
+    <reportString>waiting for the hoist.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+</Defs>

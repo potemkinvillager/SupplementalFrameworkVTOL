@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Electronic warfare (03n), from the EA-6B Prowler. -->
+<LanguageData>
+  <VSFE_EWPodsGizmo>Jammer pods</VSFE_EWPodsGizmo>
+  <VSFE_EWPodsGizmoTip>Jammer pods loaded: {0} of {1} pylons.\n\nEach pod adds a quarter of the full jamming area. Colonists carry {2}s from storage to the empty pylons while the jet is on the ground. Pods load outer pylons first; when drop tanks or missiles take the inner pylons, only the two outer pods can be carried.</VSFE_EWPodsGizmoTip>
+  <VSFE_EWPodsLoaded>Jammer pods loaded: {0}/{1}</VSFE_EWPodsLoaded>
+  <VSFE_JamAreaDesc>Pick the centre of the area to jam. The aircraft circles the edge of the area, and while it does, everything within {0} cells that isn't yours is jammed: automated turrets, including unmanned vehicle turrets, are shut down (1 in 4) or fire with poor aim and can't fire at aircraft or anything else in the air (3 in 4), re-rolled every 10 seconds (turrets a pawn operates are not affected), mechanoids are slowed, aim poorly and are stunned now and then, and powered buildings keep cutting out. Jamming stops when the aircraft is given another order, lands, or loses its jammer pods or its jammer operator.</VSFE_JamAreaDesc>
+  <VSFE_JamAreaLabel>Jam area</VSFE_JamAreaLabel>
+  <VSFE_JamLanding>Landing.</VSFE_JamLanding>
+  <VSFE_JamNeedsOperator>Needs a jammer operator aboard.</VSFE_JamNeedsOperator>
+  <VSFE_JamNoPodsLoaded>No jammer pods loaded.</VSFE_JamNoPodsLoaded>
+  <VSFE_JamPodsDestroyed>The jammer pods are destroyed. Repair them first.</VSFE_JamPodsDestroyed>
+  <VSFE_JamStopDesc>Switch the jammer off. The aircraft keeps circling where it is.</VSFE_JamStopDesc>
+  <VSFE_JamStopLabel>Stop jamming</VSFE_JamStopLabel>
+  <VSFE_MissileAlreadyInbound>A missile is already on its way to that turret</VSFE_MissileAlreadyInbound>
+  <VSFE_MissileNeedsTurret>Click a visible automated enemy turret</VSFE_MissileNeedsTurret>
+  <VSFE_MissileRunLabel>Missile run</VSFE_MissileRunLabel>
+  <VSFE_MissileTarget>Missile target: {0}</VSFE_MissileTarget>
+  <VSFE_NoEWPodsInStorage>{0}: no {1} in storage to mount on the empty pylons.</VSFE_NoEWPodsInStorage>
+  <VSFE_TurretDegraded>Jammed by electronic attack: poor aim, and can't fire at aircraft or anything else in the air.</VSFE_TurretDegraded>
+  <VSFE_TurretDegradedStat>Jammed (degraded)</VSFE_TurretDegradedStat>
+  <VSFE_TurretJammed>Jammed by electronic attack: shut down.</VSFE_TurretJammed>
+</LanguageData>

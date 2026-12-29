@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Role conversions (03m), from the C-130 & C-295 mod. -->
+<LanguageData>
+  <VSFR_SearchOrbit>Search orbit</VSFR_SearchOrbit>
+  <VSFR_SearchOrbitDesc>Pick an area to circle: press on it and drag outwards to set the circle's size ({1} to {2} cells), or click to circle at the last size ({0} cells). While it circles, the searchlight rests on the centre of the circle whenever it has nothing else to light.</VSFR_SearchOrbitDesc>
+  <VSFR_SearchOrbitStarted>Search orbit: flying a {0}-cell circle.</VSFR_SearchOrbitStarted>
+  <VSFR_SearchOrbitStopped>Search orbit ended.</VSFR_SearchOrbitStopped>
+  <VSFR_SearchOrbitCancel>End orbit</VSFR_SearchOrbitCancel>
+  <VSFR_SearchOrbitCancelDesc>Stop circling the area. The aircraft keeps flying.</VSFR_SearchOrbitCancelDesc>
+  <VSFR_SearchStatusOrbit>Search orbit: {0}-cell circle</VSFR_SearchStatusOrbit>
+  <VSFR_SearchlightSwitchLabel>Searchlight on/off</VSFR_SearchlightSwitchLabel>
+  <VSFR_SearchlightSwitchDesc>The searchlight is {0}. While it is on, the engines run and the co-pilot is aboard, it lights up whatever it is aimed at. With nothing to light it shines about 15 cells ahead, or on the centre of the Search Orbit. Aim it at a single target in flight and the aircraft circles it at 20 cells to keep it lit.\n\nThe spot really lights the ground, and dazzles everyone standing in it, friend or foe.\n\nWith automatic targeting ticked, the light switches itself on when an enemy comes into range.</VSFR_SearchlightSwitchDesc>
+  <VSFR_SearchlightStatusEnginesOff>Searchlight: on, waiting for the engines</VSFR_SearchlightStatusEnginesOff>
+  <VSFR_SearchlightStatusNoCoPilot>Searchlight: on, no co-pilot to work it</VSFR_SearchlightStatusNoCoPilot>
+  <VSFR_SearchlightNeedsCoPilot>Needs a co-pilot to work it</VSFR_SearchlightNeedsCoPilot>
+  <VSFR_SearchlightStatusNoCrew>Searchlight: on, no crew</VSFR_SearchlightStatusNoCrew>
+  <VSFR_SearchlightStatusTracking>Searchlight: lighting up {0}</VSFR_SearchlightStatusTracking>
+  <VSFR_SearchlightStatusFixed>Searchlight: held on a spot</VSFR_SearchlightStatusFixed>
+  <VSFR_SearchlightStatusSearching>Searchlight: looking for enemies</VSFR_SearchlightStatusSearching>
+  <VSFR_SearchlightStatusIdle>Searchlight: on, lighting the ground ahead</VSFR_SearchlightStatusIdle>
+  <VSFR_SearchFollowStarted>Search Orbit: circling {0} to keep it in the searchlight.</VSFR_SearchFollowStarted>
+  <VSFR_SearchFollowLost>Search Orbit stopped: the target is gone.</VSFR_SearchFollowLost>
+  <VSFR_SearchFollowEnded>Search Orbit stopped: the searchlight is no longer on the target.</VSFR_SearchFollowEnded>
+  <VSFR_SearchlightStatusOrbit>Searchlight: on, lighting the orbit's centre</VSFR_SearchlightStatusOrbit>
+  <VSFR_FlareRackStatus>Illumination flares: {0}/{1}</VSFR_FlareRackStatus>
+  <VSFR_FlareRackStatusDisruptor>Disruptor flares: {0}/{1}</VSFR_FlareRackStatusDisruptor>
+  <VSFR_FlareRackEmpty>No flares of this kind aboard</VSFR_FlareRackEmpty>
+  <VSFR_DropIlluminationFlares>Illumination flares</VSFR_DropIlluminationFlares>
+  <VSFR_DropIlluminationFlaresDesc>Drop illumination flares along a line: press at one end and drag to the other, or click for a line centred on the cursor (Q/E turn it). One flare every {2} cells. Each falls burning, lights 8 cells around it in a light red for about 3 hours and keeps burning where it lands; it may set fire to what it lands on.\n\nAboard: {0} of {1}. With Anomaly, anything invisible in a flare's light is revealed while it stays there. Colonists load the rack on the ground with 4 chemfuel a flare.</VSFR_DropIlluminationFlaresDesc>
+  <VSFR_DropDisruptorFlares>Drop disruptor flares</VSFR_DropDisruptorFlares>
+  <VSFR_DropDisruptorFlaresDesc>Drop disruptor flares along a line, the same way: one every {2} cells. They look and burn like Anomaly's own disruptor flares for about 3 hours, and anything invisible within their light is shown while they burn.\n\nAboard: {0} of {1}. Colonists load the rack on the ground from disruptor flare packs: a pack's flares go in, and a pack with flares left over is set down again.</VSFR_DropDisruptorFlaresDesc>
+  <VSFR_FlareDropLabel>{0} illumination flares, one every {1} cells</VSFR_FlareDropLabel>
+  <VSFR_FlareDropLabelDisruptor>{0} disruptor flares, one every {1} cells</VSFR_FlareDropLabelDisruptor>
+  <VSFR_FlareDropStarted>Flare drop: lining up on the line with {0} flares to drop.</VSFR_FlareDropStarted>
+  <VSFR_FlareDropStopped>Flare drop stopped. The flares not dropped stay in the rack.</VSFR_FlareDropStopped>
+  <VSFR_FlareDropDone>Flare drop complete: {0} dropped.</VSFR_FlareDropDone>
+  <VSFR_FlareDropGaveUp>Flare drop stopped: couldn't line up on the line. {0} dropped; the rest stay in the rack.</VSFR_FlareDropGaveUp>
+  <VSFR_FlareDropStatusApproach>Flare drop: flying the line, {0} to drop</VSFR_FlareDropStatusApproach>
+  <VSFR_FlareDropStatusReturn>Flare drop: going round for another pass, {0} to drop</VSFR_FlareDropStatusReturn>
+  <VSFR_EmanationDetected>Bioferrite emanations detected in the area ({0}).</VSFR_EmanationDetected>
+  <VSFR_EmanationNoOperator>Emanation warning: no warning system operator aboard</VSFR_EmanationNoOperator>
+  <VSFR_ProximityNoOperator>Proximity detection: no detection and targeting system operator aboard</VSFR_ProximityNoOperator>
+  <VSFR_SearchlightNeedsAirborne>Works only in flight</VSFR_SearchlightNeedsAirborne>
+  <VSFR_EmanationStatusDetected>Emanation warning: bioferrite emanations detected</VSFR_EmanationStatusDetected>
+  <VSFR_EmanationStatusClear>Emanation warning: nothing detected</VSFR_EmanationStatusClear>
+  <VSFR_ProximityTargetingStatus>Proximity detection: revealing within {0} cells</VSFR_ProximityTargetingStatus>
+  <VSFR_FlaresDispenseLabel>Defensive flares ({0}/{1})</VSFR_FlaresDispenseLabel>
+  <VSFR_FlaresDispenseDesc>Fire {0} flares over a few seconds. While they fall, 60% of shots from turrets, vehicles and mechanoids miss the aircraft (40% without), rockets and grenades may go for the flares, and guided missiles have an 80% chance of being decoyed.\n\nIn flight only. Colonists reload them with {1} on the ground.</VSFR_FlaresDispenseDesc>
+  <VSFR_FlaresAutoLabel>Missile warning</VSFR_FlaresAutoLabel>
+  <VSFR_FlaresAutoDesc>When ticked, flares are fired automatically as soon as a guided missile is on its way to the aircraft.</VSFR_FlaresAutoDesc>
+  <VSFR_FlaresNotAirborne>Only in flight.</VSFR_FlaresNotAirborne>
+  <VSFR_FlaresEmpty>No flares left. Colonists refill them while the aircraft is on the ground.</VSFR_FlaresEmpty>
+  <VSFR_FlaresNoCrew>Nobody aboard to fire them.</VSFR_FlaresNoCrew>
+  <VSFR_FlaresCoolingDown>Reloading the dispensers.</VSFR_FlaresCoolingDown>
+  <VSFR_FlaresInspect>Defensive flares: {0}/{1}</VSFR_FlaresInspect>
+  <VSFR_FlaresInspectManual>(missile warning off)</VSFR_FlaresInspectManual>
+  <VSFR_FlaresWhenHitLabel>Automatic defensive flares</VSFR_FlaresWhenHitLabel>
+  <VSFR_FlaresWhenHitDesc>Fire flares automatically in flight when a guided missile comes within 40 cells, or when turrets, vehicles, mechanoids, rockets or grenades target the aircraft.</VSFR_FlaresWhenHitDesc>
+  <VSFR_FlaresInspectWhenHit>(automatic)</VSFR_FlaresInspectWhenHit>
+  <VSFR_AirdropCargo>Airdrop cargo</VSFR_AirdropCargo>
+  <VSFR_AirdropCargoDesc>Drop cargo from the hold along a line: press at one end and drag to the other, or click for a line centred there. The aircraft lines up on it and the loadmaster sends the loads out evenly along it, going round again for any that don't fit in one pass.
+
+Dropping: {0} items in {1} loads, {2}.
+
+Right-click to choose how much of each item goes.</VSFR_AirdropCargoDesc>
+  <VSFR_AirdropPawns>Airdrop pawns</VSFR_AirdropPawns>
+  <VSFR_AirdropPawnsDesc>Drop pawns along a line: press at one end and drag to the other, or click for a line centred there. The aircraft lines up on it and the loadmaster sends them out evenly along it, going round again for any that don't fit in one pass.
+
+Dropping: {0} of {1} aboard, {2}.
+
+With parachutes, prisoners are released on landing. Without, most won't survive the fall; a prisoner's death counts as an execution.
+
+Right-click to choose who goes.</VSFR_AirdropPawnsDesc>
+  <VSFR_AirdropWithChutes>under parachutes</VSFR_AirdropWithChutes>
+  <VSFR_AirdropFreeFall>in free fall</VSFR_AirdropFreeFall>
+  <VSFR_AirdropEditCargo>Choose cargo...</VSFR_AirdropEditCargo>
+  <VSFR_AirdropEditPawns>Choose pawns...</VSFR_AirdropEditPawns>
+  <VSFR_AirdropChutesOn>Parachutes: turn on</VSFR_AirdropChutesOn>
+  <VSFR_AirdropChutesOff>Parachutes: turn off</VSFR_AirdropChutesOff>
+  <VSFR_ChutesCargo>Cargo parachutes</VSFR_ChutesCargo>
+  <VSFR_ChutesCargoDesc>On: cargo floats down in crates under parachutes, drifting a little.
+Off: it free-falls, landing faster and on target, but damaged, and crushing whatever it hits.</VSFR_ChutesCargoDesc>
+  <VSFR_ChutesPawns>Pawn parachutes</VSFR_ChutesPawns>
+  <VSFR_ChutesPawnsDesc>On: pawns float down under parachutes; prisoners are released on landing.
+Off: they free-fall. About 3 in 4 die; the rest land badly hurt. A prisoner's death counts as an execution.</VSFR_ChutesPawnsDesc>
+  <VSFR_AirdropLabelCargo>{0} items in {1} loads</VSFR_AirdropLabelCargo>
+  <VSFR_AirdropLabelPawns>{0} pawns</VSFR_AirdropLabelPawns>
+  <VSFR_AirdropPasses>{0} passes</VSFR_AirdropPasses>
+  <VSFR_AirdropCancel>Cancel airdrop</VSFR_AirdropCancel>
+  <VSFR_AirdropCancelDesc>Stop the airdrop. Whatever hasn't gone out yet stays aboard.</VSFR_AirdropCancelDesc>
+  <VSFR_AirdropStarted>Airdrop: lining up on the drop line with {0} to drop.</VSFR_AirdropStarted>
+  <VSFR_AirdropStopped>Airdrop stopped. Whatever hadn't gone out stays aboard.</VSFR_AirdropStopped>
+  <VSFR_AirdropDone>Airdrop complete: {0} dropped.</VSFR_AirdropDone>
+  <VSFR_AirdropGaveUp>Airdrop stopped: couldn't line up on the drop line. {0} dropped; the rest stays aboard.</VSFR_AirdropGaveUp>
+  <VSFR_AirdropNotFlying>Must be flying over this map.</VSFR_AirdropNotFlying>
+  <VSFR_AirdropNoLoadmaster>Needs a fit loadmaster aboard.</VSFR_AirdropNoLoadmaster>
+  <VSFR_AirdropNoCargo>No cargo chosen: click to choose what goes.</VSFR_AirdropNoCargo>
+  <VSFR_AirdropNoPawns>No pawns chosen: click to choose who goes.</VSFR_AirdropNoPawns>
+  <VSFR_AirdropNoGround>No open ground to land on</VSFR_AirdropNoGround>
+  <VSFR_AirdropOffMap>Outside the map</VSFR_AirdropOffMap>
+  <VSFR_AirdropUseChutes>Use parachutes</VSFR_AirdropUseChutes>
+  <VSFR_PickAll>All</VSFR_PickAll>
+  <VSFR_PickNone>None</VSFR_PickNone>
+  <VSFR_PickDone>OK</VSFR_PickDone>
+  <VSFR_PickMax>Max</VSFR_PickMax>
+  <VSFR_PickPawnsTitle>Pawns to drop</VSFR_PickPawnsTitle>
+  <VSFR_PickPawnsNoteChutes>Tick who goes. They float down under parachutes; prisoners are released on landing.</VSFR_PickPawnsNoteChutes>
+  <VSFR_PickPawnsNoteFreeFall>Tick who goes. Parachutes are off: most won't survive the fall.</VSFR_PickPawnsNoteFreeFall>
+  <VSFR_PickPawnsNone>Nobody aboard who could go.</VSFR_PickPawnsNone>
+  <VSFR_PickCargoTitle>Cargo to drop</VSFR_PickCargoTitle>
+  <VSFR_PickCargoNoteChutes>Set how much of each item goes (Shift: 10 at a time, Ctrl: 100). It floats down in crates.</VSFR_PickCargoNoteChutes>
+  <VSFR_PickCargoNoteFreeFall>Set how much of each item goes (Shift: 10 at a time, Ctrl: 100). Parachutes are off: it lands damaged.</VSFR_PickCargoNoteFreeFall>
+  <VSFR_PickCargoNone>The hold is empty.</VSFR_PickCargoNone>
+  <VSFR_PawnTagPrisoner>prisoner</VSFR_PawnTagPrisoner>
+  <VSFR_PawnTagSlave>slave</VSFR_PawnTagSlave>
+  <VSFR_PawnTagAnimal>animal</VSFR_PawnTagAnimal>
+  <VSFR_PawnTagColonist>colonist</VSFR_PawnTagColonist>
+  <VSFR_DropWhyDead>dead</VSFR_DropWhyDead>
+  <VSFR_DropWhyMental>in a mental state</VSFR_DropWhyMental>
+  <VSFR_DropWhyBaby>too young</VSFR_DropWhyBaby>
+  <VSFR_PrisonerReleased>{0} landed and was released.</VSFR_PrisonerReleased>
+  <VSFR_PrisonerDropKilled>{0} died in the fall.</VSFR_PrisonerDropKilled>
+  <VSFR_PrisonerDropSurvived>{0} survived the fall, badly hurt.</VSFR_PrisonerDropSurvived>
+  <VSFR_AirdropStatusApproach>Airdrop: flying the drop line, {0} to drop</VSFR_AirdropStatusApproach>
+  <VSFR_AirdropStatusReturn>Airdrop: going round for the next pass, {0} to drop</VSFR_AirdropStatusReturn>
+  <VSFR_FreeFallWrecked>{0} was wrecked in the drop.</VSFR_FreeFallWrecked>
+  <VSFR_HardLanding>{0} landed hard.</VSFR_HardLanding>
+  <VSFR_GunshipOrbit>Gunship orbit</VSFR_GunshipOrbit>
+  <VSFR_GunshipOrbitDesc>Pick an area to circle: press on it and drag outwards to set the circle's size ({1} to {2} cells), or click to circle at the last size ({0} cells). The gunship always turns left so its port-side guns face in. While it circles, guns with auto-targeting on fire only at targets inside the circle; aim a gun with its own button to fire anywhere in its arc.\n\nA wider circle is safer from ground fire, but the guns scatter more at longer range.</VSFR_GunshipOrbitDesc>
+  <VSFR_GunshipOrbitHere>Click: circle here ({0} cells)\nDrag: set the size ({1} to {2} cells)</VSFR_GunshipOrbitHere>
+  <VSFR_GunshipOrbitDrag>Circle radius: {0} cells</VSFR_GunshipOrbitDrag>
+  <VSFR_GunshipOrbitStarted>Gunship orbit: flying a {0}-cell circle.</VSFR_GunshipOrbitStarted>
+  <VSFR_GunshipLeftOnly>The gunship always circles to the left, so its guns on the port side face in.</VSFR_GunshipLeftOnly>
+  <VSFR_GunshipOrbitStopped>Gunship orbit ended.</VSFR_GunshipOrbitStopped>
+  <VSFR_GunshipOrbitCancel>End orbit</VSFR_GunshipOrbitCancel>
+  <VSFR_GunshipOrbitCancelDesc>Stop circling the area. The gunship keeps flying.</VSFR_GunshipOrbitCancelDesc>
+  <VSFR_GunshipStatusOrbit>Gunship orbit: {0}-cell circle</VSFR_GunshipStatusOrbit>
+  <VSFR_GunshipTargetUnderMountain>That target is under a mountain: the gunship can't fire through the rock.</VSFR_GunshipTargetUnderMountain>
+  <VSFR_GunshipROE>Rules of engagement</VSFR_GunshipROE>
+  <VSFR_GunshipROEDesc>On: guns with auto-targeting on fire only at enemies still on their feet.\n\nOff: once no standing enemy is in reach, they also fire at downed enemies and any animal with scaria (even your own). Standing enemies always come first.\n\nGuns you aim with their own button can fire at anything either way.</VSFR_GunshipROEDesc>
+  <VSFR_GunshipStatusFreeFire>Rules of engagement off</VSFR_GunshipStatusFreeFire>
+  <VSF_HeliROEDesc>When off: once no standing enemy is in reach, the helicopter will fire its {0} at downed enemies if auto-targeting is enabled.</VSF_HeliROEDesc>
+  <VSF_HeliROEWeaponsDefault>gun</VSF_HeliROEWeaponsDefault>
+  <VSFR_GunshipHoldFireMountain>Holding fire over the mountain</VSFR_GunshipHoldFireMountain>
+  <VSFR_SprayArea>Spray area</VSFR_SprayArea>
+  <VSFR_SprayAreaDesc>Drag out an area to spray with {2}. The aircraft flies back-and-forth passes along its long side, laying swaths as wide as its wingspan, until the area is covered or the tank runs dry. Roofed cells are not touched.\n\n{4}\n\nTank: {0} of {1} drums. One drum covers about {3} cells.</VSFR_SprayAreaDesc>
+  <VSFR_SprayLine>Spray line</VSFR_SprayLine>
+  <VSFR_SprayLineDesc>Lay out a line to spray with {2}: press where spraying starts and drag to where it ends, or click for a line centred on the cursor (Q/E turn it). The aircraft lines up and flies one pass along it, laying a swath as wide as its wingspan. Roofed cells are not touched.\n\n{4}\n\nTank: {0} of {1} drums. One drum covers about {3} cells.</VSFR_SprayLineDesc>
+  <VSFR_SprayModeHint>Right-click to switch between spraying along a line and spraying an area.</VSFR_SprayModeHint>
+  <VSFR_SprayModeLine>Spray along a line</VSFR_SprayModeLine>
+  <VSFR_SprayModeArea>Spray an area</VSFR_SprayModeArea>
+  <VSFR_SprayModeCurrent>current</VSFR_SprayModeCurrent>
+  <VSFR_SprayLineLabel>Spray line: {0} cells of {1}</VSFR_SprayLineLabel>
+  <VSFR_SprayLineRunsDry>The tank runs dry after {0} cells</VSFR_SprayLineRunsDry>
+  <VSFR_SprayLineOffMap>Both ends of the line must be on the map.</VSFR_SprayLineOffMap>
+  <VSFR_SprayLineTooShort>The line must be at least {0} cells long.</VSFR_SprayLineTooShort>
+  <VSFR_SprayLineStarted>Spray run ({1}): one pass along a {0}-cell line.</VSFR_SprayLineStarted>
+  <VSFR_SprayAreaDragDesc>Drag out the area to spray.</VSFR_SprayAreaDragDesc>
+  <VSFR_SprayNoAgent>The spray tank is empty: land, and colonists will fill it from drums in storage.</VSFR_SprayNoAgent>
+  <VSFR_SprayNothing>nothing</VSFR_SprayNothing>
+  <VSFR_SprayStarted>Spray run ({1}): {0} passes.</VSFR_SprayStarted>
+  <VSFR_SprayStopped>Spray run ended.</VSFR_SprayStopped>
+  <VSFR_SprayDone>Spray run done: {0} cells sprayed.</VSFR_SprayDone>
+  <VSFR_SprayTankEmpty>Spray tank empty: {0} cells sprayed.</VSFR_SprayTankEmpty>
+  <VSFR_SprayCancel>End spray run</VSFR_SprayCancel>
+  <VSFR_SprayCancelDesc>Stop spraying. The aircraft keeps flying.</VSFR_SprayCancelDesc>
+  <VSFR_SprayTank>Spray tank: {0} / {1} drums of {2}</VSFR_SprayTank>
+  <VSFR_SprayTankEmptyLine>Spray tank: empty</VSFR_SprayTankEmptyLine>
+  <VSFR_SprayStatus>Spray run: pass {0} of {1}</VSFR_SprayStatus>
+  <VSFR_SprayLoadLabel>Load: {0}</VSFR_SprayLoadLabel>
+  <VSFR_SprayLoadNothing>Load: nothing</VSFR_SprayLoadNothing>
+  <VSFR_SprayLoadNothingOption>Nothing (empty the tank)</VSFR_SprayLoadNothingOption>
+  <VSFR_SprayLoadDesc>The substance colonists load into the spray tank. Click to change it. Loading happens only on the ground, with the aircraft standing still: colonists carry drums from storage. If the tank holds something else, they first drain it back into full drums beside the aircraft (a part-drum is lost).</VSFR_SprayLoadDesc>
+  <VSFR_SprayWillDrain>The tank still holds {0}: it will be drained into drums once the aircraft is on the ground.</VSFR_SprayWillDrain>
+  <VSFR_SprayEffect_AgentOrange>Plants under the spray start losing their leaves after an hour and the whole area is bare within a day; bare trees die over the following day. The ground is left polluted (Biotech). Anyone caught in the mist out of doors builds up toxins.</VSFR_SprayEffect_AgentOrange>
+  <VSFR_SprayEffect_FireRetardant>Fires under the spray go out, and the sprayed ground and plants cannot catch fire for a day. Lay it ahead of a wildfire as a firebreak.</VSFR_SprayEffect_FireRetardant>
+  <VSFR_SprayTooCloseToEdge>Too close to the map edge: the aircraft needs room to line up and turn. Keep the ends of every pass at least {0} cells from the edge.</VSFR_SprayTooCloseToEdge>
+  <VSFR_SprayEffect_Chlorine>A choking blue-green cloud hangs over the sprayed ground for about 45 seconds. Anyone caught in it out of doors suffers chlorine exposure (pain, choking, vomiting, collapse) and takes burns to the eyes, tongue and lungs; long exposure always burns the lungs and can destroy them. Plants are not harmed.</VSFR_SprayEffect_Chlorine>
+  <VSFR_SprayEffect_PhosgeneOxime>A violet cloud hangs over the sprayed ground, and one cell past it on every side, for about a minute. Anyone caught in it out of doors takes chemical burns wherever it touches their skin, and burns to the eyes, tongue and lungs; the burns bring the pain, and enough of them leave a victim in pain shock. Long exposure always burns the lungs and can destroy them. Toxic resistance protects against all of it. Plants are not harmed.</VSFR_SprayEffect_PhosgeneOxime>
+  <VSFR_WingRunwayInvalid>{0} needs a runway {1} cells long and {2} cells wide, with nothing tall under its wings ({3} cells across): {4}.</VSFR_WingRunwayInvalid>
+  <VSFR_WingProblemBlocked>{0} is under a wing</VSFR_WingProblemBlocked>
+  <VSFR_WingProblemFog>part of the wing zone is unexplored</VSFR_WingProblemFog>
+  <VSFR_WingProblemRoof>part of the wing zone is roofed</VSFR_WingProblemRoof>
+  <VSFR_DrumsBurst>Drums of {0} have burst, and the contents are spreading.</VSFR_DrumsBurst>
+  <VSFR_DrumsBurstInspect>If destroyed, releases its contents within about {0} cells of it.</VSFR_DrumsBurstInspect>
+  <VSFR_BayLoad>Load vehicle</VSFR_BayLoad>
+  <VSFR_BayLoadInto>Load {0} into {1}</VSFR_BayLoadInto>
+  <VSFR_BayLoadDesc>Pick a vehicle to carry in the hold: one at a time, up to {0} x {1} cells. It must be able to reach the foot of the rear ramp. A vehicle that can drive drives itself aboard; one that can't is winched up by the loadmaster. Its crew and passengers stay in it. It takes up as much of the hold's cargo capacity ({2} kg) as it weighs, with everything and everyone in it.</VSFR_BayLoadDesc>
+  <VSFR_BayUnload>Unload {0}</VSFR_BayUnload>
+  <VSFR_BayUnloadDesc>Back {0} out of the hold and down the rear ramp. It stands behind the aircraft with its crew still aboard, and its weight comes off the hold's cargo capacity.</VSFR_BayUnloadDesc>
+  <VSFR_BayCancel>Stop loading</VSFR_BayCancel>
+  <VSFR_BayCancelDesc>Stop loading the vehicle. It stays where it is.</VSFR_BayCancelDesc>
+  <VSFR_BayNotHere>That vehicle isn't here.</VSFR_BayNotHere>
+  <VSFR_BayOnGround>The aircraft must be on the ground.</VSFR_BayOnGround>
+  <VSFR_BayStandStill>The aircraft must be standing still.</VSFR_BayStandStill>
+  <VSFR_BayNoAircraft>{0} is an aircraft and can't go in the hold.</VSFR_BayNoAircraft>
+  <VSFR_BayNotOurs>{0} isn't ours.</VSFR_BayNotOurs>
+  <VSFR_BayTooBig>{0} is {1} x {2} cells: the hold takes vehicles up to {3} x {4}.</VSFR_BayTooBig>
+  <VSFR_BayRampBlocked>Something is in the way behind the rear ramp.</VSFR_BayRampBlocked>
+  <VSFR_BayCantReach>{0} can't reach the rear ramp.</VSFR_BayCantReach>
+  <VSFR_BayNoWinch>{0} can't drive, and there is no fit loadmaster aboard to winch it up the ramp.</VSFR_BayNoWinch>
+  <VSFR_BayForcedOut>{0} rolls out of the hold: the aircraft no longer has the Cargo Configuration.</VSFR_BayForcedOut>
+  <VSFR_BayForcedOutBlocked>{0} has to leave the hold (the aircraft no longer has the Cargo Configuration), but the rear ramp is blocked. Clear the area behind the tail.</VSFR_BayForcedOutBlocked>
+  <VSFR_BayNeedsCargo>Only an aircraft with the Cargo Configuration carries vehicles.</VSFR_BayNeedsCargo>
+  <VSFR_BayFull>The hold already holds {0}.</VSFR_BayFull>
+  <VSFR_BayBusy>A vehicle is already being loaded.</VSFR_BayBusy>
+  <VSFR_BayDriving>{0} is driving to the rear ramp.</VSFR_BayDriving>
+  <VSFR_BayWinching>The loadmaster is winching {0} aboard.</VSFR_BayWinching>
+  <VSFR_BayLoaded>{0} is aboard the aircraft.</VSFR_BayLoaded>
+  <VSFR_BayUnloaded>{0} is out of the aircraft.</VSFR_BayUnloaded>
+  <VSFR_BayInterrupted>Loading {0} stopped.</VSFR_BayInterrupted>
+  <VSFR_BayHolds>Vehicle in the hold: {0} ({1} aboard), taking {2} kg of cargo capacity</VSFR_BayHolds>
+  <VSFR_BayStatusDriving>Loading: {0} driving to the ramp</VSFR_BayStatusDriving>
+  <VSFR_BayStatusDrivingUp>Loading: {0} driving up the ramp ({1})</VSFR_BayStatusDrivingUp>
+  <VSFR_BayStatusWinching>Loading: winching {0} aboard ({1})</VSFR_BayStatusWinching>
+  <VSFR_BayHoldTooFull>{0} weighs {1} kg with everything and everyone in it, but the hold has only {2} kg of cargo capacity left. Unload some cargo first.</VSFR_BayHoldTooFull>
+  <VSFR_BayStatusUnloading>Unloading: {0} backing down the ramp ({1})</VSFR_BayStatusUnloading>
+  <VSFR_BayEmpty>There is no vehicle in the hold.</VSFR_BayEmpty>
+  <VSFR_BayNothing>no vehicle</VSFR_BayNothing>
+  <VSFR_BayNoSeats>The vehicle's {0} riders would stay in the aircraft, but only {1} passenger seats are free: let them ride it down.</VSFR_BayNoSeats>
+  <VSFR_BayRideYes>riders ride it down</VSFR_BayRideYes>
+  <VSFR_BayRideNo>riders stay aboard</VSFR_BayRideNo>
+  <VSFR_AirdropVehicle>Airdrop vehicle</VSFR_AirdropVehicle>
+  <VSFR_AirdropVehicleDesc>Heavy-drop {0} from the rear ramp on a parachute platform. It always lands safely, on the nearest clear open ground that fits it, with its riders aboard. Press at one end of the drop line and drag to the other, or click for a line centred there.</VSFR_AirdropVehicleDesc>
+  <VSFR_AirdropLabelVehicle>Heavy drop: {0}</VSFR_AirdropLabelVehicle>
+  <VSFR_BayDropLanded>{0} has landed.</VSFR_BayDropLanded>
+  <VSFR_AboardVehicle>Aboard {0}.</VSFR_AboardVehicle>
+  <VSFR_FireBlownOut>The slipstream blew out the fire on {0} as it took off.</VSFR_FireBlownOut>
+</LanguageData>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <CombatExtended.AmmoSetDef>
+    <defName>AmmoSet_Mongoose57mmRocket</defName>
+    <label>57mm Rocket</label>
+    <ammoTypes>
+      <Ammo_57mmRocket_HE>Bullet_57mmRocket_HE</Ammo_57mmRocket_HE>
+      <Ammo_57mmRocket_HEAT>Bullet_57mmRocket_HEAT</Ammo_57mmRocket_HEAT>
+      <Ammo_Mongoose57mmRocket_AP>Bullet_Mongoose57mmRocket_AP</Ammo_Mongoose57mmRocket_AP>
+    </ammoTypes>
+  </CombatExtended.AmmoSetDef>
+
+  <ThingDef Class="CombatExtended.AmmoDef" ParentName="57mmRocketBase">
+    <defName>Ammo_Mongoose57mmRocket_AP</defName>
+    <label>57mm rocket (AP)</label>
+    <description>An unguided 57mm rocket with a solid steel penetrator instead of a warhead. Defeats light and medium armour by impact alone.</description>
+    <graphicData>
+      <texPath>Things/Ammo/Rocket/57mmS5/HEAT</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>4.6</Mass>
+      <Bulk>7.04</Bulk>
+    </statBases>
+    <ammoClass>ArmorPiercing</ammoClass>
+    <detonateProjectile>Bullet_Mongoose57mmRocket_AP</detonateProjectile>
+  </ThingDef>
+
+  <ThingDef ParentName="Base57mmRocket">
+    <defName>Bullet_Mongoose57mmRocket_AP</defName>
+    <label>57mm rocket (AP)</label>
+    <thingClass>CombatExtended.BulletCE</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Rocket/S5/HEAT</texPath>
+    </graphicData>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>Mongoose_RocketPenetrator</damageDef>
+      <damageAmountBase>110</damageAmountBase>
+      <armorPenetrationSharp>60</armorPenetrationSharp>
+      <armorPenetrationBlunt>2800</armorPenetrationBlunt>
+      <explosionEffect>Mongoose_APRocketImpact</explosionEffect>
+    </projectile>
+  </ThingDef>
+
+  <RecipeDef ParentName="LauncherAmmoRecipeBase">
+    <defName>MakeAmmo_Mongoose57mmRocket_AP</defName>
+    <label>make 57mm (AP) rockets x5</label>
+    <description>Craft 5 57mm (AP) rockets.</description>
+    <jobString>Making 57mm (AP) rockets.</jobString>
+    <workAmount>5500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSX</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>FSX</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Ammo_Mongoose57mmRocket_AP>5</Ammo_Mongoose57mmRocket_AP>
+    </products>
+  </RecipeDef>
+
+</Defs>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 04l: given to each crew member thrown clear by ejection seats (Rotorcraft/EjectionSeats.cs), unless the
+       aircraft names its own shockHediff (the Alligator's daze). Downs them for an hour or two, then wears off. -->
+  <HediffDef>
+    <defName>VSF_EjectionShock</defName>
+    <label>ejection shock</label>
+    <description>Stunned and winded after being blasted out of an aircraft by an ejection seat and coming down under a parachute. It will pass.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.75, 0.5)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <setMax>0.1</setMax>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500~5000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+    </comps>
+  </HediffDef>
+
+  <!-- 04v: an ejected crew member coming down under the air drop's round canopy (Rotorcraft/EjectionSeats.cs,
+       Skyfaller_EjectionChute). Lower than an air drop, so a shorter fall (about 3 seconds) and a smaller canopy high
+       up; the canopy drifts out from the aircraft over the landing cell, then the seat's injuries apply on landing. -->
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>VSF_EjectionChute</defName>
+    <label>ejected crew (parachute)</label>
+    <thingClass>VTOLSupplemental.Rotorcraft.Skyfaller_EjectionChute</thingClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <skyfaller>
+      <movementType>ConstantSpeed</movementType>
+      <ticksToImpactRange>160~200</ticksToImpactRange>
+      <hitRoof>false</hitRoof>
+      <shadowSize>(0.01, 0.01)</shadowSize>
+      <motesPerCell>0</motesPerCell>
+      <cameraShake>0</cameraShake>
+    </skyfaller>
+    <graphicData>
+      <texPath>VSF/Roles/Chutes/Round</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(2.6, 2.6)</drawSize>
+    </graphicData>
+    <modExtensions>
+      <li Class="VTOLSupplemental.Roles.ParachuteExtension">
+        <canopyPath>VSF/Roles/Chutes/Round</canopyPath>
+        <crumplePath>VSF/Roles/Chutes/Round_Crumple_</crumplePath>
+        <lightPath>VSF/Roles/Chutes/Round_Light</lightPath>
+        <canopySize>2.6</canopySize>
+        <highScale>1.4</highScale>
+        <openTicks>18</openTicks>
+        <spentDef>VSF_SpentParachute</spentDef>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- The canopy once down: slides off downwind and crumples (1 s), lies there (15 s), fades (4 s). -->
+  <ThingDef>
+    <defName>VSF_SpentParachute</defName>
+    <label>spent parachute</label>
+    <thingClass>VTOLSupplemental.Roles.SpentParachute</thingClass>
+    <category>Ethereal</category>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <altitudeLayer>ItemImportant</altitudeLayer>
+    <selectable>false</selectable>
+    <useHitPoints>false</useHitPoints>
+    <rotatable>false</rotatable>
+    <drawOffscreen>true</drawOffscreen>
+    <graphicData>
+      <texPath>VSF/Roles/Chutes/Round_Crumple_5</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <modExtensions>
+      <li Class="VTOLSupplemental.Roles.SpentParachuteExtension">
+        <slideTicks>60</slideTicks>
+        <lingerTicks>900</lingerTicks>
+        <fadeTicks>240</fadeTicks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

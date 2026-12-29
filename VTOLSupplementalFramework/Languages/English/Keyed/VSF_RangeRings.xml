@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <VSF_RangeRingsToggle>Show aircraft range rings on the world map</VSF_RangeRingsToggle>
+  <VSF_RangeRingsSettingTip>Draw combat, return and maximum range rings around a selected aircraft (and while picking its destination) on the world map, from the fuel it carries now. Also toggled by the rings button in the world map's bottom-right controls.</VSF_RangeRingsSettingTip>
+  <VSF_RangeFuel>Fuel {0} / {1}</VSF_RangeFuel>
+  <VSF_RangeCombat>Combat range</VSF_RangeCombat>
+  <VSF_RangeReturn>Return range</VSF_RangeReturn>
+  <VSF_RangeMax>Maximum range</VSF_RangeMax>
+  <VSF_RangeTiles>{0} tiles</VSF_RangeTiles>
+  <VSF_RangeCombatTip>Fly out, spend about {0} hours over the map there, and fly home again.</VSF_RangeCombatTip>
+  <VSF_RangeReturnTip>Fly out and back with a small reserve (47.5% of maximum range), but no time over the map there.</VSF_RangeReturnTip>
+  <VSF_RangeMaxTip>One way only: the furthest the aircraft can fly on the fuel it carries now.</VSF_RangeMaxTip>
+  <VSF_RangeHoverTiles>{0} tiles away</VSF_RangeHoverTiles>
+  <VSF_RangeInCombat>Within combat range</VSF_RangeInCombat>
+  <VSF_RangeInReturn>Within return range: no time to linger there</VSF_RangeInReturn>
+  <VSF_RangeOneWay>One way only: cannot fly home</VSF_RangeOneWay>
+  <VSF_RangeOut>Out of range</VSF_RangeOut>
+  <VSF_RangeHoverThere>Fuel to get there: {0} of {1}</VSF_RangeHoverThere>
+  <VSF_RangeHoverBack>There and back: {0} fuel, {1} left</VSF_RangeHoverBack>
+  <VSF_VehicleBayWidth>Vehicle airlift width</VSF_VehicleBayWidth>
+  <VSF_VehicleBayWidthCells>{0} cells</VSF_VehicleBayWidthCells>
+  <VSF_VehicleBayWidthTip>The widest vehicle the C-130 and C-295 (and any aircraft with the framework's vehicle bay) can load. 2 cells is the aircraft's own limit. Length and weight limits stay as they are, so the C-295 (4 cells long) takes nothing wider than 4. Takes effect at once.</VSF_VehicleBayWidthTip>
+</LanguageData>

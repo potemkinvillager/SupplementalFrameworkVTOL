@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Searchlight (Source/ChinookHelicopter/Searchlight). Aimed with its turret button; {0} is a pawn's name,
+       or on/off for the switch. -->
+  <VSF_SearchlightSwitchLabel>Searchlight on/off</VSF_SearchlightSwitchLabel>
+  <VSF_SearchlightSwitchDesc>The searchlight is {0}. While it is on, the engines run and someone is aboard, it lights up whatever it is aimed at, or the ground ahead with nothing to light.\n\nThe spot really lights the ground, and dazzles everyone standing in it, friend or foe.\n\nWith automatic targeting ticked, the light switches itself on when an enemy comes into range.</VSF_SearchlightSwitchDesc>
+
+  <VSF_SearchlightStatusEnginesOff>Searchlight: on, waiting for the engines</VSF_SearchlightStatusEnginesOff>
+  <VSF_SearchlightStatusNoCoPilot>Searchlight: on, no co-pilot to work it</VSF_SearchlightStatusNoCoPilot>
+  <VSF_SearchlightNeedsCoPilot>Needs a co-pilot to work it</VSF_SearchlightNeedsCoPilot>
+  <VSF_SearchlightStatusNoCrew>Searchlight: on, no crew</VSF_SearchlightStatusNoCrew>
+  <VSF_SearchlightStatusTracking>Searchlight: lighting up {0}</VSF_SearchlightStatusTracking>
+  <VSF_SearchlightStatusFixed>Searchlight: held on a spot</VSF_SearchlightStatusFixed>
+  <VSF_SearchlightStatusSearching>Searchlight: looking for enemies</VSF_SearchlightStatusSearching>
+  <VSF_SearchlightStatusIdle>Searchlight: on, nothing to light</VSF_SearchlightStatusIdle>
+</LanguageData>

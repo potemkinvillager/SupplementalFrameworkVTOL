@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 20d: messages of the shared mechanics (Source/VTOLSupplemental.FixedWing/Mechanics), from the A-10, Prowler and Harrier. -->
+  <VSFW_AllEnginesLost>{0} has lost its engines and made an emergency landing.</VSFW_AllEnginesLost>
+  <VSFW_BombCookingOff>A {0} is cooking off and about to explode!</VSFW_BombCookingOff>
+  <VSFW_BombWick>Cooking off: about to explode!</VSFW_BombWick>
+  <VSFW_CannotStayUp>{0} hasn't the engine power to stay in the air and is crash-landing.</VSFW_CannotStayUp>
+  <VSFW_CockpitCrash>{0}'s cockpit was destroyed with nowhere to land, and it crashed.</VSFW_CockpitCrash>
+  <VSFW_CockpitCrashLanding>{0}'s cockpit was destroyed: it crash-landed.</VSFW_CockpitCrashLanding>
+  <VSFW_CockpitDestroyed>The cockpit is destroyed. Repair it first.</VSFW_CockpitDestroyed>
+  <VSFW_CookOffExploded>{0} has exploded.</VSFW_CookOffExploded>
+  <VSFW_CookOffStarted>{0}'s airframe is breaking up and on fire. It is going to explode!</VSFW_CookOffStarted>
+  <VSFW_CrashLandingFailed>{0} crash-landed with nowhere to stop, and was destroyed.</VSFW_CrashLandingFailed>
+  <VSFW_EngineLost>{0} has lost an engine and is flying slower.</VSFW_EngineLost>
+  <VSFW_PilotLost>{0} has lost its pilot and is going down.</VSFW_PilotLost>
+  <VSFW_PilotLostCrash>{0} has crashed and exploded.</VSFW_PilotLostCrash>
+  <VSFW_RearmAboard>(aboard: {0})</VSFW_RearmAboard>
+  <VSFW_RearmLine>{0} {1}/{2}: each needs {3}</VSFW_RearmLine>
+  <VSFW_ReportAerialBombRun>Making a bombing run.</VSFW_ReportAerialBombRun>
+  <VSFW_ReportBoundFor>flying to {PLACE}.</VSFW_ReportBoundFor>
+  <VSFW_ReportFlying>Flying.</VSFW_ReportFlying>
+  <VSFW_ReportLanding>Landing.</VSFW_ReportLanding>
+  <VSFW_ReportLeaving>leaving the area.</VSFW_ReportLeaving>
+  <VSFW_ReportReturning>returning to base at {PLACE}.</VSFW_ReportReturning>
+  <VSFW_ReportStrafeRun>Making a strafing run.</VSFW_ReportStrafeRun>
+  <VSFW_ReportStrafeRunOn>Making a strafing run on {TARGET}.</VSFW_ReportStrafeRunOn>
+  <VSFW_ReportTakingOff>Taking off.</VSFW_ReportTakingOff>
+  <VSFW_RoughLandingEngine>{0}: engines wrecked in the rough landing. Repair them before taxiing.</VSFW_RoughLandingEngine>
+  <VSFW_SeatMoved>{0} cannot fire weapons and has moved from the {1} seat to the {2} seat.</VSFW_SeatMoved>
+  <VSFW_SeatNoRoom>{0} cannot fire weapons and is in the {1} seat, but no other seat is free. Its weapons can't be fired until someone capable takes the seat.</VSFW_SeatNoRoom>
+  <VSFW_SeatSwapped>{0} cannot fire weapons, so {1} has taken the {2} seat and {0} has moved to the {3} seat.</VSFW_SeatSwapped>
+  <VSFW_StrafeCellsSkipped>{0} cells under a mountain roof or off the map (red) will be skipped</VSFW_StrafeCellsSkipped>
+  <VSFW_StrafeNeedsTarget>Pick a target for the strafe run: a raider, animal, vehicle or building. Bare ground can't be strafed.</VSFW_StrafeNeedsTarget>
+  <VSFW_StrafeTarget>Strafe {0}</VSFW_StrafeTarget>
+  <VSFW_StrafeTargetRoofed>{0} is under a mountain roof: the guns can't reach it.</VSFW_StrafeTargetRoofed>
+  <VSFW_NoPlantsOnPad>Nothing grows on a parking pad.</VSFW_NoPlantsOnPad>
+  <VSFW_PadNumber>Pad number: {0}</VSFW_PadNumber>
+  <VSFW_PadTooClose>Too close to another parking pad.</VSFW_PadTooClose>
+  <VSFW_TakeoffNumber>Runway number: {0}</VSFW_TakeoffNumber>
+  <VSFW_TakeoffTooClose>Too close to another take-off point.</VSFW_TakeoffTooClose>
+  <VSFW_NotReadyForTakeoff>Not ready for take-off: {0}.</VSFW_NotReadyForTakeoff>
+  <VSFW_AllEnginesOut>every engine is out of action</VSFW_AllEnginesOut>
+  <VSFW_TooDamagedToFly>too badly damaged to fly, needs repairs</VSFW_TooDamagedToFly>
+  <VSFW_CannotTakeOff>cannot take off here</VSFW_CannotTakeOff>
+  <VSFW_FireBlownOut>The slipstream blew out the fire on {0} as it took off.</VSFW_FireBlownOut>
+</LanguageData>

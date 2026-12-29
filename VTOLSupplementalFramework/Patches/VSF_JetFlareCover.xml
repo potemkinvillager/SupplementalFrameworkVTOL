@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 06i: the A-10, Su-25 and Harrier follow the Prowler's rule (FixedWing/JetEvasion.cs): 40% of shots miss them in flight,
+     60% of shots from turrets, vehicles and mechanoids while their flares burn. Their own builds from 2026-12-28 set the
+     60% themselves; this sets it for older builds too. Nothing happens when a jet isn't loaded. -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Warthog_Jet"]/comps/li/evasionWithFlares</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/Vehicles.VehicleDef[defName="Warthog_Jet"]/comps/li/evasionWithFlares</xpath>
+      <value>
+        <evasionWithFlares>0.6</evasionWithFlares>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Frogfoot_Jet"]/comps/li/evasionWithFlares</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/Vehicles.VehicleDef[defName="Frogfoot_Jet"]/comps/li/evasionWithFlares</xpath>
+      <value>
+        <evasionWithFlares>0.6</evasionWithFlares>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Harrier_Jet"]/comps/li/evasionWithFlares</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/Vehicles.VehicleDef[defName="Harrier_Jet"]/comps/li/evasionWithFlares</xpath>
+      <value>
+        <evasionWithFlares>0.6</evasionWithFlares>
+      </value>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Mongoose_APImpactFlash</defName>
+    <graphicData>
+      <texPath>Mongoose/RocketFlash</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <renderInstanced>true</renderInstanced>
+      <color>(1, 0.95, 0.85, 1)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0</fadeInTime>
+    <solidTime>0.04</solidTime>
+    <fadeOutTime>0.22</fadeOutTime>
+    <growthRate>2.5</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Mongoose_APImpactSpark</defName>
+    <graphicData>
+      <texPath>Mongoose/ImpactSpark</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0</fadeInTime>
+    <solidTime>0.08</solidTime>
+    <fadeOutTime>0.25</fadeOutTime>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Mongoose_APImpactDust</defName>
+    <graphicData>
+      <texPath>Things/Mote/Smoke</texPath>
+      <renderInstanced>true</renderInstanced>
+      <color>(0.55, 0.52, 0.48, 0.6)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.2</solidTime>
+    <fadeOutTime>1.4</fadeOutTime>
+    <growthRate>0.7</growthRate>
+  </FleckDef>
+
+  <EffecterDef>
+    <defName>Mongoose_APRocketImpact</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>Mongoose_APImpactFlash</fleckDef>
+        <burstCount>1</burstCount>
+        <scale>1.6~2.0</scale>
+        <rotationRate>0</rotationRate>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>Mongoose_APImpactSpark</fleckDef>
+        <burstCount>14</burstCount>
+        <speed>6~13</speed>
+        <scale>0.25~0.45</scale>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.2</positionRadius>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>Mongoose_APImpactDust</fleckDef>
+        <burstCount>4</burstCount>
+        <speed>0.4~1.2</speed>
+        <scale>1.4~2.2</scale>
+        <angle>0~360</angle>
+        <rotationRate>-20~20</rotationRate>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.3</positionRadius>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+    </children>
+  </EffecterDef>
+
+</Defs>

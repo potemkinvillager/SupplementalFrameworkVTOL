@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mechanics in the "Transport components" group. ported = its code is in this build; takeover = where older mods keep their own copy. -->
+<Defs>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_RescueHoist</defName>
+    <label>rescue hoist</label>
+    <description>Winch pawns and items up, or lower them down, while hovering.</description>
+    <group>Transport components</group>
+    <scope>Helicopters</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_HoistAllowBoard</li>
+          <li>Patch_HoistAllowDisembark</li>
+        </classes>
+        <components>
+          <li>MapComponent_Hoist</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CargoNetSling</defName>
+    <label>cargo net sling</label>
+    <description>A stockpile net the helicopter hooks and carries.</description>
+    <group>Transport components</group>
+    <scope>Helicopters</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <!-- 02s (2026-12-14): no takeover. Transport Helicopters keeps its own cargo hook, nets and helicopter bucket
+         (the bucket lives only there); the framework's copy runs only for aircraft that opt in to it. -->
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_FastRope</defName>
+    <label>fast rope</label>
+    <description>Passengers slide down while it hovers.</description>
+    <group>Transport components</group>
+    <scope>Helicopters</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <components>
+          <li>MapComponent_HeliFastRope</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_Searchlight</defName>
+    <label>searchlight</label>
+    <description>Steerable searchlight turret, on automatically with auto targeting.</description>
+    <group>Transport components</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <components>
+          <li>MapComponent_Searchlight</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_NoseOptics</defName>
+    <label>nose optics</label>
+    <description>Optics turret follows the searchlight or cursor.</description>
+    <group>Transport components</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_TargetDesignator</defName>
+    <label>target designator</label>
+    <description>With Combat Extended, the co-pilot lases a target from the air and marks it for artillery, on this map or from another.</description>
+    <group>Transport components</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <!-- 05p: Transport Helicopters' copy (04l) is swapped for the framework's by class name (TypeSwap). It has no Harmony
+         patches, and its map component finds no designators of its own class once they are swapped. -->
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_FlightMedics</defName>
+    <label>flight medics</label>
+    <description>Medic seats tend the wounded in flight.</description>
+    <group>Transport components</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_RearRamp</defName>
+    <label>rear ramp</label>
+    <description>Ramp lowered only on the ground with the engines off.</description>
+    <group>Transport components</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <components>
+          <li>MapComponent_HeliRamps</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+</Defs>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 57mm HE and HEAT rockets need advanced launchers research and are crafted at the machining table.
+       The AP rocket (Mongoose_Ammo_57mmAP.xml) keeps simple launchers. Combat Extended also adds the machining
+       table while its ammo system is on; listing it here makes sure, and the same table twice is harmless. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HE"]/researchPrerequisite</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HE"]/researchPrerequisite</xpath>
+      <value>
+        <researchPrerequisite>CE_AdvancedLaunchers</researchPrerequisite>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HE"]</xpath>
+      <value>
+        <researchPrerequisite>CE_AdvancedLaunchers</researchPrerequisite>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HE"]/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HE"]/recipeUsers</xpath>
+      <value>
+        <li>TableMachining</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HE"]</xpath>
+      <value>
+        <recipeUsers>
+          <li>TableMachining</li>
+        </recipeUsers>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HEAT"]/researchPrerequisite</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HEAT"]/researchPrerequisite</xpath>
+      <value>
+        <researchPrerequisite>CE_AdvancedLaunchers</researchPrerequisite>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HEAT"]</xpath>
+      <value>
+        <researchPrerequisite>CE_AdvancedLaunchers</researchPrerequisite>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HEAT"]/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HEAT"]/recipeUsers</xpath>
+      <value>
+        <li>TableMachining</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeAmmo_57mmRocket_HEAT"]</xpath>
+      <value>
+        <recipeUsers>
+          <li>TableMachining</li>
+        </recipeUsers>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

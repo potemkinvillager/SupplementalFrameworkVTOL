@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aircraft research (2026-12-18). The framework is the one place these research projects' particulars live:
+     label, description, cost, tech level, prerequisites, research bench and place on the research tab.
+     Each entry names a research project by def name. The aircraft mods define most of them (the jets' and combat
+     helicopters' only without Vanilla Vehicles Expanded); the framework defines Transport Helicopters itself
+     (NoVVE/Defs), split off the old shared Helicopters project, which is now Combat Helicopters. A project that no
+     loaded aircraft needs is hidden, so a node only appears when a loaded mod uses it.
+     When the framework is loaded, these values replace each mod's copy (Source/VTOLSupplemental/Core/AircraftResearch.cs).
+     layout "stack": in stackOn's own column, stacked upward by order (order 1 just above it); a new entry with the next
+     order number goes on top. below: stacked downward instead (order 1 just below). Only entries in use take a spot,
+     so an unused one leaves no gap. chainAfter: without VVE, when that project is in use too it becomes this one's only
+     prerequisite (Light Helicopters before Transport Helicopters, Light Transport before Transport Aircraft). layout "side": one column right of the rightOf projects, level with levelWith (else just
+     below the entry before). prerequisitesWithVVE: used when VVE's Aerial Vehicles exists; left out = mod's own kept.
+     retarget/retargetFrom: buildables whose prerequisite retargetFrom becomes this project.
+     foldWithVVE: with VVE the node is folded into that project (whatever needed it needs that instead) and hidden.
+     05c (2026-12-21): layout "tab" puts every entry on the framework's own research tab, Aircraft Industries
+     (VSF_AircraftIndustries): lane 0 helicopters, lane 1 fixed-wing aircraft, column left to right (light before heavy);
+     an empty spot or lane closes up, and the tab is left out when no project in use lands on it (with VVE).
+     05f (2026-12-21): root marks a tab's first project (Powered Flight, the framework's own, NoVVE/Defs). It becomes a
+     prerequisite of every project in use on the tab that has no other project of the tab before it, sits in the first
+     column between the lanes, and is in use while any project on its tab is. -->
+<Defs>
+  <ResearchTabDef>
+    <defName>VSF_AircraftIndustries</defName>
+    <label>Aircraft Industries</label>
+    <generalTitle>Aircraft industries</generalTitle>
+    <generalDescription>Research into building aircraft: powered flight first, then helicopters in the top row and fixed-wing aircraft below, light before heavy. Projects here may also need research from the main tab.</generalDescription>
+    <visibleByDefault>true</visibleByDefault>
+  </ResearchTabDef>
+
+  <!-- 05f: the tab's first project, leading to each project with no other aircraft project before it -->
+  <VTOLSupplemental.AircraftResearchDef>
+    <defName>VSF_Research_PoweredFlight</defName>
+    <research>VSF_PoweredFlight</research>
+    <layout>tab</layout>
+    <root>true</root>
+    <order>0</order>
+    <label>powered flight</label>
+    <description>Learn to build engines, airframes and flight instruments light and dependable enough to fly. The first step toward every kind of aircraft.</description>
+    <baseCost>1000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>BiofuelRefining</li>
+    </prerequisites>
+  </VTOLSupplemental.AircraftResearchDef>
+
+  <!-- Helicopters: the top lane of the Aircraft Industries tab -->
+  <VTOLSupplemental.AircraftResearchDef>
+    <defName>VSF_Research_LightHelicopters</defName>
+    <research>VSF_LightHelicopters</research>
+    <layout>tab</layout>
+    <lane>0</lane>
+    <column>0</column>
+    <order>1</order>
+    <label>light helicopters</label>
+    <description>Build small, light rotary-wing aircraft: compact turbine engines, a simple rotor head and basic flight instruments. Unlocks light helicopters.</description>
+    <baseCost>2000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <retargetFrom>Mongoose_Helicopters</retargetFrom>
+    <retarget>
+      <li>Griffon_Helicopter_Blueprint</li>
+    </retarget>
+  </VTOLSupplemental.AircraftResearchDef>
+
+  <VTOLSupplemental.AircraftResearchDef>
+    <defName>VSF_Research_TransportHelicopters</defName>
+    <research>VSF_TransportHelicopters</research>
+    <layout>tab</layout>
+    <lane>0</lane>
+    <column>1</column>
+    <order>2</order>
+    <chainAfter>VSF_LightHelicopters</chainAfter>
+    <label>transport helicopters</label>
+    <description>Build rotary-wing transports: turbine-driven rotors, heavy-lift gearboxes and the flight controls to carry troops and slung cargo. Unlocks transport helicopters.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <retargetFrom>Mongoose_Helicopters</retargetFrom>
+    <retarget>
+      <li>Chinook_Helicopter_Blueprint</li>
+      <li>Caracal_Helicopter_Blueprint</li>
+    </retarget>
+  </VTOLSupplemental.AircraftResearchDef>
+
+  <VTOLSupplemental.AircraftResearchDef>
+    <defName>VSF_Research_Transport</defName>
+    <research>Hercules_TransportAircraft</research>
+    <foldWithVVE>VVE_AerialVehicles</foldWithVVE>
+    <layout>tab</layout>
+    <lane>1</lane>
+    <column>1</column>
+    <order>2</order>
+    <chainAfter>TA_LightTransportAircraft</chainAfter>
+    <label>transport aircraft</label>
+    <description>Build turboprop transport aircraft that carry troops and cargo between maps and drop them by parachute. Unlocks the C-130 Hercules and the C-295 Tactical Transport.</description>
+    <baseCost>2500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <prerequisitesWithVVE>
+      <li>VVE_AerialVehicles</li>
+    </prerequisitesWithVVE>
+  </VTOLSupplemental.AircraftResearchDef>
+
+  <VTOLSupplemental.AircraftResearchDef>
+    <defName>VSF_Research_LightTransport</defName>
+    <research>TA_LightTransportAircraft</research>
+    <foldWithVVE>VVE_AerialVehicles</foldWithVVE>
+    <layout>tab</layout>
+    <lane>1</lane>
+    <column>0</column>
+    <order>1</order>
+    <label>light transport aircraft</label>
+    <description>Build light turboprop transport aircraft that carry passengers and cargo between maps from short, rough runways.</description>
+    <baseCost>1500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <prerequisitesWithVVE>
+      <li>VVE_AerialVehicles</li>
+    </prerequisitesWithVVE>
+  </VTOLSupplemental.AircraftResearchDef>
+
+  <!-- Combat aircraft (before 05c: a column right of Archogenetics and Recon Armour on the main tab) -->
+  <VTOLSupplemental.AircraftResearchDef>
+    <defName>VSF_Research_Jet</defName>
+    <research>Prowler_JetAircraft</research>
+    <layout>tab</layout>
+    <lane>1</lane>
+    <column>2</column>
+    <order>1</order>
+    <label>jet aircraft</label>
+    <description>Build jet-powered fixed-wing aircraft from refined fuel, high-temperature alloys and microelectronic flight systems. Unlocks the jet aircraft.</description>
+    <baseCost>4000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Fabrication</li>
+      <li>HeavyTurrets</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </VTOLSupplemental.AircraftResearchDef>
+
+  <VTOLSupplemental.AircraftResearchDef>
+    <defName>VSF_Research_CombatHelicopters</defName>
+    <research>Mongoose_Helicopters</research>
+    <layout>tab</layout>
+    <lane>0</lane>
+    <column>2</column>
+    <order>2</order>
+    <label>combat helicopters</label>
+    <description>Build armed rotary-wing aircraft: turbine-driven rotors, armoured cockpits and turret-mounted weapons. Unlocks combat helicopters.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Fabrication</li>
+      <li>HeavyTurrets</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </VTOLSupplemental.AircraftResearchDef>
+
+
+
+
+
+  <!-- Build gates (2026-12-18). Without VVE: finishing ANY ONE of the listed projects that a loaded mod brings
+       unlocks the things; when none of them exists, the things stay locked and out of the build menu. With VVE: Aerial
+       Vehicles. Replaces each mod's own researchPrerequisites for these things when the framework is loaded. -->
+  <VTOLSupplemental.ResearchGateDef>
+    <defName>VSF_Gate_Runway</defName>
+    <things>
+      <li>AircraftRunwayBeacon</li>
+      <li>AircraftTakeoffPoint</li>
+      <li>AircraftTakeoffPointSevenWide</li>
+      <li>AircraftTakeoffPointNineWide</li>
+      <li>AircraftParkingSpot</li>
+    </things>
+    <anyOf>
+      <li>TA_LightTransportAircraft</li>
+      <li>Hercules_TransportAircraft</li>
+      <li>Prowler_JetAircraft</li>
+    </anyOf>
+    <withVVE>VVE_AerialVehicles</withVVE>
+  </VTOLSupplemental.ResearchGateDef>
+
+  <VTOLSupplemental.ResearchGateDef>
+    <defName>VSF_Gate_CargoNet</defName>
+    <things>
+      <li>Heli_CargoNet</li>
+      <li>Heli_CargoNetGreen</li>
+      <li>Heli_CargoNetTan</li>
+      <li>Heli_CargoNetWhite</li>
+    </things>
+    <anyOf>
+      <li>VSF_LightHelicopters</li>
+      <li>VSF_TransportHelicopters</li>
+    </anyOf>
+    <withVVE>VVE_AerialVehicles</withVVE>
+  </VTOLSupplemental.ResearchGateDef>
+</Defs>

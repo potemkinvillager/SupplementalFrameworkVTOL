@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <DamageDef ParentName="Bullet">
+    <defName>Mongoose_RocketPenetrator</defName>
+    <label>rocket penetrator</label>
+    <deathMessage>{0} has been killed by a rocket penetrator.</deathMessage>
+    <hediff>Mongoose_PenetratorWound</hediff>
+    <hediffSolid>Crack</hediffSolid>
+  </DamageDef>
+
+  <HediffDef ParentName="InjuryBase">
+    <defName>Mongoose_PenetratorWound</defName>
+    <label>penetrator wound</label>
+    <labelNoun>a penetrator wound</labelNoun>
+    <description>A deep wound torn by the solid penetrator of an armour-piercing rocket.</description>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <labelTendedWell>bandaged</labelTendedWell>
+        <labelTendedWellInner>sutured</labelTendedWellInner>
+        <labelSolidTendedWell>set</labelSolidTendedWell>
+      </li>
+      <li Class="CombatExtended.HediffCompProperties_InfecterCE">
+        <infectionChancePerHourUntended>0.08</infectionChancePerHourUntended>
+      </li>
+      <li Class="HediffCompProperties_GetsPermanent">
+        <permanentLabel>old penetrator wound</permanentLabel>
+        <instantlyPermanentLabel>permanent penetrator wound</instantlyPermanentLabel>
+      </li>
+    </comps>
+    <injuryProps>
+      <painPerSeverity>0.02</painPerSeverity>
+      <averagePainPerSeverityPermanent>0.00625</averagePainPerSeverityPermanent>
+      <bleedRate>0.06</bleedRate>
+      <canMerge>false</canMerge>
+      <destroyedLabel>Torn off</destroyedLabel>
+      <destroyedOutLabel>Torn out</destroyedOutLabel>
+    </injuryProps>
+  </HediffDef>
+
+</Defs>

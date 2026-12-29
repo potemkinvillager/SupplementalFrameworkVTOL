@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The searchlight's real light: an invisible thing with a glower, spawned where the beam lands and moved with it
+       (CompSearchlight respawns it on the new cell; the glower registers with the glow grid where it spawns). Never drawn,
+       ticked, selected or damaged; destroyed when the light goes out. -->
+  <ThingDef>
+    <defName>Heli_SearchlightGlow</defName>
+    <label>searchlight beam</label>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Ethereal</category>
+    <drawerType>None</drawerType>
+    <tickerType>Never</tickerType>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <passability>Standable</passability>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <rotatable>false</rotatable>
+    <comps>
+      <!-- Bright white: a full-bright core (overlight) 3.2 cells, light fading out to 8.3 cells (01m: scaled with the 5-cell spot). -->
+      <li Class="CompProperties_Glower">
+        <glowRadius>8.3</glowRadius>
+        <overlightRadius>3.2</overlightRadius>
+        <glowColor>(255,248,230,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- 01h: the floodlight round the spot. A second invisible glower on the same cell, wide and dimmer, no overlight. -->
+  <ThingDef>
+    <defName>Heli_SearchlightFlood</defName>
+    <label>searchlight floodlight</label>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Ethereal</category>
+    <drawerType>None</drawerType>
+    <tickerType>Never</tickerType>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <passability>Standable</passability>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <rotatable>false</rotatable>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>13</glowRadius>
+        <glowColor>(150,146,134,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

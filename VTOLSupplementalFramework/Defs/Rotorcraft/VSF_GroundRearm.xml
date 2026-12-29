@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ground rearm (from the Hind and Mongoose): colonists carry ammunition from storage to a landed aircraft that carries a
+     ground-rearm marker. The Hind's and Mongoose's own defs stay loaded; when taken over they run this code and hand out no
+     work of their own. -->
+<Defs>
+  <JobDef>
+    <defName>VSF_RearmVehicle</defName>
+    <driverClass>VTOLSupplemental.Rotorcraft.JobDriver_RearmVehicle</driverClass>
+    <reportString>rearming TargetB.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>VSF_RearmVehicle</defName>
+    <label>rearm aircraft</label>
+    <giverClass>VTOLSupplemental.Rotorcraft.WorkGiver_RearmVehicle</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>80</priorityInType>
+    <verb>rearm</verb>
+    <gerund>rearming</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

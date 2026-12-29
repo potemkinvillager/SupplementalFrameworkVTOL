@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Loading flares: colonists carry chemfuel from storage to a landed Caracal with the Self-Protection Suite (the Hind's
+       ground rearm system; Source/ChinookHelicopter/Flares/FlareLoading.cs). -->
+  <JobDef>
+    <defName>Heli_LoadFlares</defName>
+    <driverClass>VTOLSupplemental.Transport.JobDriver_LoadFlares</driverClass>
+    <reportString>loading flares into TargetB.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+  <WorkGiverDef>
+    <defName>Heli_LoadFlares</defName>
+    <label>load flares into a helicopter</label>
+    <giverClass>VTOLSupplemental.Transport.WorkGiver_LoadFlares</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>80</priorityInType>
+    <verb>load flares into</verb>
+    <gerund>loading flares into</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Cargo net and hook (CargoSling.cs). -->
+  <VSF_SlingHookLabel>Hook net</VSF_SlingHookLabel>
+  <VSF_SlingHookDesc>Pick a cargo net. The helicopter hovers so its hook is over the net, hooks it, and everything lying on the net is bundled up and slung underneath (up to {0} kg). The net goes up with its load, or on its own if it is empty.</VSF_SlingHookDesc>
+  <VSF_SlingSetDownLabel>Set down net</VSF_SlingSetDownLabel>
+  <VSF_SlingSetDownDesc>Pick where to set the load down: the net follows the mouse, green where it can be laid out and red where it can't, with the spot the helicopter will hover at. It hovers there, lowers the load and lays the net out with the goods on it. Aim at another cargo net and the goods go onto that one, with the carried net laid out beside it.</VSF_SlingSetDownDesc>
+  <VSF_SlingCutLabel>Cut loose</VSF_SlingCutLabel>
+  <VSF_SlingCutDesc>Release the hook at once. The load falls to the ground where it hangs: the goods take some damage, and so does anyone underneath.</VSF_SlingCutDesc>
+  <VSF_SlingCancelLabel>Cancel hook</VSF_SlingCancelLabel>
+  <VSF_SlingCancelDesc>Stop hooking up or setting down the net.</VSF_SlingCancelDesc>
+  <!-- Transport Helicopters 01a: added to the hook and set-down descriptions when the aircraft has a cargo master seat (the Chinook's operatorRoles). -->
+  <VSF_SlingCargoMasterNote>\n\nThe cargo master works the hook, so someone capable has to be in that seat.</VSF_SlingCargoMasterNote>
+  <VSF_SlingNoCargoMaster>Needs a capable crewman in the cargo master's seat.</VSF_SlingNoCargoMaster>
+  <VSF_SlingHoistBusy>The crew is busy at the hoist.</VSF_SlingHoistBusy>
+  <VSF_SlingCargoMasterLost>Nobody left to work the cargo hook.</VSF_SlingCargoMasterLost>
+  <VSF_SlingNotFlying>The helicopter must be flying.</VSF_SlingNotFlying>
+  <VSF_SlingTooHeavy>Too heavy for the hook: {0} kg on the net, {1} kg at most.</VSF_SlingTooHeavy>
+  <VSF_SlingMoved>The helicopter moved off: hook cancelled.</VSF_SlingMoved>
+  <VSF_SlingHookedEmpty>{0} has an empty cargo net slung underneath.</VSF_SlingHookedEmpty>
+  <VSF_SlingHooked>{0} has a {1} kg load slung underneath.</VSF_SlingHooked>
+  <VSF_SlingSetDown>{0} has set its load down.</VSF_SlingSetDown>
+  <VSF_SlingSetDownLanding>{0} set its slung load down before landing.</VSF_SlingSetDownLanding>
+  <VSF_SlingCut>{0} has cut its slung load loose.</VSF_SlingCut>
+  <VSF_SlingInspectApproach>Cargo hook: moving over the net</VSF_SlingInspectApproach>
+  <VSF_SlingInspectHooking>Cargo hook: hooking up ({0})</VSF_SlingInspectHooking>
+  <VSF_SlingInspectLowering>Cargo hook: setting down ({0})</VSF_SlingInspectLowering>
+  <VSF_SlingInspectEmptyNet>Slung load: empty cargo net</VSF_SlingInspectEmptyNet>
+  <VSF_SlingInspectCarrying>Slung load: {0} / {1} kg ({2} stacks)</VSF_SlingInspectCarrying>
+  <!-- TH 01p: the net's inspect lines (weight, then a verdict for each kind of helicopter (all have a cargo hook since TH 02b)) -->
+  <VSF_SlingNetMass>On the net: {0} kg</VSF_SlingNetMass>
+  <VSF_SlingNetHelicopter>the {0}</VSF_SlingNetHelicopter>
+  <VSF_SlingNetCanLift>Light enough for {0} (up to {1} kg)</VSF_SlingNetCanLift>
+  <VSF_SlingNetTooHeavy>Too heavy for {0} (up to {1} kg)</VSF_SlingNetTooHeavy>
+  <VSF_SlingNetNoHook>No helicopters to lift it yet.</VSF_SlingNetNoHook>
+  <!-- TH 01p: the label over a net while choosing one to hook -->
+  <VSF_SlingHookPreviewOk>Hook this net: {0} / {1} kg</VSF_SlingHookPreviewOk>
+  <VSF_SlingHookPreviewTooHeavy>Too heavy: {0} / {1} kg</VSF_SlingHookPreviewTooHeavy>
+  <VSF_SlingInspectFalling>Slung load: falling</VSF_SlingInspectFalling>
+  <VSF_SlingCutLanded>The cut-loose load hit the ground.</VSF_SlingCutLanded>
+  <VSF_SlingNetNoRoom>No room to lay the cargo net out: it came down bundled up, ready to reinstall.</VSF_SlingNetNoRoom>
+  <!-- 01m: downed pawns in the net -->
+  <VSF_CarryToNet>Carry {0} to cargo net</VSF_CarryToNet>
+  <VSF_CarryToNetNone>Can't carry {0} to a cargo net: no free reachable net</VSF_CarryToNetNone>
+  <VSF_CarryToNetReport>carrying {0} to a cargo net.</VSF_CarryToNetReport>
+  <!-- 01t: placing a net -->
+  <VSF_NetOverWall>Can't lay a cargo net over a wall or other structure.</VSF_NetOverWall>
+  <VSF_NetOverTree>Can't lay a cargo net over trees.</VSF_NetOverTree>
+  <!-- 01w: set-down placement preview -->
+  <VSF_SlingPreviewEmptyNet>Lay the empty net out here</VSF_SlingPreviewEmptyNet>
+  <VSF_SlingPreviewHere>Set down here: {0} kg, {1} stacks</VSF_SlingPreviewHere>
+  <VSF_SlingPreviewNoRoom>No room to lay the net out here</VSF_SlingPreviewNoRoom>
+  <VSF_SlingPreviewOntoNet>Onto this net: {0} kg, {1} stacks (the carried net is laid out beside it)</VSF_SlingPreviewOntoNet>
+  <VSF_SlingPreviewOntoNetPacked>Onto this net: {0} kg, {1} stacks (no room beside it: the carried net comes down packed up)</VSF_SlingPreviewOntoNetPacked>
+</LanguageData>

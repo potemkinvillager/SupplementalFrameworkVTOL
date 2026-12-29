@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 20d (from the A-10): colonists bring a round's extra materials (BombExtraAmmo) to a landed aircraft; the framework's rearm job loads the main one. -->
+  <JobDef>
+    <defName>VSFW_LoadBombParts</defName>
+    <driverClass>VTOLSupplemental.FixedWing.Mechanics.JobDriver_FwaBombParts</driverClass>
+    <reportString>loading bomb parts into TargetB.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>VSFW_LoadBombParts</defName>
+    <label>load bomb parts</label>
+    <giverClass>VTOLSupplemental.FixedWing.Mechanics.WorkGiver_FwaBombParts</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>81</priorityInType>
+    <verb>load bomb parts into</verb>
+    <gerund>loading bomb parts into</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

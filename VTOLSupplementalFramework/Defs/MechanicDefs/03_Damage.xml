@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mechanics in the "Damage and going down" group. ported = its code is in this build; takeover = where older mods keep their own copy. -->
+<Defs>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_EngineDamage</defName>
+    <label>engine damage</label>
+    <description>One engine out is slower; all out forces a landing and the aircraft can't be started; smoke and flames from damaged engines.</description>
+    <group>Damage and going down</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters, Hind</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_AllEnginesOut</li>
+        </classes>
+        <components>
+          <li>MapComponent_AircraftMechanics</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_VtolTickMovement</li>
+          <li>Patch_CanDraft</li>
+        </classes>
+        <components>
+          <li>MapComponent_EngineDamage</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_VtolTickMovement</li>
+          <li>Patch_CanDraft</li>
+        </classes>
+        <components>
+          <li>MapComponent_EngineDamage</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_FuselageDamageEffects</defName>
+    <label>fuselage damage effects</label>
+    <description>Smoke, sparks, flames and a wobble as the fuselage weakens.</description>
+    <group>Damage and going down</group>
+    <scope>Both</scope>
+    <source>Hind, Mongoose</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_VtolJitter_Wobble</li>
+        </classes>
+        <components>
+          <li>MapComponent_FuselageDamage</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_VtolJitter_Wobble</li>
+        </classes>
+        <components>
+          <li>MapComponent_FuselageDamage</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_AttachedFlame</defName>
+    <label>attached flame</label>
+    <description>Fire drawn on the airframe so it doesn't flicker in flight.</description>
+    <group>Damage and going down</group>
+    <scope>Both</scope>
+    <source>Hind, Transport Helicopters</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CookOff</defName>
+    <label>cook-off</label>
+    <description>A burning airframe below 10% explodes; the crew are thrown clear.</description>
+    <group>Damage and going down</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <components>
+          <li>MapComponent_AircraftMechanics</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <components>
+          <li>MapComponent_CookOff</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <components>
+          <li>MapComponent_CookOff</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_PilotLoss</defName>
+    <label>pilot loss</label>
+    <description>Pilot killed or downed in flight: the aircraft crash-lands, or (pilotLossFallTicks, the Hind, Mongoose and A-10 rule) lurches on trailing smoke, then crashes and explodes.</description>
+    <group>Damage and going down</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters, A-10</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <components>
+          <li>MapComponent_AircraftMechanics</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <components>
+          <li>MapComponent_PilotLoss</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <components>
+          <li>MapComponent_PilotLoss</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_HelicopterCrashLanding</defName>
+    <label>helicopter crash landing</label>
+    <description>Glide, slide or sink, then 20-30% damage to every part; a crash with nowhere to stop is wrecked.</description>
+    <group>Damage and going down</group>
+    <scope>Helicopters</scope>
+    <source>Transport Helicopters, Hind, Mongoose</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_HeliCrashStart</li>
+          <li>Patch_HeliCrashTick</li>
+          <li>Patch_HeliCrashDestroy</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_HeliCrashStart</li>
+          <li>Patch_HeliCrashTick</li>
+          <li>Patch_HeliCrashDestroy</li>
+        </classes>
+        <components>
+          <li>MapComponent_CrashLanding</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_HeliCrashStart</li>
+          <li>Patch_HeliCrashTick</li>
+          <li>Patch_HeliCrashDestroy</li>
+        </classes>
+        <components>
+          <li>MapComponent_CrashLanding</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_JetCrashLanding</defName>
+    <label>jet crash landing</label>
+    <description>Crash-land on low power, engines-out crash, belly slide, dust.</description>
+    <group>Damage and going down</group>
+    <scope>Jets</scope>
+    <source>A-10 zzzv</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_RoughLandingDamage</defName>
+    <label>rough landing damage</label>
+    <description>Rough touchdowns and trees in the rollout hurt.</description>
+    <group>Damage and going down</group>
+    <scope>Jets</scope>
+    <source>A-10</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_WreckFire</defName>
+    <label>wreck fire</label>
+    <description>The wreck is set alight however it was destroyed.</description>
+    <group>Damage and going down</group>
+    <scope>Both</scope>
+    <source>Hind</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_VehicleDestroy_WreckFire</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_GroundFire</defName>
+    <label>ground fire</label>
+    <description>Aircraft can catch fire on the ground.</description>
+    <group>Damage and going down</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <components>
+          <li>MapComponent_AircraftMechanics</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_TakeOffBlock</defName>
+    <label>take-off block</label>
+    <description>No take-off with every engine or the cockpit wrecked, or too little engine power, until repaired.</description>
+    <group>Damage and going down</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>TakeoffBlock</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_NoFlightWithoutCockpit</defName>
+    <label>no flight without cockpit</label>
+    <description>A destroyed cockpit grounds the aircraft.</description>
+    <group>Damage and going down</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_NoFlightWithoutCockpit</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_ArmourFuelPenalty</defName>
+    <label>armour fuel penalty</label>
+    <description>Armour upgrades burn more fuel.</description>
+    <group>Damage and going down</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters, A-10</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_ArmourFuel</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_EjectionSeats</defName>
+    <label>ejection seats</label>
+    <description>Opt-in (EjectionSeatsExtension on the vehicle def). In flight only: the seats fire on their own when the aircraft is destroyed or goes down with its pilot lost, or by hand with the Eject button, after which it goes down. The blades are blown off first; the crew land a few cells away, downed for a while and lightly hurt.</description>
+    <group>Damage and going down</group>
+    <scope>Both</scope>
+    <source>Ka-52</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+</Defs>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 02g: the framework's Disembark crew button (DisembarkPassengers.cs). -->
+  <VSF_DisembarkPassengersLabel>Disembark passengers</VSF_DisembarkPassengersLabel>
+  <VSF_DisembarkPassengersDesc>Land if needed, then let the passengers out. The pilots, door gunners, flight medics and any hoist operator or cargo master stay aboard.</VSF_DisembarkPassengersDesc>
+  <VSF_NoPassengersAboard>No passengers aboard {0}.</VSF_NoPassengersAboard>
+  <!-- 01h: a seat removed by an upgrade change (RoleRemoval.cs). -->
+  <VSF_SeatMovedCrew>{0} moved from the {1} seat to the {2} seat.</VSF_SeatMovedCrew>
+  <VSF_SeatGoneOut>The {1} seat was removed, so {0} got out.</VSF_SeatGoneOut>
+  <!-- 01h: a removed door gun's belt box (TurretSwaps.cs). -->
+  <VSF_AmmoUnloaded>{0} {1} from the {2}'s belt box was set down beside {3}.</VSF_AmmoUnloaded>
+  <!-- 03d: the hoist operator's seat label (TH 02b: the cargo hook is built in, so always "& cargo master") -->
+  <VSF_RoleHoistCargoMaster>Hoist operator &amp; cargo master</VSF_RoleHoistCargoMaster>
+</LanguageData>

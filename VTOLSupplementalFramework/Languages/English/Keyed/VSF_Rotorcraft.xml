@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <VSF_NoSeatForPawn>{0} can't take any free seat in {1}. The pilot and gunner seats need someone capable of violence.</VSF_NoSeatForPawn>
+  <VSF_FireMode>Fire mode: {0}</VSF_FireMode>
+  <VSF_FireModeDesc>Switch the {0} between its fire modes.\n\nNow: {1}.</VSF_FireModeDesc>
+  <VSF_RipplePick>{0}: pick a target for missile {1} of {2}</VSF_RipplePick>
+  <VSF_RippleModeDefault>Multi-target</VSF_RippleModeDefault>
+  <VSF_RipplePickHelp>Left-click: assign   Right-click / Esc: the rest go to the first target</VSF_RipplePickHelp>
+  <VSF_RipplePickFirstHelp>Left-click: first target   Right-click / Esc: cancel</VSF_RipplePickFirstHelp>
+</LanguageData>

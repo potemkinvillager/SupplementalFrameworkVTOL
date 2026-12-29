@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mechanics in the "Turrets and weapons" group. ported = its code is in this build; takeover = where older mods keep their own copy. -->
+<Defs>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_BurstPersists</defName>
+    <label>burst persists</label>
+    <description>A burst finishes on the cell if its target dies.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>Hind</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_SetTarget_FinishBurst</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_SetTarget_FinishBurst</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_SteeringPriority</defName>
+    <label>steering priority</label>
+    <description>Chosen turrets steer the airframe first.</description>
+    <group>Turrets and weapons</group>
+    <scope>Helicopters</scope>
+    <source>Hind</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_TryManualTurretTargetFacing_Priority</li>
+          <li>Patch_TryGetTurretCombatFacing_Priority</li>
+          <li>Patch_ShouldApplyCombatDirectionalHoverFacing_Steady</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_TryManualTurretTargetFacing_Priority</li>
+          <li>Patch_TryGetTurretCombatFacing_Priority</li>
+          <li>Patch_ShouldApplyCombatDirectionalHoverFacing_Steady</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_HoverTargets</defName>
+    <label>hover targets</label>
+    <description>Combat hover finds targets for wide-arc turrets.</description>
+    <group>Turrets and weapons</group>
+    <scope>Helicopters</scope>
+    <source>Hind</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_BestVehicleTurretAutoTarget_SteeringOnly</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_TurretFacing</defName>
+    <label>turret facing</label>
+    <description>Upgrade-fitted turrets start facing the nose.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>Hind</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_AddTurret_AlignToFacing</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_AirTargetsAndAutomaticFlares</defName>
+    <label>air targets and automatic flares</label>
+    <description>Turrets attack aircraft in flight; one flares button.</description>
+    <group>Turrets and weapons</group>
+    <scope>Helicopters</scope>
+    <source>Hind 30l</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_HindAirShotLaunch</li>
+          <li>Patch_HindTargeterAircraft</li>
+          <li>Patch_HindTargeterAircraftDraw</li>
+          <li>Patch_HindAirTargetRequirements</li>
+          <li>Patch_HindAirTargetUnderRoof</li>
+          <li>Patch_HindAirTargetShotFired</li>
+          <li>Patch_HindAirShotNoIntercept</li>
+          <li>Patch_HindAirShotImpact</li>
+        </classes>
+        <components>
+          <li>MapComponent_HindAirTargets</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_MongooseAirShotLaunch</li>
+          <li>Patch_MongooseTargeterAircraft</li>
+          <li>Patch_MongooseTargeterAircraftDraw</li>
+          <li>Patch_MongooseAirTargetRequirements</li>
+          <li>Patch_MongooseAirTargetUnderRoof</li>
+          <li>Patch_MongooseAirTargetShotFired</li>
+          <li>Patch_MongooseAirShotNoIntercept</li>
+          <li>Patch_MongooseAirShotImpact</li>
+        </classes>
+        <components>
+          <li>MapComponent_MongooseAirTargets</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_AirborneRoof</defName>
+    <label>airborne roof</label>
+    <description>Weapons fire from over a roof.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_AirborneTurretButton</li>
+          <li>Patch_AirborneTurretTargets</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_SmokingRockets</defName>
+    <label>smoking rockets</label>
+    <description>Smoke trail, flare and flash on rockets.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_GuidedMissile</defName>
+    <label>guided missile</label>
+    <description>Generic guided missile projectile with a direct hit and a warhead.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>Hind</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_GuidedMissilesOutsideCE</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_GuidedMissilesOutsideCE</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_BeamRiding</defName>
+    <label>beam-riding missile</label>
+    <description>Opt-in (Projectile_BeamRidingMissile with a BeamRidingExtension). A guided missile that homes only while the gunner holds the beam: in the seat and conscious, the target in sight, the launcher not switched to another target. Once the beam is lost it flies straight on and lands wide.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>Ka-52</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_PylonStores</defName>
+    <label>pylon stores</label>
+    <description>Opt-in (PylonStoresTurret with a PylonStoresExtension on its turret def). Missile racks and rocket pods drawn as one texture under the airframe at its heading, swapped with the turrets an upgrade fits. Racks with a firing order and staged textures show each missile leaving: every drawn slot has its own launch point and goes from the rack when its missile fires.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>Ka-52</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_DualFeed</defName>
+    <label>dual-feed gun</label>
+    <description>Opt-in (DualFeedTurret with a DualFeedExtension on its turret def). Each fire mode fires its own round (armour-piercing or high-explosive). Without Combat Extended; under CE the ammo menu picks the round.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>Ka-52</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_ClusterBomb</defName>
+    <label>cluster bomb</label>
+    <description>Standby option for jets on the framework's flight code: a bomb def with thingClass VTOLSupplemental.Weapons.Projectile_ClusterBomb and a ClusterBombExtension opens where it would burst and scatters its bomblets over an oval down its line of flight; the run preview follows the oval. The A-10 &amp; Su-25 keep their own copy.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>A-10</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_DoorGunTurret</defName>
+    <label>door gun turret</label>
+    <description>Side gun drawn behind the door frame, shown through the window.</description>
+    <group>Turrets and weapons</group>
+    <scope>Helicopters</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_BurstPauseOnGizmo</defName>
+    <label>burst pause on gizmo</label>
+    <description>The turret button shows the pause between bursts.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>Hind</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_TurretGizmo_BurstCooldown</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_TurretGizmo_BurstCooldown</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_TurretQueueSaveFix</defName>
+    <label>turret queue save fix</label>
+    <description>Saving no longer fails on a queued turret target.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_TurretQueueSave</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_NoAutoTargeting</defName>
+    <label>no auto targeting</label>
+    <description>Turret kinds that never auto-target.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <components>
+          <li>MapComponent_AircraftMechanics</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_LongbowRipple</defName>
+    <label>Longbow multi-target</label>
+    <description>Opt-in (LongbowRippleExtension on a guided-missile turret def). In the multi-target fire mode the gunner picks one target; the radar adds up to a few more hostiles close to it and the burst sends one fire-and-forget missile at each in turn. When the gunner picks the first target by hand, the game pauses for the gunner to pick a target for each other missile.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>AH-64</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_HeliAirToAir</defName>
+    <label>helicopter air-to-air missiles</label>
+    <description>Opt-in (AirToAirTurretExtension on a turret def, AirToAirMissileExtension on its guided missile). The turret takes only enemy aircraft in flight as targets, by hand or by auto-targeting. A hit knocks out one of the aircraft's engines whatever its armour, then the strike and air burst of any missile fired at an aircraft; a missile whose aircraft has landed, fallen or been lost to a flare bursts harmlessly in the air, so nothing on the ground is hit. 05w: the AH-1W's Sidewinders.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>AH-1W</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_TargetingDisplay</defName>
+    <label>targeting display</label>
+    <description>Opt-in (TargetingDisplayExtension on a turret def). A-10 style target marks for helicopter guns, rocket pods and guided missiles: the weapon's arc or range rings and the turn to face the target while picking one, then the line of fire, spread or scatter, the burst's walk or one pip per rocket, numbered missile paths and lock brackets. Also given to the Hind's and Mongoose's weapons when those mods are loaded (Patches/VSF_TargetingDisplay.xml). On aircraft in flight only the line of fire or missile paths are added; the air-target marks stay as they are. 04r: every line starts at the aircraft's sight (TargetingSightExtension on the vehicle def), missile numbers sit only under the targets, and the locked marks show only for targets the player picked.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>AH-64</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_FireModeButton</defName>
+    <label>fire mode button</label>
+    <description>Opt-in (FireModeButtonExtension on a turret def). A button of its own that switches the weapon between its fire modes and shows the mode it is in.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>AH-64</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_FireFromAbove</defName>
+    <label>fire from above</label>
+    <description>The player's aircraft in flight (helicopters, and fixed-wing aircraft with turrets such as the C-130) aim and fire down over walls: a target needs no line of sight along the ground, only to be outside the fog and not under a mountain or other thick roof. Every round comes down like a mortar shell: it passes over walls on the way, brings down the constructed roof of the cell it lands in and hits what is below; a wall right beside the target, on the aircraft's side, still takes a quarter of the rounds. Auto-targeting also takes enemies under constructed roofs, except inside the home area, where a roofed target has to be picked by hand; there a roof falls in only over or right beside a roofed target the round was fired at, and a stray round, a miss or a burst's walk that comes down on any other roof stops on it. Raiders' aircraft are unchanged. Combat Extended: rounds pass through constructed roofs and over buildings, and the roof of the cell they hit comes down. 06l.</description>
+    <group>Turrets and weapons</group>
+    <scope>Both</scope>
+    <source>Supplemental Framework</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+</Defs>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- SHARED AIRFIELD (handoff/fixes/SHARED_AIRFIELD.md), the same in every mod that carries the kit; applying it twice
+       changes nothing. The runway beacon needs Aerial Vehicles (VVE) research; without Vanilla Vehicles Expanded it needs
+       Microelectronics instead. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Vanilla Vehicles Expanded</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AircraftRunwayBeacon"]/researchPrerequisites</xpath>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AircraftRunwayBeacon"]</xpath>
+        <value>
+          <researchPrerequisites>
+            <li>VVE_AerialVehicles</li>
+          </researchPrerequisites>
+        </value>
+      </nomatch>
+      <match Class="PatchOperationConditional">
+        <xpath>Defs/ThingDef[defName="AircraftRunwayBeacon"]/researchPrerequisites[li="VVE_AerialVehicles"]</xpath>
+        <nomatch Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="AircraftRunwayBeacon"]/researchPrerequisites</xpath>
+          <value>
+            <li>VVE_AerialVehicles</li>
+          </value>
+        </nomatch>
+      </match>
+    </match>
+    <nomatch Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AircraftRunwayBeacon"]/researchPrerequisites</xpath>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="AircraftRunwayBeacon"]</xpath>
+        <value>
+          <researchPrerequisites>
+            <li>MicroelectronicsBasics</li>
+          </researchPrerequisites>
+        </value>
+      </nomatch>
+      <match Class="PatchOperationConditional">
+        <xpath>Defs/ThingDef[defName="AircraftRunwayBeacon"]/researchPrerequisites[li="MicroelectronicsBasics"]</xpath>
+        <nomatch Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="AircraftRunwayBeacon"]/researchPrerequisites</xpath>
+          <value>
+            <li>MicroelectronicsBasics</li>
+          </value>
+        </nomatch>
+      </match>
+    </nomatch>
+  </Operation>
+</Patch>

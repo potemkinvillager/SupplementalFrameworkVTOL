@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mechanics in the "Hits and armour" group. ported = its code is in this build; takeover = where older mods keep their own copy. -->
+<Defs>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_HitSpread</defName>
+    <label>hit spread</label>
+    <description>Hits land on the part under the shot (cockpit, engines, fuel), 40% spread.</description>
+    <group>Hits and armour</group>
+    <alwaysOn>true</alwaysOn>
+    <scope>Both</scope>
+    <source>Transport Helicopters, A-10</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_FwaHitSpread</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_HindHitSpread</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_MongooseHitSpread</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_StrayHits</defName>
+    <label>stray hits</label>
+    <description>Misses that fly through the drawn airframe can hit it.</description>
+    <group>Hits and armour</group>
+    <alwaysOn>true</alwaysOn>
+    <scope>Both</scope>
+    <source>Transport Helicopters, A-10</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_FwaStrayHits</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_HindStrayHits</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_MongooseStrayHits</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_InFlightEvasion</defName>
+    <label>in-flight evasion</label>
+    <description>Aircraft in flight dodge some shots: 40% jets, 20% helicopters, per-def override. The mod settings move them by aircraft group (jets, transport aircraft, helicopters), the flare cover with them.</description>
+    <group>Hits and armour</group>
+    <alwaysOn>true</alwaysOn>
+    <scope>Both</scope>
+    <source>Fixed-Wing Framework 20h, Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_FrameworkEvasion</li>
+          <li>Patch_CE_FrameworkEvasion</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_HindEvasion</li>
+          <li>Patch_CE_HindEvasion</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_MongooseEvasion</li>
+          <li>Patch_CE_MongooseEvasion</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_LowTechArmour</defName>
+    <label>low-tech armour</label>
+    <description>Bows, melee weapons and fists bounce off.</description>
+    <group>Hits and armour</group>
+    <alwaysOn>true</alwaysOn>
+    <scope>Both</scope>
+    <source>Transport Helicopters, A-10</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_FwaLowTechArmour</li>
+          <li>Patch_FwaLowTechArmourCell</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_NoSelfDamageAirborne</li>
+          <li>Patch_NoSelfBlastAirborne</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_NoSelfDamageAirborne</li>
+          <li>Patch_NoSelfBlastAirborne</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_SelfDamageGuard</defName>
+    <label>self-damage guard</label>
+    <description>No harm from its own shrapnel or blasts in flight.</description>
+    <group>Hits and armour</group>
+    <alwaysOn>true</alwaysOn>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_NoSelfBlastAirborne</li>
+          <li>Patch_NoSelfDamageAirborne</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_NoSelfDamageAirborne</li>
+          <li>Patch_NoSelfBlastAirborne</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_NoSelfDamageAirborne</li>
+          <li>Patch_NoSelfBlastAirborne</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_WeaponCredit</defName>
+    <label>weapon credit</label>
+    <description>Wounds and the combat log name the gun, not the aircraft.</description>
+    <group>Hits and armour</group>
+    <alwaysOn>true</alwaysOn>
+    <scope>Both</scope>
+    <source>Transport Helicopters, Mongoose</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_ProjectileWeaponCredit</li>
+          <li>Patch_CE_ProjectileWeaponCredit</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <keep>true</keep>   <!-- their combat log names the gun itself -->
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <keep>true</keep>   <!-- their combat log names the gun itself -->
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_ExplosionHitCap</defName>
+    <label>explosion hit cap</label>
+    <description>One explosion hits the airframe once.</description>
+    <group>Hits and armour</group>
+    <alwaysOn>true</alwaysOn>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_ExplosionHitCap</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_NoThrownWeaponsAtAircraftInFlight</defName>
+    <label>no thrown weapons at aircraft in flight</label>
+    <description>Grenades and molotovs can't target an airborne aircraft.</description>
+    <group>Hits and armour</group>
+    <alwaysOn>true</alwaysOn>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_ThrownWeaponsVsAirborne</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CriticalDamage</defName>
+    <label>critical damage</label>
+    <description>A critical part (fuselage, cockpit) at zero wrecks the aircraft at once; in flight the crew are thrown clear and hurt, and the wreck explodes and burns.</description>
+    <group>Hits and armour</group>
+    <alwaysOn>true</alwaysOn>
+    <scope>Helicopters</scope>
+    <source>Hind, Mongoose</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_StatHandlerTakeDamage_Critical</li>
+          <li>Patch_StatHandlerTakeDamageAtCell_Critical</li>
+          <li>Patch_RecalculateHealthPercent_Critical</li>
+        </classes>
+        <components>
+          <li>MapComponent_CriticalDamage</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_StatHandlerTakeDamage_Critical</li>
+          <li>Patch_StatHandlerTakeDamageAtCell_Critical</li>
+          <li>Patch_RecalculateHealthPercent_Critical</li>
+        </classes>
+        <components>
+          <li>MapComponent_CriticalDamage</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_CrewSeatRules</defName>
+    <label>crew seat rules</label>
+    <description>Pacifists are kept out of weapon seats by every route.</description>
+    <group>Hits and armour</group>
+    <alwaysOn>true</alwaysOn>
+    <scope>Both</scope>
+    <source>Transport Helicopters, Hind</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_FwaSeatNoPacifist</li>
+        </classes>
+        <components>
+          <li>MapComponent_AircraftMechanics</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <components>
+          <li>MapComponent_CrewSeats</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+</Defs>

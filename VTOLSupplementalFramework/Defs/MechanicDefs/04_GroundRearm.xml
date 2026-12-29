@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mechanics in the "Ground loading and rearm" group. ported = its code is in this build; takeover = where older mods keep their own copy. -->
+<Defs>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_GroundRearm</defName>
+    <label>ground rearm</label>
+    <description>Colonists carry ammunition from storage to the landed aircraft.</description>
+    <group>Ground loading and rearm</group>
+    <scope>Both</scope>
+    <source>Hind, Mongoose, framework rearm job</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_ReloadInternal</li>
+          <li>Patch_AutoReload</li>
+          <li>Patch_Reload</li>
+          <li>Patch_TryClearChamber</li>
+          <li>Patch_RefuelVehicleTurret_JobAvailable</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_ReloadInternal</li>
+          <li>Patch_AutoReload</li>
+          <li>Patch_Reload</li>
+          <li>Patch_TryClearChamber</li>
+          <li>Patch_RefuelVehicleTurret_JobAvailable</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_AmmoMenuAndDefaultAmmo</defName>
+    <label>ammo menu and default ammo</label>
+    <description>Pick what the ground crew loads; new turrets start with a chosen type.</description>
+    <group>Ground loading and rearm</group>
+    <scope>Both</scope>
+    <source>Hind, Mongoose, A-10</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_ReloadButton_ChooseAmmo</li>
+          <li>Patch_AddTurret_DefaultAmmo</li>
+          <li>Patch_VehicleGizmos_Ammo</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_ReloadButton_ChooseAmmo</li>
+          <li>Patch_VehicleGizmos_Ammo</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_MultiMaterialRounds</defName>
+    <label>multi-material rounds</label>
+    <description>A round costs steel plus chemfuel or components.</description>
+    <group>Ground loading and rearm</group>
+    <scope>Both</scope>
+    <source>A-10, Harrier, Prowler</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_HiddenLoadButtons</defName>
+    <label>hidden load buttons</label>
+    <description>Hide "Load cargo" and "Load pawn" where unwanted.</description>
+    <group>Ground loading and rearm</group>
+    <scope>Both</scope>
+    <source>Hind</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_VehicleGizmos_HideLoadButtons</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_VehicleGizmos_HideLoadButtons</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_OneDevRearmButton</defName>
+    <label>one dev rearm button</label>
+    <description>One dev rearm and dev reload, no per-turret "Full Refill".</description>
+    <group>Ground loading and rearm</group>
+    <scope>Both</scope>
+    <source>Hind, Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_DevReloadWeapons</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_VehicleGizmos_DevRearm</li>
+          <li>Patch_HindNoFullRefill</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_VehicleGizmos_DevRearm</li>
+          <li>Patch_MongooseNoFullRefill</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_FlareDispensers</defName>
+    <label>flare dispensers</label>
+    <description>Self-Protection Suite flares, loading, and evasion while they fall.</description>
+    <group>Ground loading and rearm</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_FlareEvasion</li>
+          <li>Patch_FlareEvasionChance</li>
+          <li>Patch_FlaresIncoming</li>
+          <li>Patch_CE_FlaresIncoming</li>
+        </classes>
+        <components>
+          <li>MapComponent_Flares</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_HindFlareEvasion</li>
+          <li>Patch_HindFlaresIncoming</li>
+          <li>Patch_CE_HindFlaresIncoming</li>
+        </classes>
+        <components>
+          <li>MapComponent_Flares</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_MongooseFlareEvasion</li>
+          <li>Patch_MongooseFlaresIncoming</li>
+          <li>Patch_CE_MongooseFlaresIncoming</li>
+        </classes>
+        <components>
+          <li>MapComponent_Flares</li>
+        </components>
+      </li>
+      <!-- 02p: the jets' flares (their FlareMiss stays theirs, fed by the framework's comp) -->
+      <li>
+        <mod>potemkinvillager.closeairsupport</mod>
+        <classes>
+          <li>Patch_WarthogFlareEvasion</li>
+          <li>Patch_WarthogFlaresIncoming</li>
+          <li>Patch_CE_WarthogFlaresIncoming</li>
+          <li>Patch_CE_WarthogFlareDecoy</li>
+          <li>Patch_CE_WarthogFlareDecoyNoHit</li>
+        </classes>
+        <components>
+          <li>MapComponent_Flares</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.ea6bprowler</mod>
+        <classes>
+          <li>Patch_ProwlerFlareEvasion</li>
+          <li>Patch_ProwlerFlaresIncoming</li>
+          <li>Patch_CE_ProwlerFlaresIncoming</li>
+          <li>Patch_CE_ProwlerFlareDecoy</li>
+          <li>Patch_CE_ProwlerFlareDecoyNoHit</li>
+        </classes>
+        <components>
+          <li>MapComponent_Flares</li>
+        </components>
+      </li>
+      <li>
+        <mod>potemkinvillager.c130hercules</mod>
+        <classes>
+          <li>Patch_HerculesFlareEvasion</li>
+          <li>Patch_HerculesFlaresIncoming</li>
+          <li>Patch_CE_HerculesFlaresIncoming</li>
+          <li>Patch_CE_HerculesFlareDecoy</li>
+        </classes>
+        <components>
+          <li>MapComponent_Flares</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_BoardingAndSeatOrder</defName>
+    <label>boarding and seat order</label>
+    <description>Group boarding seats the pilot first, then gunners, then the co-pilot.</description>
+    <group>Ground loading and rearm</group>
+    <scope>Both</scope>
+    <source>Hind, Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_SeatListOrder</li>
+          <li>Patch_CasualtiesToPassengerSeats</li>
+          <li>Patch_CoPilotFlies</li>
+          <li>DisembarkPassengers</li>
+          <li>KeepCrew</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_MultiBoard_SeatOrder</li>
+          <li>Patch_PromptToBoardVehicle_NoSeat</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_MultiBoard_SeatOrder</li>
+          <li>Patch_PromptToBoardVehicle_NoSeat</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_RoleRemoval</defName>
+    <label>role removal</label>
+    <description>Seats removed by an upgrade unseat their pawns cleanly.</description>
+    <group>Ground loading and rearm</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>ForKey</li>
+          <li>ForRole</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+</Defs>

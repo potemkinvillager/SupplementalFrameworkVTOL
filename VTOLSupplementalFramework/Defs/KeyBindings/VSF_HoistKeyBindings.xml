@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Rescue hoist hotkeys (03v, on request): unassigned by default; set in the framework's mod settings (or the game's
+       keyboard options, Supplemental Framework section). Source/VTOLSupplemental/Transport/Hoist/HoistKeys.cs. -->
+  <KeyBindingCategoryDef>
+    <defName>VSF_Aircraft</defName>
+    <label>Supplemental Framework aircraft</label>
+    <description>Commands for aircraft that use the Supplemental Framework.</description>
+  </KeyBindingCategoryDef>
+  <KeyBindingDef>
+    <defName>VSF_HoistLift</defName>
+    <label>rescue hoist: winch up</label>
+    <category>VSF_Aircraft</category>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+  <KeyBindingDef>
+    <defName>VSF_HoistLower</defName>
+    <label>rescue hoist: winch down</label>
+    <category>VSF_Aircraft</category>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+</Defs>

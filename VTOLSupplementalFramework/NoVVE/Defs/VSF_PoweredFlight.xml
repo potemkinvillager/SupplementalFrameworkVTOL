@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Loaded only without Vanilla Vehicles Expanded (LoadFolders.xml). Powered Flight (2026-12-21): the first project on
+     the Aircraft Industries tab. It leads to every aircraft project that has no other aircraft project before it, and
+     is hidden when no loaded mod brings an aircraft project. Its particulars, links and place on the tab come from
+     Defs/Research/VSF_AircraftResearch.xml. -->
+<Defs>
+  <ResearchProjectDef>
+    <defName>VSF_PoweredFlight</defName>
+    <label>powered flight</label>
+    <description>Learn to build engines, airframes and flight instruments light and dependable enough to fly. The first step toward every kind of aircraft.</description>
+    <baseCost>1000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>BiofuelRefining</li>
+    </prerequisites>
+    <researchViewX>0</researchViewX>
+    <researchViewY>0</researchViewY>
+  </ResearchProjectDef>
+</Defs>

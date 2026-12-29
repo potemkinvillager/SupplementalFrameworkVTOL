@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 19i: prop wash (MapComponent_FixedWingPropWash), after the Hind / Mongoose rotor wash. The colour is set per
+       puff from the ground it lands on; the texture is vanilla smoke. -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>VSFW_PropWashDust</defName>
+    <graphicData>
+      <texPath>Things/Mote/Smoke</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.12</solidTime>
+    <fadeOutTime>0.8</fadeOutTime>
+    <growthRate>0.45</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>VSFW_PropWashHaze</defName>
+    <graphicData>
+      <texPath>Things/Mote/Smoke</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.3</fadeInTime>
+    <solidTime>0.2</solidTime>
+    <fadeOutTime>1.4</fadeOutTime>
+    <growthRate>0.6</growthRate>
+  </FleckDef>
+</Defs>

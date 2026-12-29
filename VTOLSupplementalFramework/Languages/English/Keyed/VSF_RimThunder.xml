@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <VSF_RimThunderTruckNoAircraft>{0} is an aircraft and can't ride in a truck's cargo hold.</VSF_RimThunderTruckNoAircraft>
+  <VSF_RimThunderBayTowing>{0} is towing a trailer. Unhitch it before loading.</VSF_RimThunderBayTowing>
+</LanguageData>

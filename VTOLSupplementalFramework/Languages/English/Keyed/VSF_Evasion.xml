@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 06i: mod settings rows for the flares and in-flight evasion (Source/VTOLSupplemental/Core/EvasionTuning.cs).
+       {0} = the slider's points (+10, 0, -15), {1} = the usual in-flight evasion after them, {2} = the flare cover. -->
+  <VSF_EvasionHeader>Flares and in-flight evasion</VSF_EvasionHeader>
+  <VSF_FlareBoost>Stronger flares (+20%)</VSF_FlareBoost>
+  <VSF_FlareBoostTip>Every aircraft's flares work 20 points better, never above 95%: guided missiles are decoyed 95% of the time instead of 80%, rockets and grenades go for the flares 70% of the time instead of 50%, and while the flares burn, 70% of shots from turrets, vehicles and mechanoids miss a helicopter (instead of 50%) and 80% miss a jet or transport aircraft (instead of 60%). The sliders below move the last two as well.</VSF_FlareBoostTip>
+  <VSF_JetEvasion>Jets: {0} points (in flight {1}, {2} with flares)</VSF_JetEvasion>
+  <VSF_JetEvasionTip>Moves the in-flight evasion of the A-10, Su-25, Harrier and Prowler (the share of shots that miss them in the air, 40%) by this many points, and the cover their flares give against turrets, vehicles and mechanoids (60%) with it. In-flight evasion stays between 0% and 60%, flare cover at most 95%.</VSF_JetEvasionTip>
+  <VSF_TransportEvasion>Transport aircraft: {0} points (in flight {1}, {2} with flares)</VSF_TransportEvasion>
+  <VSF_TransportEvasionTip>Moves the in-flight evasion of the C-130 and C-295 (the share of shots that miss them in the air, 40%) by this many points, and the cover their flares give against turrets, vehicles and mechanoids (60%) with it. In-flight evasion stays between 0% and 60%, flare cover at most 95%.</VSF_TransportEvasionTip>
+  <VSF_HeliEvasion>Helicopters: {0} points (in flight {1}, {2} with flares)</VSF_HeliEvasion>
+  <VSF_HeliEvasionTip>Moves the in-flight evasion of every helicopter (the share of shots that miss them in the air: 20% for most, 25% for the Ka-52, 22% for the AH-1W) by this many points, each keeping its own difference, and the cover their flares give against turrets, vehicles and mechanoids (50%) with it. In-flight evasion stays between 0% and 60%, flare cover at most 95%.</VSF_HeliEvasionTip>
+</LanguageData>

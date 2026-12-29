@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <VSF_SettingsCategory>Supplemental Framework for VTOL Vehicle</VSF_SettingsCategory>
+  <VSF_SettingsIntro>Build {0}</VSF_SettingsIntro>
+  <!-- 06k: the mechanic switches fold away under one Advanced row; each group folds on its own. {0} in
+       VSF_AdvancedHeader and {1} in VSF_GroupHeader are VSF_SwitchesAllOn or VSF_SwitchesOff. -->
+  <VSF_AdvancedHeader>Advanced: mechanic switches ({0})</VSF_AdvancedHeader>
+  <VSF_AdvancedIntro>{0} of {1} mechanics ported. A ticked mechanic replaces the copy an older aircraft mod carries; untick it to keep that mod's own copy (takes effect after a restart). Click a group to see its switches.</VSF_AdvancedIntro>
+  <VSF_GroupHeader>{0} ({1})</VSF_GroupHeader>
+  <VSF_SwitchesAllOn>{0}, all on</VSF_SwitchesAllOn>
+  <VSF_SwitchesOff>{0}, {1} off</VSF_SwitchesOff>
+  <VSF_Source>Ported from: {0}</VSF_Source>
+  <VSF_TakeoverTip>Ticked: older mods loaded beside the framework use the framework's copy of this mechanic. Unticked: they keep their own. Restart to apply.</VSF_TakeoverTip>
+  <VSF_TakenOverFrom>replacing {0}</VSF_TakenOverFrom>
+  <VSF_NodeResearch>Research needed: {0}.</VSF_NodeResearch>
+</LanguageData>

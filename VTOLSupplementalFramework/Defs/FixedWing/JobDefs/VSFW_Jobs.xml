@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>VSFW_FlyToCell</defName>
+    <driverClass>VTOLSupplemental.FixedWing.JobDriver_VtolFlyToCell</driverClass>
+    <reportString>flying.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>VSFW_AutoLand</defName>
+    <driverClass>VTOLSupplemental.FixedWing.JobDriver_VtolAutoLand</driverClass>
+    <reportString>landing.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>VSFW_LandHere</defName>
+    <driverClass>VTOLSupplemental.FixedWing.JobDriver_VtolLandHere</driverClass>
+    <reportString>landing.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>VSFW_LandAtCell</defName>
+    <driverClass>VTOLSupplemental.FixedWing.JobDriver_VtolLandAtCell</driverClass>
+    <reportString>landing.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>VSFW_Launch</defName>
+    <driverClass>VTOLSupplemental.FixedWing.JobDriver_VtolLaunch</driverClass>
+    <reportString>launching.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+</Defs>

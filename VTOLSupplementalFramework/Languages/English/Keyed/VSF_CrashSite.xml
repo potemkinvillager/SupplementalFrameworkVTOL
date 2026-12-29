@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <VSF_CrashSiteClosingLabel>Crash site closing</VSF_CrashSiteClosingLabel>
+  <VSF_CrashSiteClosingText>None of your people, animals or vehicles remain at {0}. The site will be abandoned in {1} hours, along with everything left there.\n\nSend any of your pawns or vehicles there to keep it.</VSF_CrashSiteClosingText>
+  <VSF_CrashSiteClosingSoon>{0} will be abandoned in 1 hour.</VSF_CrashSiteClosingSoon>
+  <VSF_CrashSiteClosed>{0} has been abandoned.</VSF_CrashSiteClosed>
+  <VSF_CrashSiteHoursLeft>Abandoned in {0} hours unless your pawns or vehicles arrive</VSF_CrashSiteHoursLeft>
+</LanguageData>

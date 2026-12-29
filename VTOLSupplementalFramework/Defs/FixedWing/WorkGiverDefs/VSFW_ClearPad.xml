@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pad clearing (runway markings kit): haulers carry loose items off the player's aircraft parking pads; plants are
+     cut once and kept off the pads (Source/VTOLSupplemental/FixedWing/Mechanics/PadClearing.cs). When several mods carry this (any work giver whose class name ends in AirfieldPadClearing), only one runs. -->
+<Defs>
+  <WorkGiverDef>
+    <defName>VSFW_ClearParkingPad</defName>
+    <label>clear parking pads</label>
+    <giverClass>VTOLSupplemental.FixedWing.Mechanics.WorkGiver_FwaAirfieldPadClearing</giverClass>
+    <workType>Hauling</workType>
+    <verb>move</verb>
+    <gerund>moving items off a parking pad</gerund>
+    <priorityInType>30</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

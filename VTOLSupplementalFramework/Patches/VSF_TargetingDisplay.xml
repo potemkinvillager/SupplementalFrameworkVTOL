@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Targeting displays (04q): the Hind's and Mongoose's weapons get the same amber targeting displays as the
+     Attack Helicopters (mechanic VSF_TargetingDisplay, switchable in the mod settings). Gun = turning guns and fixed
+     cannons, Rockets = rocket pods, Missile = guided missiles. Nothing happens when a turret def isn't loaded. -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_NoseCannon"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_NoseCannon"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Rotorcraft.TargetingDisplayExtension">
+          <style>Gun</style>
+          <muzzleLength>1.0</muzzleLength>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_ChinMG"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_ChinMG"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Rotorcraft.TargetingDisplayExtension">
+          <style>Gun</style>
+          <muzzleLength>0.8</muzzleLength>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_ChinHMG"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_ChinHMG"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Rotorcraft.TargetingDisplayExtension">
+          <style>Gun</style>
+          <muzzleLength>0.8</muzzleLength>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_ChinGL"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_ChinGL"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Rotorcraft.TargetingDisplayExtension">
+          <style>Gun</style>
+          <muzzleLength>0.8</muzzleLength>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_RocketPods"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_RocketPods"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Rotorcraft.TargetingDisplayExtension">
+          <style>Rockets</style>
+          <noseOffset>4.0</noseOffset>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_Shturm"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/Vehicles.VehicleTurretDef[defName="Hind_Shturm"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Rotorcraft.TargetingDisplayExtension">
+          <style>Missile</style>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Mongoose_ChinCannon"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/Vehicles.VehicleTurretDef[defName="Mongoose_ChinCannon"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Rotorcraft.TargetingDisplayExtension">
+          <style>Gun</style>
+          <muzzleLength>0.8</muzzleLength>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Mongoose_GunPods"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/Vehicles.VehicleTurretDef[defName="Mongoose_GunPods"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Rotorcraft.TargetingDisplayExtension">
+          <style>Gun</style>
+          <muzzleLength>0.6</muzzleLength>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Mongoose_RocketPods"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/Vehicles.VehicleTurretDef[defName="Mongoose_RocketPods"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Rotorcraft.TargetingDisplayExtension">
+          <style>Rockets</style>
+          <noseOffset>3.0</noseOffset>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Mongoose_Missiles"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/Vehicles.VehicleTurretDef[defName="Mongoose_Missiles"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Rotorcraft.TargetingDisplayExtension">
+          <style>Missile</style>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <!-- 04r: every targeting line starts at the chin turret under the nose. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Hind_Helicopter"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/Vehicles.VehicleDef[defName="Hind_Helicopter"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Rotorcraft.TargetingSightExtension">
+          <offset>(0, 4.83)</offset>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <!-- 04r: every targeting line starts at the nose sight. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Mongoose_AttackHelicopter"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/Vehicles.VehicleDef[defName="Mongoose_AttackHelicopter"]</xpath>
+      <value>
+        <li Class="VTOLSupplemental.Rotorcraft.TargetingSightExtension">
+          <offset>(0, 2.8)</offset>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

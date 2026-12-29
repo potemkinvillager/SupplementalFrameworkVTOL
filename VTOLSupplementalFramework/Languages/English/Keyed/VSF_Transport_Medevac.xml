@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- TH 02b: the Caracal's Medevac Cabin (FlightMedics.cs). -->
+  <VSF_MedevacNoMedics>Flight medics: none aboard</VSF_MedevacNoMedics>
+  <VSF_MedevacMedicsUnable>Flight medics: none able to tend</VSF_MedevacMedicsUnable>
+  <VSF_MedevacIdle>Flight medics: {0} standing by</VSF_MedevacIdle>
+  <VSF_MedevacTending>Flight medics: {0} tending {1} ({2})</VSF_MedevacTending>
+  <VSF_MedevacMedicine>Medicine aboard: {0}</VSF_MedevacMedicine>
+  <VSF_MedevacNoMedicine>No medicine aboard: tending without it</VSF_MedevacNoMedicine>
+  <VSF_MedevacTendedMote>Tended {0} ({1})</VSF_MedevacTendedMote>
+  <VSF_MedevacTendedManyMote>Tended {0}: {2} wounds ({1})</VSF_MedevacTendedManyMote>
+</LanguageData>

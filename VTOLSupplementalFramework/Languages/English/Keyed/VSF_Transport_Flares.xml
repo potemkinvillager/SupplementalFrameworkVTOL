@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Flare dispensers (Source/ChinookHelicopter/Flares), fitted by the Self-Protection Suite upgrade.
+       02h: the button text gives the mechanics' numbers (vehicle def: 12 a salvo, fall 240 ticks, ground 480, evasion 0.5 vs
+       the framework's 0.2 (02i: turrets and mechanoids only), rockets 0.5 (02j; any shooter), missiles 0.8, warning 40 cells, cooldown 150 ticks, 1 chemfuel a flare). -->
+  <VSF_FlaresDispenseLabel>Flares ({0}/{1})</VSF_FlaresDispenseLabel>
+  <VSF_FlaresDispenseDesc>Fire a salvo of {0} flares, half from each side. They fly out, fall for about five seconds, lighting up the ground below, and burn out as they reach the ground.\n\nWhile the flares are falling, the helicopter dodges half of the shots from turrets and mechanoids (20% without them), and half of the rockets and grenades fired at it go for a flare instead.\n\nEach guided missile coming for the helicopter has an 80% chance per salvo of chasing a flare into the ground. With Automatic flares ticked, a salvo is also fired by itself when a guided missile comes within 40 cells.\n\nOnly in flight, with someone aboard; about two and a half seconds between salvos. Colonists refill the flares with {1} (one each) while the helicopter is landed, never in the air.</VSF_FlaresDispenseDesc>
+  <VSF_FlaresAutoLabel>Missile warning</VSF_FlaresAutoLabel>
+  <VSF_FlaresAutoDesc>When ticked, flares are fired automatically as soon as a guided missile is on its way to the helicopter.</VSF_FlaresAutoDesc>
+  <VSF_FlaresNotAirborne>Only in flight.</VSF_FlaresNotAirborne>
+  <VSF_FlaresEmpty>No flares left. Colonists refill them while the helicopter is landed.</VSF_FlaresEmpty>
+  <VSF_FlaresNoCrew>Nobody aboard to fire them.</VSF_FlaresNoCrew>
+  <VSF_FlaresCoolingDown>Reloading the dispensers.</VSF_FlaresCoolingDown>
+  <VSF_FlaresInspect>Flares: {0}/{1}</VSF_FlaresInspect>
+  <VSF_FlaresInspectManual>(missile warning off)</VSF_FlaresInspectManual>
+  <!-- 02g; TH 02r (from the Hind 30j/30l, Mongoose 29n): only shots the flares work against set them off, no longer any
+       damage (FlareIncoming.cs), and the one automatic button covers guided missiles too -->
+  <VSF_FlaresWhenHitLabel>Automatic flares</VSF_FlaresWhenHitLabel>
+  <VSF_FlaresWhenHitDesc>When ticked, the helicopter fires a salvo of flares by itself while in flight: when a guided missile comes within 40 cells of it, or when it is fired on by something else the flares work against (a turret, another vehicle or a mechanoid, or a rocket or grenade from anyone). Other fire, such as rifles, doesn't set them off.\n\nWhen not ticked, flares are only fired with the Flares button.</VSF_FlaresWhenHitDesc>
+  <VSF_FlaresInspectWhenHit>(automatic)</VSF_FlaresInspectWhenHit>
+</LanguageData>

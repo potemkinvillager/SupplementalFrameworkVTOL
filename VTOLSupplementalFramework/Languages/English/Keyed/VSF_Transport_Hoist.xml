@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Rescue hoist (Source/ChinookHelicopter/Hoist). {0} is a pawn, item or helicopter name, or a number. -->
+  <VSF_HoistLiftLabel>Winch up</VSF_HoistLiftLabel>
+  <VSF_HoistLiftDesc>Use the rescue hoist to winch someone or something up into the cabin while hovering.\n\n- Colonists, slaves and colony animals who can walk wait where they are, and the helicopter comes to them.\n- Downed people (colonists, allies, guests, and downed enemies, who are taken prisoner) and items can be lifted too.\n- The hoist only reaches the tile under the hook (marked green while picking): the helicopter first moves to hover with the hook over the target, keeping its heading.\n\nNeeds someone aboard who isn't flying the helicopter to work the winch. Giving another move order, landing or losing that crew member stops the hoist.</VSF_HoistLiftDesc>
+  <VSF_HoistLowerLabel>Lower</VSF_HoistLowerLabel>
+  <VSF_HoistLowerDesc>Use the rescue hoist to lower passengers, door gunners or cargo onto a spot without landing. The hoist only reaches the tile under the hook (marked orange while picking): the helicopter first moves to hover with the hook over the spot. The pilots stay aboard.\n\nNeeds someone aboard who isn't flying the helicopter to work the winch.</VSF_HoistLowerDesc>
+  <VSF_HoistCancelLabel>Stop hoist</VSF_HoistCancelLabel>
+  <VSF_HoistCancelDesc>Cancel everything queued on the hoist. Whoever is on the ground stays there.</VSF_HoistCancelDesc>
+  <VSF_HoistLowerAllPassengers>Lower all passengers ({0})</VSF_HoistLowerAllPassengers>
+  <VSF_HoistLowerPawn>Lower {0}</VSF_HoistLowerPawn>
+  <VSF_HoistLowerItem>Lower {0}</VSF_HoistLowerItem>
+
+  <VSF_HoistNotHovering>Only works while flying.</VSF_HoistNotHovering>
+  <VSF_HoistMoving>Hover in place first.</VSF_HoistMoving>
+  <VSF_HoistSlingBusy>The crew is busy at the cargo hook.</VSF_HoistSlingBusy>
+  <VSF_HoistNoOperator>Needs a crew member free to work the winch: a second pilot, a door gunner or a passenger.</VSF_HoistNoOperator>
+  <VSF_HoistNothingToLower>No one and nothing aboard to lower.</VSF_HoistNothingToLower>
+  <VSF_HoistCannotLift>The hoist can't lift that.</VSF_HoistCannotLift>
+  <VSF_HoistNotFriendly>{0} isn't someone the hoist can pick up (colonists, slaves, colony animals, or downed people: allies and guests are rescued, escaped prisoners recaptured, enemies taken prisoner).</VSF_HoistNotFriendly>
+  <VSF_HoistMentalState>{0} isn't in a state to be hoisted.</VSF_HoistMentalState>
+  <VSF_HoistNoSeat>No free passenger seat.</VSF_HoistNoSeat>
+  <VSF_HoistDownedOutOfReach>{0} is out of the hoist's reach.</VSF_HoistDownedOutOfReach>
+  <VSF_HoistCannotReachHoist>{0} can't get under the hoist.</VSF_HoistCannotReachHoist>
+  <VSF_HoistNoCargoSpace>Not enough cargo space.</VSF_HoistNoCargoSpace>
+  <VSF_HoistAlreadyQueued>{0} is already on the hoist's list.</VSF_HoistAlreadyQueued>
+  <VSF_HoistCellOutOfReach>Out of the hoist's reach.</VSF_HoistCellOutOfReach>
+  <VSF_HoistCellBlocked>Nothing can be lowered there.</VSF_HoistCellBlocked>
+  <VSF_HoistCancelledMoved>{0} moved off: hoist stopped.</VSF_HoistCancelledMoved>
+  <VSF_HoistCancelledNoOperator>No one left aboard {0} to work the winch: hoist stopped.</VSF_HoistCancelledNoOperator>
+  <VSF_HoistPawnLeft>{0} didn't wait for the hoist.</VSF_HoistPawnLeft>
+  <VSF_HoistCannotLower>{0} couldn't be lowered.</VSF_HoistCannotLower>
+
+  <VSF_HoistStatusMoving>Hoist: moving over {0}</VSF_HoistStatusMoving>
+  <VSF_HoistCouldNotReach>The helicopter couldn't get the hoist over the target. Hoist stopped.</VSF_HoistCouldNotReach>
+  <VSF_HoistStatusWaiting>Hoist: waiting for {0}</VSF_HoistStatusWaiting>
+  <VSF_HoistStatusLifting>Hoist: winching up {0}</VSF_HoistStatusLifting>
+  <VSF_HoistStatusLowering>Hoist: lowering {0}</VSF_HoistStatusLowering>
+  <VSF_HoistStatusQueued>({0} more queued)</VSF_HoistStatusQueued>
+  <VSF_HoistCaptured>{0} was hoisted aboard and taken prisoner.</VSF_HoistCaptured>
+</LanguageData>

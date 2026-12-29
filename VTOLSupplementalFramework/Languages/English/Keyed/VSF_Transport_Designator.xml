@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 05p: the Target Designator, from Transport Helicopters 03w (Combat Extended only; Source/VTOLSupplemental/Transport/Designator).
+       {0}/{1} in the button text: range in cells, seconds to lase. -->
+  <VSF_DesignatorLabel>Designate for artillery</VSF_DesignatorLabel>
+  <VSF_DesignatorDesc>Have the co-pilot lase a spot or a target with the optics, up to {0} cells away. After {1} seconds a mark goes down that artillery can fire on, as if a spotter with binoculars and a radio pack had marked it: mortars on this map, or artillery on another map through the world map. Fire on the mark uses the co-pilot's aim, and the thermal camera takes no penalty for darkness.\n\nThe aircraft must stay airborne and the target in range while it lases. Can't mark places in the fog of war or under thick rock roof.</VSF_DesignatorDesc>
+  <VSF_DesignatorCancelLabel>Stop designating</VSF_DesignatorCancelLabel>
+  <VSF_DesignatorCancelDesc>Stop lasing the target before the mark goes down.</VSF_DesignatorCancelDesc>
+  <VSF_DesignatorNotAirborne>Only while airborne.</VSF_DesignatorNotAirborne>
+  <VSF_DesignatorNoOperator>Needs a co-pilot who can see and use their hands.</VSF_DesignatorNoOperator>
+  <VSF_DesignatorOutOfRange>Out of range: the designator reaches {0} cells.</VSF_DesignatorOutOfRange>
+  <VSF_DesignatorFogged>Can't mark what can't be seen.</VSF_DesignatorFogged>
+  <VSF_DesignatorThickRoof>Can't mark under thick rock roof: artillery can't reach it.</VSF_DesignatorThickRoof>
+  <VSF_DesignatorLost>{0} lost the designator lock: {1}</VSF_DesignatorLost>
+  <VSF_DesignatorStatus>Designating {0} for artillery: {1} s</VSF_DesignatorStatus>
+  <VSF_DesignatorGround>a position</VSF_DesignatorGround>
+</LanguageData>

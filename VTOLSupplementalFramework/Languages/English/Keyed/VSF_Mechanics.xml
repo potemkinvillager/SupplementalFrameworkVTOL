@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Messages from the mechanics (from Transport Helicopters' HeliFwa_ strings). -->
+  <VSF_AboardVehicle>aboard {VEHICLE}</VSF_AboardVehicle>
+  <VSF_AllEnginesLost>{0} has lost its engines and made an emergency landing.</VSF_AllEnginesLost>
+  <VSF_CannotStayUp>{0} hasn't the engine power to stay in the air and is crash-landing.</VSF_CannotStayUp>
+  <VSF_CockpitCrash>{0}'s cockpit was destroyed with nowhere to land, and it crashed.</VSF_CockpitCrash>
+  <VSF_CockpitCrashLanding>{0}'s cockpit was destroyed: it crash-landed.</VSF_CockpitCrashLanding>
+  <VSF_CockpitDestroyedNoFlight>The cockpit is destroyed. Repair it first.</VSF_CockpitDestroyedNoFlight>
+  <VSF_CookOffExploded>{0} has exploded.</VSF_CookOffExploded>
+  <VSF_CookOffStarted>{0}'s airframe is breaking up and on fire. It is going to explode!</VSF_CookOffStarted>
+  <VSF_EngineLost>{0} has lost an engine and is flying slower.</VSF_EngineLost>
+  <VSF_PilotLost>{0} has lost its pilot and is going down.</VSF_PilotLost>
+  <VSF_PilotLostCrash>{0} has crashed and exploded.</VSF_PilotLostCrash>
+  <VSF_SeatMoved>{0} cannot fire weapons and has moved from the {1} seat to the {2} seat.</VSF_SeatMoved>
+  <VSF_SeatNoRoom>{0} cannot fire weapons and is in the {1} seat, but no other seat is free. Its weapons can't be fired until someone capable takes the seat.</VSF_SeatNoRoom>
+  <VSF_SeatSwapped>{0} cannot fire weapons, so {1} has taken the {2} seat and {0} has moved to the {3} seat.</VSF_SeatSwapped>
+  <VSF_FireBlownOut>The rotor wash blew out the fire on {0} as it took off.</VSF_FireBlownOut>
+  <VSF_EnginesTooDamaged>Every engine is too badly damaged to run. Repair at least one engine before starting up.</VSF_EnginesTooDamaged>
+  <VSF_CrashLandingFailed>{0} crash-landed with nowhere to stop, and was destroyed.</VSF_CrashLandingFailed>
+  <VSF_CrewEjected>{0}'s crew ejected.</VSF_CrewEjected>
+  <VSF_Eject>Eject</VSF_Eject>
+  <VSF_EjectDesc>Fire the ejection seats: the rotor blades are blown off and the crew are thrown clear, landing a few cells away, downed for a while and lightly hurt. {0} then goes down and is destroyed.</VSF_EjectDesc>
+  <VSF_PilotLostFalling>{0}'s pilot is down. It is going down!</VSF_PilotLostFalling>
+  <VSF_NoTakeoffEngines>{0} can't take off: every engine is wrecked. Repair them first.</VSF_NoTakeoffEngines>
+  <VSF_NoTakeoffCockpit>{0} can't take off: the cockpit is wrecked. Repair it first.</VSF_NoTakeoffCockpit>
+  <VSF_NoTakeoffPower>{0} can't take off: the engines are too badly damaged to lift it. Repair them first.</VSF_NoTakeoffPower>
+  <VSF_CockpitDestroyed>{0}'s cockpit has been destroyed!</VSF_CockpitDestroyed>
+  <VSF_ShotDown>{0} has been shot down!</VSF_ShotDown>
+  <VSF_Wrecked>{0} has been destroyed.</VSF_Wrecked>
+  <VSF_MunitionCookingOff>{0} is cooking off!</VSF_MunitionCookingOff>
+  <VSF_MunitionsCookingOff>{0} are cooking off!</VSF_MunitionsCookingOff>
+  <VSF_FuseBurning>Fuse burning: about to explode!</VSF_FuseBurning>
+</LanguageData>

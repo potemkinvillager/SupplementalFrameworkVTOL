@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Electronic warfare (03n, standby for jets on VSF's flight code; Source/VTOLSupplemental/ElectronicWarfare):
+       the jamming hediff and the jobs that load missile parts and EW pods. -->
+  <HediffDef>
+    <defName>VSF_Jammed</defName>
+    <label>jammed</label>
+    <description>Electronic jamming is scrambling this mechanoid's sensors and links: its aim is poor, it moves and works slowly, and it may be briefly stunned.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.85, 1)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-500</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <ShootingAccuracyPawn>0.5</ShootingAccuracyPawn>
+          <MoveSpeed>0.75</MoveSpeed>
+          <WorkSpeedGlobal>0.75</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+  <JobDef>
+    <defName>VSF_LoadMissileParts</defName>
+    <driverClass>VTOLSupplemental.FixedWing.ElectronicWarfare.JobDriver_ProwlerMissileParts</driverClass>
+    <reportString>loading missile parts into TargetB.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+  <WorkGiverDef>
+    <defName>VSF_LoadMissileParts</defName>
+    <label>load missile parts</label>
+    <giverClass>VTOLSupplemental.FixedWing.ElectronicWarfare.WorkGiver_ProwlerMissileParts</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>81</priorityInType>
+    <verb>load missile parts into</verb>
+    <gerund>loading missile parts into</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+  <!-- Combat Extended only (EWPods.cs): mounting EW pods on empty pylons. Does nothing without CE. -->
+  <JobDef>
+    <defName>VSF_LoadEWPods</defName>
+    <driverClass>VTOLSupplemental.FixedWing.ElectronicWarfare.JobDriver_ProwlerLoadEWPods</driverClass>
+    <reportString>mounting jammer pods on TargetB.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+  <WorkGiverDef>
+    <defName>VSF_LoadEWPods</defName>
+    <label>mount jammer pods</label>
+    <giverClass>VTOLSupplemental.FixedWing.ElectronicWarfare.WorkGiver_ProwlerLoadEWPods</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>81</priorityInType>
+    <verb>mount jammer pods on</verb>
+    <gerund>mounting jammer pods on</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

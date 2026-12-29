@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Aircraft ammunition. Carried by colonists from storage into a landed aircraft's magazines. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>VSFW_Ammo20mm</defName>
+    <label>20 mm cannon rounds</label>
+    <description>Belted high-explosive rounds for aircraft wing cannons. Colonists load them into a landed aircraft.</description>
+    <graphicData>
+      <texPath>VSF/FixedWing/Ammo/VSFW_Ammo20mm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>400</stackLimit>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>0.8</MarketValue>
+      <Mass>0.05</Mass>
+      <Flammability>0.5</Flammability>
+      <WorkToMake>40</WorkToMake>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <costList>
+      <Steel>10</Steel>
+      <Chemfuel>5</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <productCount>40</productCount>
+      <workAmount>1200</workAmount>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- 18s: for the B-25's guns. Cheaper than 20 mm per round; one craft makes 60. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>VSFW_Ammo50cal</defName>
+    <label>.50 cal rounds</label>
+    <description>Belted .50 calibre armour-piercing incendiary rounds for aircraft machine guns. Colonists load them into a landed aircraft.</description>
+    <graphicData>
+      <texPath>VSF/FixedWing/Ammo/VSFW_Ammo50cal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>600</stackLimit>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>0.5</MarketValue>
+      <Mass>0.03</Mass>
+      <Flammability>0.5</Flammability>
+      <WorkToMake>40</WorkToMake>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <costList>
+      <Steel>10</Steel>
+      <Chemfuel>4</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <productCount>60</productCount>
+      <workAmount>1200</workAmount>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>VSFW_Bomb500lb</defName>
+    <label>500 lb bomb</label>
+    <description>A high-explosive aircraft bomb. Colonists load it onto a landed aircraft's bomb rack.</description>
+    <graphicData>
+      <texPath>VSF/FixedWing/Ammo/VSFW_Bomb500</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>4</stackLimit>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <MarketValue>160</MarketValue>
+      <Mass>12</Mass>
+      <Flammability>0.5</Flammability>
+      <WorkToMake>3000</WorkToMake>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <costList>
+      <Steel>40</Steel>
+      <Chemfuel>30</Chemfuel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- High-explosive cannon shell: a small blast reaching one cell out, with sparks and dust. Flies over walls, as it comes from the air. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>VSFW_Bullet_20mm</defName>
+    <label>20 mm shell</label>
+    <thingClass>VTOLSupplemental.FixedWing.Projectile_StrafeRound</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>12</damageAmountBase>
+      <armorPenetrationBase>0.4</armorPenetrationBase>
+      <explosionRadius>1.0</explosionRadius>
+      <explosionDamageFalloff>true</explosionDamageFalloff>
+      <explosionChanceToStartFire>0</explosionChanceToStartFire>
+      <flyOverhead>true</flyOverhead>
+      <speed>120</speed>
+    </projectile>
+  </ThingDef>
+
+  <!-- 18s: .50 cal round. Uses the same tested strafe-round class as the 20 mm (a flyOverhead Bullet hits nothing),
+       but with a radius under 1 so the hit stays in its own cell, less damage, and a bullet-impact sound instead
+       of a blast. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>VSFW_Bullet_50cal</defName>
+    <label>.50 cal bullet</label>
+    <thingClass>VTOLSupplemental.FixedWing.Projectile_StrafeRound</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>9</damageAmountBase>
+      <armorPenetrationBase>0.35</armorPenetrationBase>
+      <explosionRadius>0.5</explosionRadius>
+      <explosionDamageFalloff>false</explosionDamageFalloff>
+      <explosionChanceToStartFire>0</explosionChanceToStartFire>
+      <soundExplode>BulletImpact_Ground</soundExplode>
+      <flyOverhead>true</flyOverhead>
+      <speed>130</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>VSFW_Projectile_Bomb500lb</defName>
+    <label>500 lb bomb</label>
+    <thingClass>VTOLSupplemental.FixedWing.Projectile_HeavyBomb</thingClass>
+    <graphicData>
+      <texPath>VSF/FixedWing/Projectiles/VSFW_Bomb500_Falling</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2, 1.2)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>200</damageAmountBase>
+      <armorPenetrationBase>1.4</armorPenetrationBase>
+      <explosionRadius>7.5</explosionRadius>
+      <explosionDamageFalloff>true</explosionDamageFalloff>
+      <explosionChanceToStartFire>0.3</explosionChanceToStartFire>
+      <flyOverhead>true</flyOverhead>
+      <speed>30</speed>
+    </projectile>
+    <!-- 19e: slowed fall, as on the B-25's Mk 82, so the Typhoon clears its own blasts. 60 ticks at ease power 3:
+         released 6 cells early (run speed 0.30 x 60 / 3), it bursts about 12 cells behind the aircraft's centre,
+         9.5 cells behind its tail, outside the 7.5 radius. Before this it was only about 6 cells past. -->
+    <modExtensions>
+      <li Class="VTOLSupplemental.FixedWing.BombFallExtension">
+        <fallTicks>60</fallTicks>
+        <easePower>3</easePower>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

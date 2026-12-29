@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Cargo net (2026-11-23; 6x6 since 01j): a rope net over a canvas liner, laid flat on the ground, built over floors, holding one stack per cell
+       like a stockpile. A helicopter (cargo hook built in since TH 02b) hooks it and carries everything on it slung underneath
+       (CargoSling.cs). Not an edifice, so it sits on floors and doesn't stop items or pawns. Its storage filter starts
+       empty (nothing is hauled onto it until the player picks what to send); priority Important. It doesn't add its cells to
+       the home area (01j, laying a net out where a load comes down shouldn't claim the spot). -->
+  <!-- 03d: built in four colours, black (the default, Heli_CargoNet as before), green, tan and white, under one
+       build button (designator dropdown). Each colour's net hangs from the helicopter in its own colour
+       (CargoNetExtension.bundleTopTexPath / bundleTexPath).
+       TH 01o (the default colour should be green): green is defined first, so it is the one the build button shows
+       and builds until another colour is picked; black keeps its defName (Heli_CargoNet) so built nets and saves keep it.
+       The slings' fallback net (padDef, only when a carried net is unknown) is green too. -->
+  <!-- Carry a downed pawn to a cargo net, so the next lift takes them along (CargoNetCarry.cs). -->
+  <JobDef>
+    <defName>Heli_CarryToCargoNet</defName>
+    <driverClass>VTOLSupplemental.Transport.JobDriver_CarryToCargoNet</driverClass>
+    <reportString>carrying TargetA to a cargo net.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <DesignatorDropdownGroupDef>
+    <defName>Heli_CargoNets</defName>
+  </DesignatorDropdownGroupDef>
+
+  <ThingDef Name="Heli_CargoNetBase" ParentName="BuildingBase" Abstract="True">
+    <description>A heavy rope net over a canvas liner, laid flat on the ground, with steel lift rings at the corners. Colonists stack goods on it like a stockpile, one stack per cell; a helicopter can then hover over it, hook it and gather the whole net up and carry it slung underneath, up to what that helicopter can lift. Set the goods to send in its storage settings: it starts empty. Downed people and animals can be carried onto it too. It can be uninstalled and laid out again elsewhere.</description>
+    <thingClass>VTOLSupplemental.Transport.Building_CargoNet</thingClass>
+    <designatorDropdown>Heli_CargoNets</designatorDropdown>
+    <graphicData>
+      <texPath>VSF/Transport/CargoNetPad</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6,6)</drawSize>
+    </graphicData>
+    <uiIconPath>VSF/Transport/Upgrade_CargoHook</uiIconPath>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <pathCost>0</pathCost>
+    <size>(6,6)</size>
+    <rotatable>false</rotatable>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Flammability>1</Flammability>
+      <Beauty>-2</Beauty>
+      <Mass>15</Mass>
+    </statBases>
+    <!-- Can be uninstalled and reinstalled (01v). -->
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <costList>
+      <Cloth>85</Cloth>
+      <Steel>20</Steel>
+    </costList>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <!-- With the vehicles (01s, the author; was Misc). -->
+    <designationCategory>VF_Vehicles</designationCategory>
+    <clearBuildingArea>false</clearBuildingArea>
+    <!-- 01z (clear plants, as buildings do): grass under it is wiped when it is built, laid out or reinstalled, and
+         nothing grows on it; bushes and crops are cut by the builder first (vanilla), trees are refused (place worker). -->
+    <blockPlants>true</blockPlants>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <!-- Not over walls, doors, rock or other edifices (01t), nor trees (01v). -->
+    <placeWorkers>
+      <li>VTOLSupplemental.Transport.PlaceWorker_CargoNet</li>
+    </placeWorkers>
+    <building>
+      <isEdifice>false</isEdifice>
+      <expandHomeArea>false</expandHomeArea>
+      <maxItemsInCell>1</maxItemsInCell>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>Root</li>   <!-- 03k: corpses allowed too (were disallowed) -->
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+      </defaultStorageSettings>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="Heli_CargoNetBase">
+    <defName>Heli_CargoNetGreen</defName>
+    <label>cargo net (green)</label>
+    <graphicData>
+      <texPath>VSF/Transport/CargoNetPad_Green</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6,6)</drawSize>
+    </graphicData>
+    <modExtensions>
+      <li Class="VTOLSupplemental.Transport.CargoNetExtension">
+        <maxMass>2000</maxMass>
+        <bundleTopTexPath>VSF/Transport/CargoNetBundleTop_Green</bundleTopTexPath>
+        <bundleTexPath>VSF/Transport/CargoNetBundle_Green</bundleTexPath>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="Heli_CargoNetBase">
+    <defName>Heli_CargoNet</defName>
+    <label>cargo net (black)</label>
+    <graphicData>
+      <texPath>VSF/Transport/CargoNetPad</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6,6)</drawSize>
+    </graphicData>
+    <modExtensions>
+      <li Class="VTOLSupplemental.Transport.CargoNetExtension">
+        <maxMass>2000</maxMass>
+        <bundleTopTexPath>VSF/Transport/CargoNetBundleTop</bundleTopTexPath>
+        <bundleTexPath>VSF/Transport/CargoNetBundle</bundleTexPath>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="Heli_CargoNetBase">
+    <defName>Heli_CargoNetTan</defName>
+    <label>cargo net (tan)</label>
+    <graphicData>
+      <texPath>VSF/Transport/CargoNetPad_Tan</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6,6)</drawSize>
+    </graphicData>
+    <modExtensions>
+      <li Class="VTOLSupplemental.Transport.CargoNetExtension">
+        <maxMass>2000</maxMass>
+        <bundleTopTexPath>VSF/Transport/CargoNetBundleTop_Tan</bundleTopTexPath>
+        <bundleTexPath>VSF/Transport/CargoNetBundle_Tan</bundleTexPath>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="Heli_CargoNetBase">
+    <defName>Heli_CargoNetWhite</defName>
+    <label>cargo net (white)</label>
+    <graphicData>
+      <texPath>VSF/Transport/CargoNetPad_White</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6,6)</drawSize>
+    </graphicData>
+    <modExtensions>
+      <li Class="VTOLSupplemental.Transport.CargoNetExtension">
+        <maxMass>2000</maxMass>
+        <bundleTopTexPath>VSF/Transport/CargoNetBundleTop_White</bundleTopTexPath>
+        <bundleTexPath>VSF/Transport/CargoNetBundle_White</bundleTexPath>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

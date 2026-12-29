@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mechanics in the "Upgrade tree" group. ported = its code is in this build; takeover = where older mods keep their own copy. -->
+<Defs>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_ReplaceTurretUpgrade</defName>
+    <label>replace-turret upgrade</label>
+    <description>Replaces an earlier node's turret and restores it on refund.</description>
+    <group>Upgrade tree</group>
+    <scope>Both</scope>
+    <source>Hind</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_EitherOrLinesAndFittedMark</defName>
+    <label>either/or lines and fitted mark</label>
+    <description>The upgrades tab shows choices and what is fitted.</description>
+    <group>Upgrade tree</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_UpgradesTab_EitherOrLines</li>
+          <li>Patch_UpgradesTab_FittedMark</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mi24hindhelicopter</mod>
+        <classes>
+          <li>Patch_UpgradesTab_EitherOrLines</li>
+        </classes>
+      </li>
+      <li>
+        <mod>potemkinvillager.mongooseattackhelicopter</mod>
+        <classes>
+          <li>Patch_UpgradesTab_EitherOrLines</li>
+        </classes>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_StandardLoadout</defName>
+    <label>standard loadout</label>
+    <description>Reads fitted upgrades for the standard loadout.</description>
+    <group>Upgrade tree</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_StandardLoadoutReadFitted</li>
+        </classes>
+        <components>
+          <li>MapComponent_AircraftMechanics</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_ResearchNeededLine</defName>
+    <label>research needed line</label>
+    <description>On an upgrade tree with ResearchNeededLineExtension, each node with research of its own ends with "Research needed: ...". Same tree as before: the Harrier.</description>
+    <group>Upgrade tree</group>
+    <scope>Both</scope>
+    <source>Harrier</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_PaintSchemes</defName>
+    <label>paint schemes</label>
+    <description>Rotors, turrets and pods follow the fitted paint.</description>
+    <group>Upgrade tree</group>
+    <scope>Both</scope>
+    <source>Hind, Mongoose, Transport Helicopters</source>
+    <ported>true</ported>
+    <takeover>
+      <li>
+        <mod>potemkinvillager.transporthelicopters</mod>
+        <classes>
+          <li>Patch_UpgradeReconcile</li>
+          <li>Patch_TurretAdded</li>
+          <li>Patch_TurretRemoved</li>
+          <li>Patch_PaintNoRefund</li>
+        </classes>
+        <components>
+          <li>MapComponent_HeliUpgrades</li>
+        </components>
+      </li>
+    </takeover>
+  </VTOLSupplemental.SupplementalMechanicDef>
+  <VTOLSupplemental.SupplementalMechanicDef>
+    <defName>VSF_ArmourUpgrade</defName>
+    <label>armour upgrade</label>
+    <description>Generic armour upgrade node.</description>
+    <group>Upgrade tree</group>
+    <scope>Both</scope>
+    <source>Transport Helicopters</source>
+    <ported>true</ported>
+  </VTOLSupplemental.SupplementalMechanicDef>
+</Defs>

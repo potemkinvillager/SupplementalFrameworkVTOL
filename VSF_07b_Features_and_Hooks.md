@@ -1,52 +1,45 @@
 # Supplemental Framework for VTOL Vehicle: features and hooks
 
-Build 06l (2026-12-28). RimWorld 1.7. packageId `potemkinvillager.vtolsupplemental`.
+Build 07b (2026-12-31). RimWorld 1.7. packageId `potemkinvillager.vtolsupplemental`.
 
-This reference lists every mechanic the framework holds (135 in all, 133 ported and running, 2 listed but not ported) and every hook an aircraft mod uses to switch them on: the def extensions, comps, def types and XML classes, with their fields and defaults. It was generated from the 06l defs and source.
+This reference lists every mechanic the framework holds (138 in all, 136 ported and running, 2 listed but not ported) and every hook an aircraft mod uses to switch them on: the def extensions, comps, def types and XML classes, with their fields and defaults. It was generated from the 07b defs and source.
 
-## 0. What's new since 05h
+## 0. What's new since 06l
 
-Builds 05i to 06l (2026-12-21 to 2026-12-28). All untested in game unless noted.
+Builds 06m to 07b (2026-12-29 to 2026-12-31). All untested in game.
 
 **New mechanics**
-- **Fire from above:** the player's aircraft in flight fire over walls and at targets under constructed roofs. Every round comes down like a mortar shell: it brings down the constructed roof where it lands and hits what is below, while thick roofs still stop it. Auto-targeting takes roofed targets away from the home area; inside it they need the player's click, and stray rounds stop on the player's own roofs. Raiders' aircraft are unchanged. Works under Combat Extended too.
-- **Helicopter air-to-air missiles:** a turret that takes only enemy aircraft in flight, by hand or by auto-targeting; a hit knocks out one engine whatever the armour. First built for the AH-1W's Sidewinders, which the Cobra has shelved for now.
-- **Target designator:** with Combat Extended, the Griffon's co-pilot lases targets from the air for artillery, on this map or from another. The framework now runs it, and optics turrets look at the lased target.
-- **Float wake and ripples:** aircraft on floats leave ripple rings, a wake, foam and white water, and splash on touching down on water.
-- **Haulable heavy bombs:** under Combat Extended the Mk. 82 weighs 33 kg, the FAB-250 36 kg and the Harrier's Mk. 84s 80 kg (the cluster bombs' scale), so colonists can haul them.
-
-**Weapons and targeting**
-- **Missile damage spreads through vehicles:** a guided missile can share part of its hit with the vehicle's other parts (`vehicleSpreadShare`; the Apache and Alligator use half).
-- **Reach rings** for rockets, fixed guns and missiles are centred on the weapon, like the firing wedge, and turret guns with a limited arc also draw a full range ring.
-- **Combat Extended rockets fired in flight** can aim down at a ground target instead of flying past it (`aimAtGround`; the Ka-52's rockets and the Cobra's Zunis use it).
-- The helicopter rules-of-engagement switch has a shorter description.
-
-**Flight and evasion**
-- **Runway landing queue:** fixed-wing aircraft wait their turn for the runway, or abort and circle. Landed aircraft clear the runway, aircraft in flight are drawn above those taking off or landing, and a short final near a map edge comes down more steeply.
-- **Evasion settings:** a Stronger flares switch, and in-flight evasion sliders for jets, transport aircraft and helicopters (section 3).
-- **Jets' evasion rule:** the A-10, Su-25 and Harrier follow the Prowler's rule: 40% of shots miss them in flight, 60% while flares burn. Their own mods carry it, and the framework applies it to their older builds.
+- **Aircraft shields** (`VSF_AircraftShield`): any aircraft can carry an energy shield (`CompProperties_AircraftShield`), a bubble sized to its art that is either round or an oval turning with the airframe. An upgrade node can fit it (`upgradeNode`). It stops incoming fire until it is overloaded, then stays down a while and slowly regrows, and a shot bigger than the points left breaks it and carries on. EMP knocks it out for a while with its points kept. It runs only with crew aboard and is hidden while down. Further upgrade nodes can change its recharge rate, wait or points while they are fitted (`shieldUpgrades`), for example a capacitor. The new Aircraft Shields project unlocks it (section 4).
+- **Taildragger stance** (`VSF_TaildraggerStance`): tail-wheel aircraft (`TaildraggerExtension`) sit tail-down on the ground, shown by their shadow. The tail lifts on the take-off roll and settles again on the landing rollout. A depth warp of the body is available but off by default. It works on aircraft drawn from one freely rotating texture.
+- **Bush strips** (`VSF_BushStrips`): bush planes (`BushStripExtension`) take off and land on any clear strip of firm ground, with no beacons. Beacon runways and take-off markers still come first. At home a bush plane lands on its take-off strip flown the other way, else on the clear strip nearest its parking spot; away from home it lands where the player clicks, or on the nearest clear strip. Deep snow blocks a strip, except on skis.
 
 **Transport and roles**
-- **Vehicle airlift width:** a choice of 2 to 5 cells (section 3).
-- **Rescue hoist:** also lifts downed escaped prisoners, who stay prisoners.
-- **Sprayer pesticide:** a C-130/C-295 substance that kills blighted plants along with their blight, keeps blight off the sprayed cells for a while, and builds up toxins in anyone standing on them, as polluted ground does.
-- **Sprayer substances under takeover:** since 03m, retardant, chlorine and phosgene oxime all acted as defoliant when the framework ran the C-130's sprayer, because class swaps lost enum values. Each substance works as its own again.
+- **Water scooping and drops:** a sprayer can be built into the aircraft (`builtIn`). It can fill its tank by skimming a clear stretch of open water or marsh (`scoopAgent`, with the framework's `VSF_ScoopedWater`; a short stretch gives a part load), and let the whole load go along a dragged line (`salvo`, `salvoWidth`). The drop splashes where it lands, behind a short curtain of mist (`mistFleck` on the substance). The splash is part of the float wake mechanic.
+- **Fire watch:** a water bomber circles a chosen area and drops on the fires in it, biggest cluster first, then goes back to scoop more (`watchMinRadius`, `watchMaxRadius`, `watchDefaultRadius`). Another order ends it.
+- **Holds for more than one vehicle:** a vehicle bay can take several vehicles one behind the other (`maxVehicles`, `vehicleGap`) and can be built in (`alwaysFitted`). Unloading takes them out one after another, and a heavy drop parachutes every vehicle aboard in one pass, or one a pass (`vehiclesPerPass` on `CompProperties_Airdrop`). The C-130 and C-295 keep their one-vehicle holds.
+- **Scout:** transport aircraft get a Scout button beside Sortie (`scout` on `FixedWingProperties`). The aircraft flies to an empty world tile, opens its map and circles it in wide rings until it must turn for home, keeping enough fuel for the trip plus a tenth of the tank. The scouted area's map stays open for 24 hours after the player's last pawn or vehicle leaves.
+- **Role comps on their own:** a gunship comp used only for its search orbit no longer needs paints, and anomaly sensors find their add-on keys on every sensor comp.
 
-**Settings page**
-- The page no longer cuts off after two rows, and the mechanic switches fold into an Advanced section (section 3).
+**Lights and looks**
+- **Running lights** (`CompProperties_RunningLights`): blinking red port and green starboard lights and a white tail strobe on the player's aircraft while the engines run, with a toggle (off by default).
+- **Landing lights** (`CompProperties_LandingLights`): fixed-wing aircraft can light a pool of ground ahead of them in the dark, with lit lenses and light beams, also on a toggle (off by default).
+- **Propellers turning the other way:** `mirrored` on `PropellerExtension` draws chosen propellers as mirror images.
+- **Float wake:** flying boats with one centre hull throw white water evenly to both sides.
 
-**Art**
-- **Body variants for upgrades:** an upgrade node can swap the body, rotor, shadow and pylon store art, combined with paints (`variants` on `CompProperties_MissileRails`; the Cobra's Viper upgrade).
+**Rearming and the map**
+- **Reload level:** on ground-rearmed helicopters and fixed-wing aircraft, the cog on a turret button sets how far the crew fills the magazine, from empty to its capacity, and lowering it never unloads rounds. Before, the cog set how much ammunition to keep in cargo, which these aircraft never use, so the crew always filled the magazine.
+- **Overlays under aircraft:** the red forbidden mark and other overlays on things under an aircraft, parked or flying, are drawn below the airframe instead of on top of it.
 
-**Compatibility and start-up**
-- **Faster start-up:** type lookups are cached, and the takeover reads the patch list once.
-- **VTOL Vehicle's December updates:** the smooth rotor sweep, getting out of an aircraft, and emergency landings after losing the cockpit work again.
-- **Yayo's Combat 3:** guided missiles no longer vanish after launch. With that mod they fly at its faster bullet speed (3 times by default).
-- **Newer RimWorld 1.7 builds:** aircraft in flight no longer slow pawns walking under them, and the start-up warning about it is gone.
+**Research**
+- **New projects:** Aircraft Shields and Heavy Transport Aircraft join the Aircraft Industries tab, and jet aircraft move one place along. A project now also counts as used when an upgrade node names it (section 4).
+
+**Compatibility and fixes**
+- **Newer VTOL Vehicle builds:** the air-target roof patch matches every form of VTOL Vehicle's targeting check, so the start-up warning "Patch_AirTargetUnderRoof skipped" is gone.
+- **VTOL Vehicle's 30 December update:** with Combat Extended, guided missiles fire again instead of using up their ammo without a missile, and the framework's aircraft in flight again add no path cost to the cells under them.
 
 ## Contents
 
-0. What's new since 05h
+0. What's new since 06l
 1. How an aircraft opts in
 2. Takeover of older mods
 3. Mod settings
@@ -97,14 +90,14 @@ The page starts with the build number and the everyday settings. The mechanic sw
 - **Vehicle airlift width.** A choice of 2, 3, 4 or 5 cells (default 2; the older on/off "Wide vehicle airlift" loads as 3). The C-130 and C-295 take vehicles up to that width. Length and mass limits are unchanged, so the C-295 (4 long) stops at 4. Setting `vehicleBayWidth`.
 - **Rescue hoist hot keys.** Lift and lower, unassigned by default; assigning a key already in use asks whether to share it, move it or cancel.
 - **Stronger flares.** Off by default. When on, every flare dispenser of every loaded mod decoys guided missiles, pulls rockets and grenades, and covers the aircraft from turret, vehicle and mechanoid shots 20 points more often, never above 95%: decoy 80% to 95%, rockets 50% to 70%, cover 50% to 70% on helicopters and 60% to 80% on jets and transport aircraft. Setting `flareBoost`.
-- **In-flight evasion for jets, transport aircraft and helicopters.** One slider for each group, from -40 to +40 points in steps of 5 (default 0). It moves the chance that a shot misses each aircraft of the group in flight, kept between 0% and 60%, and moves the cover while flares burn by the same points (up to 95%). Transport aircraft are the C-130 and C-295, helicopters every rotary-wing aircraft, and jets every other fixed-wing aircraft (the A-10, Su-25, Harrier and Prowler). A def can choose its group with `evasionGroup` on `AircraftProperties` or `AircraftMechanics` (section 6). Settings `jetEvasionShift`, `transportEvasionShift`, `heliEvasionShift`.
+- **In-flight evasion for jets, transport aircraft and helicopters.** One slider for each group, from -40 to +40 points in steps of 5 (default 0). It moves the chance that a shot misses each aircraft of the group in flight, kept between 0% and 60%, and moves the cover while flares burn by the same points (up to 95%). Transport aircraft are the aircraft of the C-130 & C-295 mod and any aircraft whose def sets `evasionGroup` to Transport, helicopters every rotary-wing aircraft, and jets every other fixed-wing aircraft (the A-10, Su-25, Harrier and Prowler). A def can choose its group with `evasionGroup` on `AircraftProperties` or `AircraftMechanics` (section 6). Settings `jetEvasionShift`, `transportEvasionShift`, `heliEvasionShift`.
 - **Advanced: mechanic switches.** Closed at first. One switch per mechanic decides whether older mods use the framework's copy. The switches are grouped as in section 5, each group folds on its own, and its header counts the switches that are off. Restart to apply.
 - **Aircraft research.** Handled by the `VSF_NoVVEResearch` mechanic, so its switch turns it off.
 - **Always on.** Ten mechanics have no switch: hit spread, stray hits, in-flight evasion, low-tech armour, self-damage guard, weapon credit, explosion hit cap, no thrown weapons at aircraft in flight, critical damage and crew seat rules.
 
 ## 4. Aircraft research
 
-Without Vanilla Vehicles Expanded, the framework sets the cost, prerequisites, bench and place of each aircraft research project that a loaded mod uses, and puts them all on their own research tab, **Aircraft Industries** (`VSF_AircraftIndustries`). Helicopters sit in the top lane and fixed-wing aircraft in the lane below; empty places close up. Projects no loaded mod needs stay hidden, and the tab is removed when none is in use. With VVE there are no aircraft projects: everything unlocks from Aerial Vehicles.
+Without Vanilla Vehicles Expanded, the framework sets the cost, prerequisites, bench and place of each aircraft research project that a loaded mod uses, and puts them all on their own research tab, **Aircraft Industries** (`VSF_AircraftIndustries`). Helicopters sit in the top lane and fixed-wing aircraft in the lane below; empty places close up. Projects no loaded mod needs stay hidden, and the tab is removed when none is in use. With VVE the aircraft unlock from Aerial Vehicles instead. Aircraft Shields is the exception: the framework defines it either way, and only an upgrade needs it.
 
 | Research | Label | Cost | Prerequisites | Place on the tab |
 |---|---|---|---|---|
@@ -112,16 +105,18 @@ Without Vanilla Vehicles Expanded, the framework sets the cost, prerequisites, b
 | VSF_LightHelicopters | light helicopters | 2000 | Microelectronics | Helicopter lane, first. Griffon. |
 | VSF_TransportHelicopters | transport helicopters | 3000, hi-tech bench | Microelectronics (and Light Helicopters when both are used) | Helicopter lane, second. Chinook, Caracal. |
 | Mongoose_Helicopters | combat helicopters | 3000, hi-tech bench | Fabrication, Autocannon Turret | Helicopter lane, third. |
+| VSF_AircraftShields | aircraft shields | 2500, hi-tech bench, spacer tech | Advanced Fabrication | Helicopter lane, after the last helicopter project. Shown when an upgrade node names it. |
 | TA_LightTransportAircraft | light transport aircraft | 1500 | Microelectronics | Fixed-wing lane, first. |
 | Hercules_TransportAircraft | transport aircraft | 2500 | Microelectronics (and Light Transport when both are used) | Fixed-wing lane, second. C-130, C-295. |
-| Prowler_JetAircraft | jet aircraft | 4000, hi-tech bench | Fabrication, Autocannon Turret | Fixed-wing lane, third. |
+| HT_HeavyTransportAircraft | heavy transport aircraft | 3250, hi-tech bench | Microelectronics (and Transport Aircraft when both are used) | Fixed-wing lane, third. |
+| Prowler_JetAircraft | jet aircraft | 4000, hi-tech bench | Fabrication, Autocannon Turret | Fixed-wing lane, fourth. |
 
 Saves from older builds get Light Helicopters if Transport Helicopters was finished, and Powered Flight if any tab project was.
 
 **Hooks:**
 - **`VTOLSupplemental.AircraftResearchDef`** (`Defs/Research/VSF_AircraftResearch.xml`): one per project. Fields: research, order, label, description, baseCost, techLevel, prerequisites, prerequisitesWithVVE, requiredResearchBuilding, layout (`tab`; the older stack/side layout is still supported), tab, lane, column, root, chainAfter, foldWithVVE, retarget/retargetFrom.
-- **`VTOLSupplemental.ResearchGateDef`**: gates buildings on "any one of" several projects. `VSF_Gate_Runway` covers beacons, take-off points and parking spots (Light Transport, Transport Aircraft or Jet Aircraft). `VSF_Gate_CargoNet` covers the cargo net (Light or Transport Helicopters). With VVE both need Aerial Vehicles. When no gating project is loaded, the parts are hidden.
-- **A new aircraft** names one of these projects in its blueprint's research prerequisites, and the node appears.
+- **`VTOLSupplemental.ResearchGateDef`**: gates buildings on "any one of" several projects. `VSF_Gate_Runway` covers beacons, take-off points and parking spots (Light Transport, Transport Aircraft, Heavy Transport or Jet Aircraft). `VSF_Gate_CargoNet` covers the cargo net (Light or Transport Helicopters). With VVE both need Aerial Vehicles. When no gating project is loaded, the parts are hidden.
+- **A new aircraft** names one of these projects in its blueprint's research prerequisites, or one of its upgrade nodes names it in its own, and the node appears.
 
 ## 5. Features by group
 
@@ -174,6 +169,7 @@ Each entry gives the mechanic's name, what it does, its scope (Helicopters, Jets
 - **no flight without cockpit** (`VSF_NoFlightWithoutCockpit`). A destroyed cockpit grounds the aircraft. Scope: Both. Source: Transport Helicopters. Takes over: Transport Helicopters.
 - **armour fuel penalty** (`VSF_ArmourFuelPenalty`). Armour upgrades burn more fuel. Scope: Both. Source: Transport Helicopters, A-10. Takes over: Transport Helicopters.
 - **ejection seats** (`VSF_EjectionSeats`). Opt-in (EjectionSeatsExtension on the vehicle def). In flight only: the seats fire on their own when the aircraft is destroyed or goes down with its pilot lost, or by hand with the Eject button, after which it goes down. The blades are blown off first; the crew land a few cells away, downed for a while and lightly hurt. Scope: Both. Source: Ka-52.
+- **aircraft shield** (`VSF_AircraftShield`). Opt-in (CompProperties_AircraftShield on the vehicle def, optionally tied to an upgrade node). An energy bubble, round or an oval that turns with the craft, sized to the art and grown in flight. Broken, it stays down a while, then slowly regrows; a shot bigger than the points left breaks it and carries on. EMP knocks it out for a while with its points kept. It runs only with crew aboard and is hidden while down. Combat Extended's shield check is replaced for it with the same shape and rules. Scope: Both. Source: Type 6 Shuttlecraft.
 
 ### Ground loading and rearm
 
@@ -268,7 +264,9 @@ Each entry gives the mechanic's name, what it does, its scope (Helicopters, Jets
 - **vertical landing** (`VSF_VerticalLanding`). Hover-capable jets slow to a hover and land on any spot. Scope: Jets. Source: Harrier.
 - **bomb sprites** (`VSF_BombSprites`). Standby option for jets on the framework's flight code: with a BombSpritesExtension on the vehicle def, the body sprite follows a rack's loaded count (retexture prefix + One to Ten). The A-10, Su-25 and Harrier keep their own copies. Scope: Jets. Source: Harrier.
 - **prop wash and short messages** (`VSF_PropWashAndShortMessages`). Downwash flecks; shorter framework messages. Scope: Jets. Source: Fixed-Wing Framework, Harrier.
-- **float wake and ripples** (`VSF_FloatWake`). Aircraft on floats (FloatWakeExtension) disturb the water: ripple rings while afloat, a V wake and foam behind the floats while taxiing, white water thrown off the floats on the take-off run and the landing rollout, and a splash on touching down on water. Scope: Jets. Source: Twin Otter & Caravan.
+- **float wake and ripples** (`VSF_FloatWake`). Aircraft on floats (FloatWakeExtension) disturb the water: ripple rings while afloat, a V wake and foam behind the floats while taxiing, white water thrown off the floats on the take-off run and the landing rollout, and a splash on touching down on water. Also the splash where a water bomber's drop lands. Scope: Jets. Source: Twin Otter & Caravan.
+- **taildragger stance** (`VSF_TaildraggerStance`). Tail-wheel aircraft (TaildraggerExtension) sit tail-down on the ground, shown by their shadow: it tucks in under the tail and falls further out under the raised nose. The tail lifts to level on the take-off roll as the aircraft gathers speed and settles again on the landing rollout. An optional depth warp of the body (warp) is off by default. Aircraft drawn from one freely rotating texture only. Scope: Jets. Source: Framework.
+- **bush strips** (`VSF_BushStrips`). Bush planes (BushStripExtension) take off and land on any clear strip of firm ground, no beacons needed: soil, gravel, sand, stony ground and floors; not water, marsh, mud, soft sand or ice. Trees, rock chunks, buildings and parked vehicles block a strip; deep snow does too, except on skis. Beacon runways and take-off markers still come first. Landing on its own at a colony, a bush plane takes its take-off strip the other way round or the clear strip nearest its parking spot; away from home it lands where it was sent, or on the nearest clear strip, and keeps its Land button there. Scope: Jets. Source: Framework.
 - **map-edge flight** (`VSF_MapEdgeFlight`). Every fixed-wing aircraft on the framework bends its heading away from a map edge it can't turn short of, slides an off-map landing join point back onto the map, and flies a move order straight to its cell before starting the orbit. FixedWingEdgeExtension.flightMargin lets an aircraft fly closer to the edge (the C-130: 1 cell). Scope: Jets. Source: C-130 & C-295, Twin Otter & Caravan. Takes over: C-130 & C-295, Twin Otter & Caravan.
 - **lighting over mountains** (`VSF_AirLighting`). With AirLightingExtension an airborne aircraft is lit evenly by the sky over roofs and fog instead of darkening patch by patch, its guns follow, and its shadow fades with the open sky under it instead of blinking. Scope: Jets. Source: C-130 & C-295, Twin Otter & Caravan. Takes over: C-130 & C-295, Twin Otter & Caravan.
 - **wing clearance on narrow runways** (`VSF_WingClearance`). With WingClearanceExtension the runway only needs to be fuselage-wide; the wing zone beside it must be clear of tall things, outlined on the runway preview and shown red where blocked. Scope: Jets. Source: C-130 & C-295, Twin Otter & Caravan. Takes over: C-130 & C-295, Twin Otter & Caravan.
@@ -302,7 +300,7 @@ Each entry gives the mechanic's name, what it does, its scope (Helicopters, Jets
 
 Each hook's full class name goes in a `Class="..."` attribute. A field left out keeps the default shown. Fields with no default shown are empty or zero unless filled.
 
-The **Published values** and **Examples** columns show what the author's published mods set each field to. They were read from the 1.7 defs and patches of the builds current on 2026-12-29: Hind 2026-12-27b, Mongoose 2026-12-27a, A-10 & Su-25 2026-12-29a, Harrier 2026-12-28d, Prowler 2026-12-27h, C-130 & C-295 2026-12-28c, Transport Helicopters 04r, Attack Helicopters 2026-12-29g and VTOL Raids 2026-12-28a. Some of these builds are newer than their Workshop pages.
+The **Published values** and **Examples** columns show what the author's published mods set each field to. They were read from the 1.7 defs and patches of the builds current on 2026-12-31: Hind 2026-12-30c, Mongoose 2026-12-30c, A-10 & Su-25 2026-12-30b, Harrier 2026-12-30b, Prowler 2026-12-30b, C-130 & C-295 2026-12-31e, Transport Helicopters 04r, Attack Helicopters 2026-12-29g, VTOL Raids 2026-12-28a and Type 6 Shuttlecraft 2026-12-31a. Some of these builds are newer than their Workshop pages.
 
 An example names the def that sets the value. A value that loads only in one case is marked: CE (with Combat Extended), no CE, or no VVE (without Vanilla Vehicles Expanded). Combat Extended values use CE's own units, so they get their own range. A blank cell means no published mod sets that field, so the default applies.
 
@@ -348,6 +346,47 @@ Things unlocked by any one of several aircraft research projects (or VVE's Aeria
 | things | `List<string>` | `new List<string>()` |  |  |  |
 | anyOf | `List<string>` | `new List<string>()` |  |  |  |
 | withVVE | `string` |  |  |  |  |
+
+#### `VTOLSupplemental.CompProperties_LandingLights`
+
+Kind: comp. File: `Source/VTOLSupplemental/Core/LandingLights.cs`.
+
+In the published mods: not set yet.
+
+| Field | Type | Default | Published values | Examples | Notes |
+|---|---|---|---|---|---|
+| lenses | `List<Vector2>` | `new List<Vector2>()` |  |  | Lens positions, cells from the body centre (x to starboard, z forward), as the sprite is drawn at full size. |
+| pool | `Vector2` | `new Vector2(0f, 8f)` |  |  | Centre of the pool of light, cells from the body centre, nose up. |
+| glowerDef | `ThingDef` |  |  |  | The real light: an invisible thing with a glower, spawned on the pool's cell and moved with the aircraft (VSF_LandingLightGlow, 7 cells; VSF_LandingLightGlowSmall, 6). None: the light is only drawn. |
+| poolRadius | `float` | `3.5f` |  |  | The drawn pool: half its width, cells at full size; it is poolStretch times as long along the heading. |
+| poolStretch | `float` | `1.25f` |  |  |  |
+| spotAlpha | `float` | `0.35f` |  |  |  |
+| beamAlpha | `float` | `0.2f` |  |  | Beam strength, shared out between the lenses (each beam gets this over the square root of their number). |
+| lensSize | `float` | `0.7f` |  |  | The lit lens: glow size in cells at full size. |
+| lightColor | `Color` | `new Color(1f, 0.97f, 0.88f)` |  |  |  |
+| dayAlpha | `float` | `0f` |  |  | Share of the drawn beam and pool still shown in full daylight (the lenses always show). |
+| glowBelowSkyGlow | `float` | `0.6f` |  |  | The real light only burns while the sky is darker than this (SkyManager.CurSkyGlow): by day it would change nothing, and moving it costs a glow grid update. |
+| glowMoveInterval | `int` | `4` |  |  | Ticks between moves of the real light (the glow grid recalculates around it each time). |
+| iconPath | `string` | `"VSF/UI/LandingLights"` |  |  |  |
+| order | `float` | `5102.5f` |  |  | The button's place in the command bar: just after the running lights (5102). |
+| spotTexPath | `string` | `"VSF/Roles/Searchlight/SearchlightSpot"` |  |  |  |
+| beamTexPath | `string` | `"VSF/Roles/Searchlight/SearchlightBeam"` |  |  |  |
+
+#### `VTOLSupplemental.CompProperties_RunningLights`
+
+Kind: comp. File: `Source/VTOLSupplemental/Core/RunningLights.cs`.
+
+In the published mods: C-130 & C-295.
+
+| Field | Type | Default | Published values | Examples | Notes |
+|---|---|---|---|---|---|
+| port | `Vector2` |  | `(-7.25, 0.42)`, `(-11.45, 1.30)`, `(-4.55, 0.48)` | `(-7.25, 0.42)`: C295_Transport; `(-11.45, 1.30)`: Hercules_Transport; `(-4.55, 0.48)`: PC12_Transport | Light positions, cells from the body centre (x to starboard, z forward), as the sprite is drawn at full size. A light left at (0, 0) is not drawn. |
+| starboard | `Vector2` |  | `(7.19, 0.42)`, `(11.12, 1.30)`, `(4.55, 0.48)` | `(7.19, 0.42)`: C295_Transport; `(11.12, 1.30)`: Hercules_Transport; `(4.55, 0.48)`: PC12_Transport |  |
+| tail | `Vector2` |  | `(0.02, -7.00)`, `(0, -8.85)`, `(0, -4.10)` | `(0.02, -7.00)`: C295_Transport; `(0, -8.85)`: Hercules_Transport; `(0, -4.10)`: PC12_Transport |  |
+| size | `float` | `0.55f` | `0.5` to `0.75` | `0.5`: PC12_Transport; `0.65`: C295_Transport; `0.75`: Hercules_Transport | Glow size in cells at full size; the tail strobe is 15% larger. |
+| iconPath | `string` | `"VSF/UI/RunningLights"` | 3 different values | `C295/UI/RunningLights`: C295_Transport; `Hercules/UI/RunningLights`: Hercules_Transport; `PC12/UI/RunningLights`: PC12_Transport | The button's icon. |
+| order | `float` | `5102f` |  |  | The button's place in the command bar: at the right end (5102). |
+| HasLights | `bool` | `> port != Vector2.zero \|\| starboard != Vector2.zero \|\...` |  |  |  |
 
 #### `VTOLSupplemental.SupplementalAircraft`
 
@@ -1042,34 +1081,34 @@ In the published mods: A-10 & Su-25 (own copy), Attack Helicopters, C-130 & C-29
 
 | Field | Type | Default | Published values | Examples | Notes |
 |---|---|---|---|---|---|
-| upgradeNode | `string` | `"VSF_FlareDispensers"` | 14 different values | `Hind_FlareDispensers`: Hind_Helicopter; `Mongoose_FlareDispensers`: Mongoose_AttackHelicopter; `Frogfoot_FlareDispensers`: Frogfoot_Jet; 11 more values | The upgrade node that fits the dispensers. Without it the comp does nothing and shows nothing. |
-| capacity | `int` | `72` | `48` to `144` | `48`: Griffon_Helicopter; `72`: Hind_Helicopter, Mongoose_AttackHelicopter +9; `144`: Hercules_Transport; 1 more value | Flares carried when full. |
-| ammoDef | `ThingDef` |  | `Chemfuel` | `Chemfuel`: Hind_Helicopter, Mongoose_AttackHelicopter +12 | What colonists load, and how many items per flare (a whole number). |
-| ammoPerFlare | `int` | `1` | `1` | `1`: Hind_Helicopter, Mongoose_AttackHelicopter +12 |  |
+| upgradeNode | `string` | `"VSF_FlareDispensers"` | 15 different values | `Hind_FlareDispensers`: Hind_Helicopter; `Mongoose_FlareDispensers`: Mongoose_AttackHelicopter; `Frogfoot_FlareDispensers`: Frogfoot_Jet; 12 more values | The upgrade node that fits the dispensers. Without it the comp does nothing and shows nothing. |
+| capacity | `int` | `72` | `48` to `144` | `48`: Griffon_Helicopter; `72`: Hind_Helicopter, Mongoose_AttackHelicopter +9; `144`: Hercules_Transport; 2 more values | Flares carried when full. |
+| ammoDef | `ThingDef` |  | `Chemfuel` | `Chemfuel`: Hind_Helicopter, Mongoose_AttackHelicopter +13 | What colonists load, and how many items per flare (a whole number). |
+| ammoPerFlare | `int` | `1` | `1` | `1`: Hind_Helicopter, Mongoose_AttackHelicopter +13 |  |
 | loadTicks | `int` | `120` |  |  | Working time per delivery at the helicopter, ticks. |
-| flaresPerSalvo | `int` | `12` | `8` to `24` | `8`: Griffon_Helicopter; `12`: Hind_Helicopter, Mongoose_AttackHelicopter +9; `24`: Hercules_Transport; 1 more value | Flares per salvo (split between the dispensers, one at a time from each in turn). |
-| staggerTicks | `int` | `13` | `13` to `24` | `13`: Hind_Helicopter, Mongoose_AttackHelicopter +10; `18`: Hercules_Transport; `24`: C295_Transport | Ticks between flares from the same dispenser. |
-| cooldownTicks | `int` | `150` | `150` to `360` | `150`: Hind_Helicopter, Mongoose_AttackHelicopter +10; `360`: C295_Transport, Hercules_Transport | Ticks after a salvo starts before the next can be fired. |
-| burnTicks | `int` | `300` | `300` | `300`: Hind_Helicopter, Mongoose_AttackHelicopter +12 | How long a flare takes to come down, ticks (02g: 180 -> 300, a slower fall; 02h: 240). |
-| groundBurnTicks | `int` | `0` | `0` | `0`: Hind_Helicopter, Mongoose_AttackHelicopter +12 | Then how long it lies burning (and lighting) on the ground before it burns out, ticks, +-1/6 (02e: 240; 02g: 600; 02h: 480). |
-| fadeOutTicks | `int` | `90` | `90` | `90`: Hind_Helicopter, Mongoose_AttackHelicopter +12 | 03h: over its last this many ticks of falling a flare fades out, light, glow and smoke, so it is gone as it reaches the ground. |
-| groundFireChance | `float` | `0f` | `0` | `0`: Hind_Helicopter, Mongoose_AttackHelicopter +12 | 03d: chance, once when it lands, that a flare sets fire to something flammable where it falls (plants, trees, wooden buildings, items). Nothing burnable there, no fire. |
-| dispensers | `List<Vector2>` | `new List<Vector2> { new Vector2(-0.605f, -0.88f), new Vec...` | 2 to 4 items | `[(-0.36, -1.8), (0.36, -1.8)]`: Hind_Helicopter; `[(-0.4, -2.15), (0.4, -2.15)]`: Mongoose_AttackHelicopter; `[(-0.3, -2.2), (0.3, -2.2)]`: Frogfoot_Jet; 11 more values | Dispensers, in cells from the vehicle centre, nose-up (x starboard, y forward), unscaled. A flare goes out sideways, away from the centre line. |
-| ejectSpeed | `float` | `0.14f` | `0.14` to `0.2` | `0.14`: Hind_Helicopter, Mongoose_AttackHelicopter +10; `0.2`: C295_Transport, Hercules_Transport | Ejection speed sideways, cells per tick (each flare a little more or less, so they fan out). |
-| ejectTicks | `int` | `25` | `25` to `50` | `25`: Hind_Helicopter, Mongoose_AttackHelicopter +10; `50`: C295_Transport, Hercules_Transport | Ticks a flare flies out before it starts to fall (02b, "fly further away before beginning to fall"): no fall, no rearward push, and only ejectDrag slowing it. |
-| ejectDrag | `float` | `0.985f` | `0.985` | `0.985`: C295_Transport, Hercules_Transport |  |
+| flaresPerSalvo | `int` | `12` | `8` to `24` | `8`: Griffon_Helicopter; `12`: Hind_Helicopter, Mongoose_AttackHelicopter +9; `24`: Hercules_Transport; 2 more values | Flares per salvo (split between the dispensers, one at a time from each in turn). |
+| staggerTicks | `int` | `13` | `13` to `30` | `13`: Hind_Helicopter, Mongoose_AttackHelicopter +10; `18`: Hercules_Transport; `30`: PC12_Transport; 1 more value | Ticks between flares from the same dispenser. |
+| cooldownTicks | `int` | `150` | `150` to `360` | `150`: Hind_Helicopter, Mongoose_AttackHelicopter +10; `360`: C295_Transport, Hercules_Transport +1 | Ticks after a salvo starts before the next can be fired. |
+| burnTicks | `int` | `300` | `300` | `300`: Hind_Helicopter, Mongoose_AttackHelicopter +13 | How long a flare takes to come down, ticks (02g: 180 -> 300, a slower fall; 02h: 240). |
+| groundBurnTicks | `int` | `0` | `0` | `0`: Hind_Helicopter, Mongoose_AttackHelicopter +13 | Then how long it lies burning (and lighting) on the ground before it burns out, ticks, +-1/6 (02e: 240; 02g: 600; 02h: 480). |
+| fadeOutTicks | `int` | `90` | `90` | `90`: Hind_Helicopter, Mongoose_AttackHelicopter +13 | 03h: over its last this many ticks of falling a flare fades out, light, glow and smoke, so it is gone as it reaches the ground. |
+| groundFireChance | `float` | `0f` | `0` | `0`: Hind_Helicopter, Mongoose_AttackHelicopter +13 | 03d: chance, once when it lands, that a flare sets fire to something flammable where it falls (plants, trees, wooden buildings, items). Nothing burnable there, no fire. |
+| dispensers | `List<Vector2>` | `new List<Vector2> { new Vector2(-0.605f, -0.88f), new Vec...` | 2 to 4 items | `[(-0.36, -1.8), (0.36, -1.8)]`: Hind_Helicopter; `[(-0.4, -2.15), (0.4, -2.15)]`: Mongoose_AttackHelicopter; `[(-0.3, -2.2), (0.3, -2.2)]`: Frogfoot_Jet; 12 more values | Dispensers, in cells from the vehicle centre, nose-up (x starboard, y forward), unscaled. A flare goes out sideways, away from the centre line. |
+| ejectSpeed | `float` | `0.14f` | `0.14` to `0.2` | `0.14`: Hind_Helicopter, Mongoose_AttackHelicopter +10; `0.2`: C295_Transport, Hercules_Transport +1 | Ejection speed sideways, cells per tick (each flare a little more or less, so they fan out). |
+| ejectTicks | `int` | `25` | `25` to `50` | `25`: Hind_Helicopter, Mongoose_AttackHelicopter +10; `50`: C295_Transport, Hercules_Transport +1 | Ticks a flare flies out before it starts to fall (02b, "fly further away before beginning to fall"): no fall, no rearward push, and only ejectDrag slowing it. |
+| ejectDrag | `float` | `0.985f` | `0.985` | `0.985`: C295_Transport, Hercules_Transport +1 |  |
 | inheritVelocity | `float` | `0.9f` |  |  | Share of the helicopter's own velocity a flare keeps when it leaves. |
 | drag | `float` | `0.94f` |  |  | Velocity kept per tick once falling (air drag): a flare slows and falls behind a moving helicopter. |
-| rearwardPush | `float` | `0.001f` | `0.001` | `0.001`: Hind_Helicopter, Mongoose_AttackHelicopter +12 | Steady push backwards (downwash and fall), cells per tick per tick, so flares from a hovering helicopter still curve back like wings. 02g: 0.0016 -> 0.001, as they now take longer to come down. |
-| decoyChance | `float` | `0.8f` | `0.8` | `0.8`: Hind_Helicopter, Mongoose_AttackHelicopter +12 | Chance per salvo that a guided missile heading for the helicopter goes for a flare. |
-| missileWarningRange | `float` | `40f` | `40` | `40`: Hind_Helicopter, Mongoose_AttackHelicopter +12 | Guided missiles closer than this (cells) set off automatic dispensing. |
-| evasionChance | `float` | `0.5f` | `0.5` | `0.5`: Hind_Helicopter, Mongoose_AttackHelicopter +12 | Chance that an unguided explosive launched at the helicopter while flares burn goes for a flare. |
-| evasionWithFlares | `float` | `0.5f` | `0.5` to `0.6` | `0.5`: Hind_Helicopter, Mongoose_AttackHelicopter +6; `0.6`: Frogfoot_Jet, Warthog_Jet +4 | 02g: the framework's in-flight evasion against every attack while this helicopter's flares are in the air (fired, not yet on the ground); the helicopter default is 0.2. |
+| rearwardPush | `float` | `0.001f` | `0.001` | `0.001`: Hind_Helicopter, Mongoose_AttackHelicopter +13 | Steady push backwards (downwash and fall), cells per tick per tick, so flares from a hovering helicopter still curve back like wings. 02g: 0.0016 -> 0.001, as they now take longer to come down. |
+| decoyChance | `float` | `0.8f` | `0.8` | `0.8`: Hind_Helicopter, Mongoose_AttackHelicopter +13 | Chance per salvo that a guided missile heading for the helicopter goes for a flare. |
+| missileWarningRange | `float` | `40f` | `40` | `40`: Hind_Helicopter, Mongoose_AttackHelicopter +13 | Guided missiles closer than this (cells) set off automatic dispensing. |
+| evasionChance | `float` | `0.5f` | `0.5` | `0.5`: Hind_Helicopter, Mongoose_AttackHelicopter +13 | Chance that an unguided explosive launched at the helicopter while flares burn goes for a flare. |
+| evasionWithFlares | `float` | `0.5f` | `0.5` to `0.6` | `0.5`: Hind_Helicopter, Mongoose_AttackHelicopter +6; `0.6`: Frogfoot_Jet, Warthog_Jet +5 | 02g: the framework's in-flight evasion against every attack while this helicopter's flares are in the air (fired, not yet on the ground); the helicopter default is 0.2. |
 | hitCheckInterval | `int` | `5` |  |  | Unused since TH 02r (the health check is gone; FlareIncoming.cs reacts to shots instead). Kept so defs that set it still load. |
-| showMissileWarningToggle | `bool` | `false` | `false` | `false`: Hind_Helicopter, Mongoose_AttackHelicopter +12 | 02g: show the Missile warning toggle (off for now; missile warning itself stays on). |
+| showMissileWarningToggle | `bool` | `false` | `false` | `false`: Hind_Helicopter, Mongoose_AttackHelicopter +13 | 02g: show the Missile warning toggle (off for now; missile warning itself stays on). |
 | hitIconPath | `string` | `"VSF/Transport/UI/FlareAuto"` |  |  |  |
-| guidedProjectileClasses | `List<string>` | `new List<string> { "VTOLSupplemental.Rotorcraft.Projectil...` | 2 items | `[Mi24HindHelicopter.Projectile_Guided…`: Hind_Helicopter, Mongoose_AttackHelicopter +9 | Projectile classes taken as guided (full type names; subclasses count too). Any projectile class whose name contains "Guided" or "Homing" also counts. |
-| glowerDef | `ThingDef` |  | 7 different values | `Heli_FlareGlow`: Caracal_Helicopter, Chinook_Helicopter +4; `Warthog_FlareGlow`: Frogfoot_Jet, Warthog_Jet; `Hercules_FlareGlow`: C295_Transport, Hercules_Transport; 4 more values | Invisible glower moved with each side's flares (one per side, so the glow grid isn't redone per flare). |
+| guidedProjectileClasses | `List<string>` | `new List<string> { "VTOLSupplemental.Rotorcraft.Projectil...` | 2 items | `[Mi24HindHelicopter.Projectile_Guided…`: Hind_Helicopter, Mongoose_AttackHelicopter +10 | Projectile classes taken as guided (full type names; subclasses count too). Any projectile class whose name contains "Guided" or "Homing" also counts. |
+| glowerDef | `ThingDef` |  | 7 different values | `Heli_FlareGlow`: Caracal_Helicopter, Chinook_Helicopter +4; `Hercules_FlareGlow`: C295_Transport, Hercules_Transport +1; `Warthog_FlareGlow`: Frogfoot_Jet, Warthog_Jet; 4 more values | Invisible glower moved with each side's flares (one per side, so the glow grid isn't redone per flare). |
 | glowMoveInterval | `int` | `15` |  |  | Ticks between moves of each side's light. |
 | coreTexPath | `string` | `"VSF/Transport/FlareCore"` |  |  |  |
 | haloTexPath | `string` | `"VSF/Transport/FlareHalo"` |  |  |  |
@@ -1089,15 +1128,15 @@ In the published mods: A-10 & Su-25 (own copy), Attack Helicopters, C-130 & C-29
 
 Kind: comp. File: `Source/VTOLSupplemental/Transport/FlightMedics.cs`.
 
-In the published mods: Transport Helicopters (own copy).
+In the published mods: C-130 & C-295 (own copy), Transport Helicopters (own copy).
 
 | Field | Type | Default | Published values | Examples | Notes |
 |---|---|---|---|---|---|
-| upgradeNode | `string` |  | `Caracal_Medevac` | `Caracal_Medevac`: Caracal_Helicopter | The node that fits the medevac cabin; the comp is idle until it is fitted. |
-| medicRole | `string` | `"FlightMedic"` | `FlightMedic` | `FlightMedic`: Caracal_Helicopter |  |
-| patientRoles | `List<string>` | `new List<string> { "Passenger" }` | 1 item | `[Passenger]`: Caracal_Helicopter | Seats whose occupants are tended. |
-| tendWork | `float` | `900f` | `900` | `900`: Caracal_Helicopter | Work for one treatment, in ticks at Medical tend speed 1. Each capable medic aboard adds their tend speed, so two average medics take 450 ticks over one (a doctor on the ground: 600). |
-| qualityFactor | `float` | `0.8f` | `0.8` | `0.8`: Caracal_Helicopter | Tend quality against a doctor on the ground with the same skill and medicine. |
+| upgradeNode | `string` |  | `PC12_AirAmbulance`, `Caracal_Medevac` | `PC12_AirAmbulance`: PC12_Transport; `Caracal_Medevac`: Caracal_Helicopter | The node that fits the medevac cabin; the comp is idle until it is fitted. |
+| medicRole | `string` | `"FlightMedic"` | `FlightMedic` | `FlightMedic`: PC12_Transport, Caracal_Helicopter |  |
+| patientRoles | `List<string>` | `new List<string> { "Passenger" }` | 1 item | `[Passenger]`: PC12_Transport, Caracal_Helicopter | Seats whose occupants are tended. |
+| tendWork | `float` | `900f` | `900` | `900`: PC12_Transport, Caracal_Helicopter | Work for one treatment, in ticks at Medical tend speed 1. Each capable medic aboard adds their tend speed, so two average medics take 450 ticks over one (a doctor on the ground: 600). |
+| qualityFactor | `float` | `0.8f` | `0.8` | `0.8`: PC12_Transport, Caracal_Helicopter | Tend quality against a doctor on the ground with the same skill and medicine. |
 | checkInterval | `int` | `60` |  |  | Ticks between checks. |
 
 #### `VTOLSupplemental.Transport.CompProperties_HeliUpgrades`
@@ -1264,24 +1303,24 @@ In the published mods: A-10 & Su-25 (own copy), C-130 & C-295, Harrier (own copy
 | Field | Type | Default | Published values | Examples | Notes |
 |---|---|---|---|---|---|
 | flightEvasion | `float` | `-1f` |  |  | 20b: share of shots that would hit the aircraft in flight that miss instead. Below 0 = the framework default: 0.4 for fixed-wing aircraft, 0.2 for the rest (helicopters). 0 = off. See FlightEvasion.cs. |
-| evasionGroup | `EvasionGroup` | `EvasionGroup.Auto` |  |  | 06i: which in-flight evasion slider of the mod settings moves this aircraft; Auto = transport aircraft for the C-130 and C-295, helicopters for rotary-wing aircraft, jets for the rest. See Core/EvasionTuning.cs. |
-| moveSpeed | `float` | `0.18f` | `0.08` to `0.12` | `0.08`: C295_Transport, Hercules_Transport; `0.12`: Frogfoot_Jet, Warthog_Jet +2 |  |
-| turnSpeed | `float` | `3f` | `0.7` to `1.05` | `0.7`: C295_Transport, Hercules_Transport; `1.05`: Frogfoot_Jet, Warthog_Jet +2 |  |
-| accelerationPerTick | `float` | `0.004f` | `0.003` to `0.004` | `0.003`: C295_Transport, Hercules_Transport; `0.004`: Frogfoot_Jet, Warthog_Jet +2 |  |
-| decelerationPerTick | `float` | `0.006f` | `0.0025` to `0.003` | `0.0025`: C295_Transport, Hercules_Transport; `0.003`: Frogfoot_Jet, Warthog_Jet +2 |  |
-| arrivalStopSpeed | `float` | `0.01f` | `0.001` | `0.001`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| angularAccelerationPerTick | `float` | `0.08f` | `0.02` to `0.027` | `0.02`: C295_Transport, Hercules_Transport; `0.027`: Frogfoot_Jet, Warthog_Jet +2 |  |
-| angularDecelerationPerTick | `float` | `0.12f` | `0.02` to `0.025` | `0.02`: C295_Transport, Hercules_Transport; `0.025`: Frogfoot_Jet, Warthog_Jet +2 |  |
-| angularStopTolerance | `float` | `0.5f` | `0.01` | `0.01`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| highSpeedTurnStartSpeed | `float` | `0.08f` | `0.16` to `0.2` | `0.16`: C295_Transport, Hercules_Transport; `0.2`: Frogfoot_Jet, Warthog_Jet +2 |  |
-| highSpeedTurnFullSpeed | `float` | `0.18f` | `0.28` to `0.36` | `0.28`: C295_Transport, Hercules_Transport; `0.36`: Frogfoot_Jet, Warthog_Jet +2 |  |
-| highSpeedTurnSpeedFactor | `float` | `1f` | `0.58` | `0.58`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| turnSpeedLimitChangePerTick | `float` | `0.08f` | `1.2` to `1.6` | `1.2`: C295_Transport, Hercules_Transport; `1.6`: Frogfoot_Jet, Warthog_Jet +2 |  |
-| turnSlowdownAngle | `float` | `90f` | `60` | `60`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| minTurnSpeedFactor | `float` | `0.35f` | `0.15` | `0.15`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| facingSpeedLimitAngle | `float` | `90f` | `30` | `30`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| offFacingMaxSpeed | `float` | `0.06f` | `0.04` to `0.05` | `0.04`: C295_Transport, Hercules_Transport; `0.05`: Frogfoot_Jet, Warthog_Jet +2 |  |
-| facingSpeedLimitChangePerTick | `float` | `0.003f` | `0.003` | `0.003`: Frogfoot_Jet, Warthog_Jet +4 |  |
+| evasionGroup | `EvasionGroup` | `EvasionGroup.Auto` | `Transport` | `Transport`: PC12_Transport | 06i: which in-flight evasion slider of the mod settings moves this aircraft; Auto = transport aircraft for the C-130 and C-295, helicopters for rotary-wing aircraft, jets for the rest. See Core/EvasionTuning.cs. |
+| moveSpeed | `float` | `0.18f` | `0.08` to `0.12` | `0.08`: C295_Transport, Hercules_Transport +1; `0.12`: Frogfoot_Jet, Warthog_Jet +2 |  |
+| turnSpeed | `float` | `3f` | `0.7` to `1.05` | `0.7`: C295_Transport, Hercules_Transport; `0.8`: PC12_Transport; `1.05`: Frogfoot_Jet, Warthog_Jet +2 |  |
+| accelerationPerTick | `float` | `0.004f` | `0.003` to `0.004` | `0.003`: C295_Transport, Hercules_Transport +1; `0.004`: Frogfoot_Jet, Warthog_Jet +2 |  |
+| decelerationPerTick | `float` | `0.006f` | `0.0025` to `0.003` | `0.0025`: C295_Transport, Hercules_Transport +1; `0.003`: Frogfoot_Jet, Warthog_Jet +2 |  |
+| arrivalStopSpeed | `float` | `0.01f` | `0.001` | `0.001`: Frogfoot_Jet, Warthog_Jet +5 |  |
+| angularAccelerationPerTick | `float` | `0.08f` | `0.02` to `0.027` | `0.02`: C295_Transport, Hercules_Transport; `0.025`: PC12_Transport; `0.027`: Frogfoot_Jet, Warthog_Jet +2 |  |
+| angularDecelerationPerTick | `float` | `0.12f` | `0.02` to `0.025` | `0.02`: C295_Transport, Hercules_Transport; `0.025`: Frogfoot_Jet, Warthog_Jet +3 |  |
+| angularStopTolerance | `float` | `0.5f` | `0.01` | `0.01`: Frogfoot_Jet, Warthog_Jet +5 |  |
+| highSpeedTurnStartSpeed | `float` | `0.08f` | `0.16` to `0.2` | `0.16`: C295_Transport, Hercules_Transport +1; `0.2`: Frogfoot_Jet, Warthog_Jet +2 |  |
+| highSpeedTurnFullSpeed | `float` | `0.18f` | `0.28` to `0.36` | `0.28`: C295_Transport, Hercules_Transport +1; `0.36`: Frogfoot_Jet, Warthog_Jet +2 |  |
+| highSpeedTurnSpeedFactor | `float` | `1f` | `0.58` to `0.6` | `0.58`: Frogfoot_Jet, Warthog_Jet +4; `0.6`: PC12_Transport |  |
+| turnSpeedLimitChangePerTick | `float` | `0.08f` | `1.2` to `1.6` | `1.2`: C295_Transport, Hercules_Transport +1; `1.6`: Frogfoot_Jet, Warthog_Jet +2 |  |
+| turnSlowdownAngle | `float` | `90f` | `60` | `60`: Frogfoot_Jet, Warthog_Jet +5 |  |
+| minTurnSpeedFactor | `float` | `0.35f` | `0.15` | `0.15`: Frogfoot_Jet, Warthog_Jet +5 |  |
+| facingSpeedLimitAngle | `float` | `90f` | `30` | `30`: Frogfoot_Jet, Warthog_Jet +5 |  |
+| offFacingMaxSpeed | `float` | `0.06f` | `0.04` to `0.05` | `0.04`: C295_Transport, Hercules_Transport +1; `0.05`: Frogfoot_Jet, Warthog_Jet +2 |  |
+| facingSpeedLimitChangePerTick | `float` | `0.003f` | `0.003` | `0.003`: Frogfoot_Jet, Warthog_Jet +5 |  |
 | fixedWingMinSpeed | `float` | `0.12f` |  |  |  |
 | fixedWingFullSpeed | `float` | `0.24f` |  |  |  |
 | fixedWingArrivalDisableRadius | `float` | `12f` |  |  |  |
@@ -1295,7 +1334,7 @@ In the published mods: A-10 & Su-25 (own copy), C-130 & C-295, Harrier (own copy
 | microMoveMaxSpeed | `float` | `0.08f` |  |  |  |
 | microMoveAccelerationPerTick | `float` | `0.002f` |  |  |  |
 | microMoveDecelerationPerTick | `float` | `0.003f` |  |  |  |
-| combatDirectionalHoverEnabled | `bool` | `true` | `false` | `false`: Frogfoot_Jet, Warthog_Jet +4 |  |
+| combatDirectionalHoverEnabled | `bool` | `true` | `false` | `false`: Frogfoot_Jet, Warthog_Jet +5 |  |
 | combatDirectionalHoverMaxSpeed | `float` | `0.075f` |  |  |  |
 | enterCombatDirectionalHoverSpeed | `float` | `0.05f` |  |  |  |
 | enterCombatDirectionalHoverRequireStopped | `bool` |  |  |  |  |
@@ -1310,23 +1349,23 @@ In the published mods: A-10 & Su-25 (own copy), C-130 & C-295, Harrier (own copy
 | combatDirectionalHoverAlignStopAngle | `float` | `4f` |  |  |  |
 | canBeAttackTargetWhenAirborne | `bool` | `true` |  |  |  |
 | attackTargetPriorityFactor | `float` | `1f` |  |  |  |
-| takeoffTicks | `int` | `120` | `230` to `260` | `230`: C295_Transport; `240`: Frogfoot_Jet, Warthog_Jet +2; `260`: Hercules_Transport |  |
-| landingTicks | `int` | `120` | `220` to `240` | `220`: Frogfoot_Jet, Warthog_Jet +3; `240`: Hercules_Transport |  |
+| takeoffTicks | `int` | `120` | `200` to `260` | `200`: PC12_Transport; `240`: Frogfoot_Jet, Warthog_Jet +2; `260`: Hercules_Transport; 1 more value |  |
+| landingTicks | `int` | `120` | `190` to `240` | `190`: PC12_Transport; `220`: Frogfoot_Jet, Warthog_Jet +3; `240`: Hercules_Transport |  |
 | takeoffDrawCurve | `AircraftProgressCurve` |  |  |  |  |
 | landingDrawCurve | `AircraftProgressCurve` |  |  |  |  |
-| takeoffMoveStartProgress | `float` | `0.35f` | `0.35` | `0.35`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| landingApproachMaxDistance | `float` | `8f` | `8` | `8`: Frogfoot_Jet, Warthog_Jet +4 |  |
+| takeoffMoveStartProgress | `float` | `0.35f` | `0.35` | `0.35`: Frogfoot_Jet, Warthog_Jet +5 |  |
+| landingApproachMaxDistance | `float` | `8f` | `6` to `8` | `6`: PC12_Transport; `8`: Frogfoot_Jet, Warthog_Jet +4 |  |
 | landingApproachSafetyTicks | `int` | `15` |  |  |  |
 | landingTouchdownRadius | `float` | `0.05f` |  |  |  |
-| landingAlignmentHoldDrawProgress | `float` | `0.08f` | `0.2` | `0.2`: Frogfoot_Jet, Warthog_Jet +4 |  |
+| landingAlignmentHoldDrawProgress | `float` | `0.08f` | `0.2` | `0.2`: Frogfoot_Jet, Warthog_Jet +5 |  |
 | landingAlignmentHoldSmoothTicks | `float` | `12f` |  |  |  |
-| rotorStartupTicks | `int` | `180` | `180` to `240` | `180`: Frogfoot_Jet, Warthog_Jet +2; `240`: C295_Transport, Hercules_Transport |  |
-| rotorShutdownTicks | `int` | `240` | `240` to `300` | `240`: Frogfoot_Jet, Warthog_Jet +2; `300`: C295_Transport, Hercules_Transport |  |
-| rotorReadyThreshold | `float` | `0.85f` | `0.98` | `0.98`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| rotorSustainerStartDelayTicks | `int` |  | `90` | `90`: C295_Transport, Hercules_Transport |  |
-| rotorSustainerFadeInTicks | `int` |  | `360` | `360`: C295_Transport, Hercules_Transport |  |
-| rotorSustainerFadeOutTicks | `int` |  | `120` to `300` | `120`: Frogfoot_Jet, Warthog_Jet +2; `300`: C295_Transport, Hercules_Transport |  |
-| rotorSustainerDef | `SoundDef` |  | `C295_EngineLoop`, `Hercules_EngineLoop` | `C295_EngineLoop`: C295_Transport; `Hercules_EngineLoop`: Hercules_Transport |  |
+| rotorStartupTicks | `int` | `180` | `180` to `240` | `180`: Frogfoot_Jet, Warthog_Jet +2; `200`: PC12_Transport; `240`: C295_Transport, Hercules_Transport |  |
+| rotorShutdownTicks | `int` | `240` | `240` to `300` | `240`: Frogfoot_Jet, Warthog_Jet +2; `260`: PC12_Transport; `300`: C295_Transport, Hercules_Transport |  |
+| rotorReadyThreshold | `float` | `0.85f` | `0.98` | `0.98`: Frogfoot_Jet, Warthog_Jet +5 |  |
+| rotorSustainerStartDelayTicks | `int` |  | `90` | `90`: C295_Transport, Hercules_Transport +1 |  |
+| rotorSustainerFadeInTicks | `int` |  | `300` to `360` | `300`: PC12_Transport; `360`: C295_Transport, Hercules_Transport |  |
+| rotorSustainerFadeOutTicks | `int` |  | `120` to `300` | `120`: Frogfoot_Jet, Warthog_Jet +2; `260`: PC12_Transport; `300`: C295_Transport, Hercules_Transport |  |
+| rotorSustainerDef | `SoundDef` |  | `C295_EngineLoop`, `Hercules_EngineLoop`, `PC12_EngineLoop` | `C295_EngineLoop`: C295_Transport; `Hercules_EngineLoop`: Hercules_Transport; `PC12_EngineLoop`: PC12_Transport |  |
 | flightRotorSustainerDef | `SoundDef` |  | 4 different values | `Frogfoot_EngineLoop`: Frogfoot_Jet; `Warthog_EngineLoop`: Warthog_Jet; `Harrier_EngineLoop`: Harrier_Jet; 1 more value |  |
 | rotorSustainerMinVolume | `float` | `0.05f` |  |  |  |
 | rotorSustainerMaxVolume | `float` | `1f` |  |  |  |
@@ -1335,8 +1374,8 @@ In the published mods: A-10 & Su-25 (own copy), C-130 & C-295, Harrier (own copy
 | rotorSustainerMaxPitch | `float` | `1.08f` | `1.05` | `1.05`: Frogfoot_Jet, Warthog_Jet +2 |  |
 | rotorSustainerPitchSpeedForMax | `float` | `0.4f` | `0.27` to `0.3` | `0.27`: Warthog_Jet, Prowler_Jet; `0.3`: Frogfoot_Jet, Harrier_Jet |  |
 | rotorSustainerPitchSmoothTicks | `float` | `30f` |  |  |  |
-| arrivalRadius | `float` | `0.15f` | `0.05` | `0.05`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| fuelConsumptionPerTick | `float` | `0.01f` | `0.012` to `0.02` | `0.012`: Warthog_Jet; `0.0167`: Frogfoot_Jet, Harrier_Jet +1; `0.02`: Hercules_Transport; 1 more value |  |
+| arrivalRadius | `float` | `0.15f` | `0.05` | `0.05`: Frogfoot_Jet, Warthog_Jet +5 |  |
+| fuelConsumptionPerTick | `float` | `0.01f` | `0.001` to `0.02` | `0.001`: PC12_Transport; `0.0167`: Frogfoot_Jet, Harrier_Jet +1; `0.02`: Hercules_Transport; 2 more values |  |
 | landingCollisionDamageFactor | `float` | `1f` |  |  |  |
 | takeoffGizmoOrder | `float` |  |  |  |  |
 | landGizmoOrder | `float` |  |  |  |  |
@@ -1344,8 +1383,8 @@ In the published mods: A-10 & Su-25 (own copy), C-130 & C-295, Harrier (own copy
 | formationSpacing | `float` | `-1f` |  |  |  |
 | formationExtraSpacing | `float` | `1f` |  |  |  |
 | formationMaxColumns | `int` |  |  |  |  |
-| flightDrawScale | `float` | `1.15f` | `1.12` to `1.2` | `1.12`: C295_Transport, Hercules_Transport; `1.2`: Frogfoot_Jet, Warthog_Jet +2 |  |
-| flightJitterAmplitude | `Vector2` | `new Vector2(0.04f, 0.04f)` | `(0.3, 0.3)`, `(0.2, 0.2)` | `(0.3, 0.3)`: Frogfoot_Jet, Warthog_Jet +2; `(0.2, 0.2)`: C295_Transport, Hercules_Transport |  |
+| flightDrawScale | `float` | `1.15f` | `1.12` to `1.2` | `1.12`: C295_Transport, Hercules_Transport +1; `1.2`: Frogfoot_Jet, Warthog_Jet +2 |  |
+| flightJitterAmplitude | `Vector2` | `new Vector2(0.04f, 0.04f)` | `(0.3, 0.3)`, `(0.2, 0.2)` | `(0.3, 0.3)`: Frogfoot_Jet, Warthog_Jet +2; `(0.2, 0.2)`: C295_Transport, Hercules_Transport +1 |  |
 | flightJitterTargetIntervalTicks | `int` | `90` |  |  |  |
 | flightJitterSmoothTimeTicks | `float` | `45f` |  |  |  |
 | flightJitterMaxSpeed | `float` | `0.004f` |  |  |  |
@@ -1354,23 +1393,35 @@ In the published mods: A-10 & Su-25 (own copy), C-130 & C-295, Harrier (own copy
 | flightAngleJitterSmoothTimeTicks | `float` | `45f` |  |  |  |
 | flightAngleJitterMaxSpeed | `float` | `0.08f` |  |  |  |
 | textureMode | `AircraftTextureMode` |  |  |  |  |
-| takeoffSoundDef | `SoundDef` |  | 5 different values | `Frogfoot_TakeOff`: Frogfoot_Jet; `Warthog_TakeOff`: Warthog_Jet; `Prowler_TakeOff`: Prowler_Jet; 2 more values |  |
-| landingSoundDef | `SoundDef` |  | `C295_Landing`, `Hercules_Landing` | `C295_Landing`: C295_Transport; `Hercules_Landing`: Hercules_Transport |  |
+| takeoffSoundDef | `SoundDef` |  | 6 different values | `Frogfoot_TakeOff`: Frogfoot_Jet; `Warthog_TakeOff`: Warthog_Jet; `Prowler_TakeOff`: Prowler_Jet; 3 more values |  |
+| landingSoundDef | `SoundDef` |  | `C295_Landing`, `Hercules_Landing`, `PC12_Landing` | `C295_Landing`: C295_Transport; `Hercules_Landing`: Hercules_Transport; `PC12_Landing`: PC12_Transport |  |
 | engineSoundDef | `SoundDef` |  |  |  |  |
-| bodyAltitudeOffset | `float` |  | `0.02` | `0.02`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| drawShadow | `bool` | `true` | `true` | `true`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| shadowTexturePath | `string` |  | 6 different values | `Frogfoot/Shadow`: Frogfoot_Jet; `Warthog/Shadow`: Warthog_Jet; `Harrier/Shadow`: Harrier_Jet; 3 more values |  |
-| shadowScale | `float` | `1f` | `1` | `1`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| shadowAlpha | `float` | `0.35f` | `1` | `1`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| shadowOffsetX | `float` | `0.45f` | `-0.4` to `-0.3` | `-0.4`: Hercules_Transport; `-0.3`: Frogfoot_Jet, Warthog_Jet +3 |  |
-| shadowOffsetZ | `float` | `-0.45f` | `-0.4` to `-0.3` | `-0.4`: Hercules_Transport; `-0.3`: Frogfoot_Jet, Warthog_Jet +3 |  |
-| syncShadowWithSun | `bool` | `true` | `true` | `true`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| shadowSunOffsetFactor | `float` | `0.08f` | `1.3` | `1.3`: Frogfoot_Jet, Warthog_Jet +4 |  |
+| bodyAltitudeOffset | `float` |  | `0.02` | `0.02`: Frogfoot_Jet, Warthog_Jet +5 |  |
+| drawShadow | `bool` | `true` | `true` | `true`: Frogfoot_Jet, Warthog_Jet +5 |  |
+| shadowTexturePath | `string` |  | 7 different values | `Frogfoot/Shadow`: Frogfoot_Jet; `Warthog/Shadow`: Warthog_Jet; `Harrier/Shadow`: Harrier_Jet; 4 more values |  |
+| shadowScale | `float` | `1f` | `1` | `1`: Frogfoot_Jet, Warthog_Jet +5 |  |
+| shadowAlpha | `float` | `0.35f` | `1` | `1`: Frogfoot_Jet, Warthog_Jet +5 |  |
+| shadowOffsetX | `float` | `0.45f` | `-0.4` to `-0.3` | `-0.4`: Hercules_Transport; `-0.3`: Frogfoot_Jet, Warthog_Jet +4 |  |
+| shadowOffsetZ | `float` | `-0.45f` | `-0.4` to `-0.3` | `-0.4`: Hercules_Transport; `-0.3`: Frogfoot_Jet, Warthog_Jet +4 |  |
+| syncShadowWithSun | `bool` | `true` | `true` | `true`: Frogfoot_Jet, Warthog_Jet +5 |  |
+| shadowSunOffsetFactor | `float` | `0.08f` | `1.3` | `1.3`: Frogfoot_Jet, Warthog_Jet +5 |  |
 | shadowSunStretchFactor | `float` | `0.04f` |  |  |  |
 | shadowMaxStretch | `float` | `1.8f` |  |  |  |
-| rotors | `List<AircraftRotorProperties>` | `new List<AircraftRotorProperties>()` | 1 entry | C295_Transport, Hercules_Transport |  |
+| rotors | `List<AircraftRotorProperties>` | `new List<AircraftRotorProperties>()` | 1 entry | C295_Transport, Hercules_Transport, PC12_Transport |  |
 | effects | `List<AircraftEffectProperties>` | `new List<AircraftEffectProperties>()` |  |  |  |
 | weapons | `List<AircraftWeaponProperties>` | `new List<AircraftWeaponProperties>()` |  |  |  |
+
+#### `VTOLSupplemental.FixedWing.BushStripExtension`
+
+Kind: def extension. File: `Source/VTOLSupplemental/FixedWing/BushStrips.cs`.
+
+In the published mods: C-130 & C-295.
+
+| Field | Type | Default | Published values | Examples | Notes |
+|---|---|---|---|---|---|
+| gearNodes | `List<string>` |  | 2 items | `[C295_RoughFieldGear, C295_Skis]`: C295_Transport; `[Hercules_RoughFieldGear, Hercules_Sk…`: Hercules_Transport; `[PC12_RoughFieldGear, PC12_Skis]`: PC12_Transport |  |
+| skiNodes | `List<string>` |  | 1 item | `[C295_Skis]`: C295_Transport; `[Hercules_Skis]`: Hercules_Transport; `[PC12_Skis]`: PC12_Transport |  |
+| maxSnowDepth | `float` | `0.3f` | `0.3` | `0.3`: C295_Transport, Hercules_Transport +1 |  |
 
 #### `VTOLSupplemental.FixedWing.CompProperties_VtolAirborneMoveBlocker`
 
@@ -1445,10 +1496,10 @@ In the published mods: A-10 & Su-25 (own copy), C-130 & C-295, Prowler (own copy
 
 | Field | Type | Default | Published values | Examples | Notes |
 |---|---|---|---|---|---|
-| sources | `List<Vector2>` | `new List<Vector2>()` | 2 to 4 items | `[(-0.48, -2.06), (0.46, -2.06)]`: Frogfoot_Jet; `[(-0.84, -2.72), (0.85, -2.72)]`: Warthog_Jet; `[(-0.57, -0.95), (0.54, -0.95)]`: Prowler_Jet; 2 more values | Propeller positions in cells from the vehicle centre, nose up (x starboard, y forward). |
-| length | `float` | `4f` | `7` to `8` | `7`: Frogfoot_Jet, Warthog_Jet +2; `8`: Hercules_Transport | How far aft of a propeller puffs start, in cells (the slipstream). |
-| spread | `float` | `22f` | `16` to `18` | `16`: Frogfoot_Jet, Warthog_Jet +2; `18`: Hercules_Transport | Half-angle of the slipstream cone, degrees either side of dead aft. |
-| intensity | `float` | `1f` | `0.8` to `1` | `0.8`: Frogfoot_Jet, Warthog_Jet +1; `0.9`: C295_Transport; `1`: Hercules_Transport | Overall density multiplier. |
+| sources | `List<Vector2>` | `new List<Vector2>()` | 1 to 4 items | `[(-0.48, -2.06), (0.46, -2.06)]`: Frogfoot_Jet; `[(-0.84, -2.72), (0.85, -2.72)]`: Warthog_Jet; `[(-0.57, -0.95), (0.54, -0.95)]`: Prowler_Jet; 3 more values | Propeller positions in cells from the vehicle centre, nose up (x starboard, y forward). |
+| length | `float` | `4f` | `4` to `8` | `4`: PC12_Transport; `7`: Frogfoot_Jet, Warthog_Jet +2; `8`: Hercules_Transport | How far aft of a propeller puffs start, in cells (the slipstream). |
+| spread | `float` | `22f` | `8` to `18` | `8`: PC12_Transport; `16`: Frogfoot_Jet, Warthog_Jet +2; `18`: Hercules_Transport | Half-angle of the slipstream cone, degrees either side of dead aft. |
+| intensity | `float` | `1f` | `0.7` to `1` | `0.7`: PC12_Transport; `0.8`: Frogfoot_Jet, Warthog_Jet +1; `1`: Hercules_Transport; 1 more value | Overall density multiplier. |
 | wheelDust | `bool` | `true` |  |  | Dust kicked up by the wheels on the take-off roll and the landing rollout, and the touchdown puff. |
 
 #### `VTOLSupplemental.FixedWing.FixedWingProperties`
@@ -1461,25 +1512,26 @@ In the published mods: A-10 & Su-25 (own copy), C-130 & C-295, Harrier (own copy
 
 | Field | Type | Default | Published values | Examples | Notes |
 |---|---|---|---|---|---|
-| runwayLength | `int` | `40` | `24` to `50` | `24`: Harrier_Jet; `36`: Warthog_Jet, Prowler_Jet; `50`: Hercules_Transport; 2 more values |  |
-| runwayWidth | `int` | `7` | `5` to `7` | `5`: Harrier_Jet, C295_Transport; `7`: Frogfoot_Jet, Warthog_Jet +2 |  |
-| groundAcceleration | `float` | `0.003f` | `0.0008` to `0.00146` | `0.0008`: Harrier_Jet; `0.0012`: Hercules_Transport; `0.00146`: Frogfoot_Jet, Warthog_Jet +1; 1 more value |  |
-| rotateSpeed | `float` | `0.30f` | `0.165` to `0.27` | `0.165`: C295_Transport; `0.17`: Harrier_Jet; `0.27`: Frogfoot_Jet, Warthog_Jet +1; 1 more value |  |
-| minAirspeed | `float` | `0.28f` | `0.095` to `0.15` | `0.095`: C295_Transport; `0.13`: Warthog_Jet, Prowler_Jet; `0.15`: Harrier_Jet; 2 more values |  |
-| cruiseSpeed | `float` | `0.45f` | `0.18` to `0.24` | `0.18`: C295_Transport, Hercules_Transport; `0.21`: Warthog_Jet, Prowler_Jet; `0.24`: Frogfoot_Jet; 1 more value |  |
-| maxSpeed | `float` | `0.60f` | `0.22` to `0.3` | `0.22`: C295_Transport, Hercules_Transport; `0.27`: Warthog_Jet, Prowler_Jet; `0.3`: Frogfoot_Jet, Harrier_Jet |  |
-| airAcceleration | `float` | `0.004f` | `0.0012` to `0.002` | `0.0012`: Hercules_Transport; `0.0018`: Warthog_Jet, Prowler_Jet; `0.002`: Frogfoot_Jet, Harrier_Jet; 1 more value |  |
-| maxTurnRate | `float` | `2f` | `0.55` to `1` | `0.55`: Hercules_Transport; `0.72`: C295_Transport; `1`: Frogfoot_Jet, Warthog_Jet +1; 1 more value |  |
-| orbitRadius | `float` | `16f` | `16` to `20` | `16`: Frogfoot_Jet, Warthog_Jet +3; `20`: Hercules_Transport |  |
-| orbitSpeed | `float` | `0.40f` | `0.115` to `0.18` | `0.115`: C295_Transport; `0.16`: Warthog_Jet, Prowler_Jet; `0.18`: Frogfoot_Jet, Harrier_Jet; 1 more value |  |
-| orbitClockwise | `bool` | `true` | `true` | `true`: Frogfoot_Jet, Warthog_Jet +4 |  |
-| climbTicks | `int` | `120` | `110` to `150` | `110`: Harrier_Jet; `120`: Frogfoot_Jet, Warthog_Jet +1; `150`: Hercules_Transport; 1 more value |  |
-| approachLength | `float` | `30f` | `30` to `62` | `30`: Harrier_Jet; `44`: Frogfoot_Jet, Warthog_Jet +1; `62`: Hercules_Transport; 1 more value |  |
+| runwayLength | `int` | `40` | `24` to `50` | `24`: Harrier_Jet; `36`: Warthog_Jet, Prowler_Jet +1; `50`: Hercules_Transport; 2 more values |  |
+| runwayWidth | `int` | `7` | `5` to `7` | `5`: Harrier_Jet, C295_Transport +1; `7`: Frogfoot_Jet, Warthog_Jet +2 |  |
+| groundAcceleration | `float` | `0.003f` | `0.0008` to `0.00146` | `0.0008`: Harrier_Jet; `0.0013`: C295_Transport, PC12_Transport; `0.00146`: Frogfoot_Jet, Warthog_Jet +1; 1 more value |  |
+| rotateSpeed | `float` | `0.30f` | `0.14` to `0.27` | `0.14`: PC12_Transport; `0.15`: C295_Transport; `0.27`: Frogfoot_Jet, Warthog_Jet +1; 2 more values |  |
+| minAirspeed | `float` | `0.28f` | `0.08` to `0.15` | `0.08`: PC12_Transport; `0.13`: Warthog_Jet, Prowler_Jet; `0.15`: Harrier_Jet; 3 more values |  |
+| cruiseSpeed | `float` | `0.45f` | `0.155` to `0.24` | `0.155`: C295_Transport; `0.21`: Warthog_Jet, Prowler_Jet; `0.24`: Frogfoot_Jet; 3 more values |  |
+| maxSpeed | `float` | `0.60f` | `0.19` to `0.3` | `0.19`: C295_Transport; `0.27`: Warthog_Jet, Prowler_Jet; `0.3`: Frogfoot_Jet, Harrier_Jet; 2 more values |  |
+| airAcceleration | `float` | `0.004f` | `0.0012` to `0.002` | `0.0012`: Hercules_Transport; `0.0018`: Warthog_Jet, Prowler_Jet; `0.002`: Frogfoot_Jet, Harrier_Jet; 2 more values |  |
+| maxTurnRate | `float` | `2f` | `0.55` to `1` | `0.55`: Hercules_Transport; `0.9`: Harrier_Jet, PC12_Transport; `1`: Frogfoot_Jet, Warthog_Jet +1; 1 more value |  |
+| orbitRadius | `float` | `16f` | `12` to `20` | `12`: PC12_Transport; `16`: Frogfoot_Jet, Warthog_Jet +3; `20`: Hercules_Transport |  |
+| scout | `ScoutPermission` | `ScoutPermission.Auto` |  |  | 07b: the Scout button. Auto gives it to aircraft on the transport evasion slider (FixedWingScout). |
+| orbitSpeed | `float` | `0.40f` | `0.105` to `0.18` | `0.105`: PC12_Transport; `0.16`: Warthog_Jet, Prowler_Jet; `0.18`: Frogfoot_Jet, Harrier_Jet; 2 more values |  |
+| orbitClockwise | `bool` | `true` | `true` | `true`: Frogfoot_Jet, Warthog_Jet +5 |  |
+| climbTicks | `int` | `120` | `110` to `150` | `110`: Harrier_Jet; `120`: Frogfoot_Jet, Warthog_Jet +2; `150`: Hercules_Transport; 1 more value |  |
+| approachLength | `float` | `30f` | `30` to `62` | `30`: Harrier_Jet; `44`: Frogfoot_Jet, Warthog_Jet +1; `62`: Hercules_Transport; 2 more values |  |
 | approachSpeed | `float` | `-1f` |  |  | 03u: airspeed on final approach (cells a tick); 0 or less = the old rule, max(minAirspeed, rotateSpeed). A heavy jet lands slower than it rotates, and needs the slower approach to settle onto the glide in time. |
 | ApproachSpeed | `float` | `> approachSpeed > 0f ? Mathf.Max(minAirspeed, approachSpe...` |  |  |  |
 | landingRolloutCells | `float` |  |  |  | 03k (short rollout, from the Prowler): stop this many cells after touchdown instead of braking over the whole runway (0 = the whole runway). Mechanic VSF_ShortRolloutAndRoughFieldGear. |
-| roughFieldGearNode | `string` |  |  |  | 03k (rough-field gear, from the Su-25): with this upgrade node fitted, runway cells may be dry natural ground colonists can walk on (soil, gravel, sand), not only floors or smoothed stone. Marsh, mud and water still don't count. Empty = no such gear. Mechanic VSF_ShortRolloutAndRoughFieldGear. |
-| brakeDeceleration | `float` | `0.005f` | `0.004` to `0.005` | `0.004`: C295_Transport, Hercules_Transport; `0.0045`: Frogfoot_Jet, Warthog_Jet +1; `0.005`: Harrier_Jet |  |
+| roughFieldGearNode | `string` |  | `C295_RoughFieldGear`, `Hercules_RoughFieldGear`, `PC12_RoughFieldGear` | `C295_RoughFieldGear`: C295_Transport; `Hercules_RoughFieldGear`: Hercules_Transport; `PC12_RoughFieldGear`: PC12_Transport | 03k (rough-field gear, from the Su-25): with this upgrade node fitted, runway cells may be dry natural ground colonists can walk on (soil, gravel, sand), not only floors or smoothed stone. Marsh, mud and water still don't count. Empty = no such gear. Mechanic VSF_ShortRolloutAndRoughFieldGear. |
+| brakeDeceleration | `float` | `0.005f` | `0.004` to `0.005` | `0.004`: C295_Transport, Hercules_Transport +1; `0.0045`: Frogfoot_Jet, Warthog_Jet +1; `0.005`: Harrier_Jet |  |
 
 #### `VTOLSupplemental.FixedWing.FloatWakeExtension`
 
@@ -1535,7 +1587,7 @@ In the published mods: C-130 & C-295.
 
 | Field | Type | Default | Published values | Examples | Notes |
 |---|---|---|---|---|---|
-| width | `float` | `7f` | CE: `11` to `15` | `11` (CE): C295_Transport; `15` (CE): Hercules_Transport |  |
+| width | `float` | `7f` | CE: `5` to `15` | `11` (CE): C295_Transport; `15` (CE): Hercules_Transport; `5` (CE): PC12_Transport |  |
 
 #### `VTOLSupplemental.FixedWing.Mechanics.FwaOneOuterPartExtension`
 
@@ -1557,29 +1609,29 @@ In the published mods: C-130 & C-295.
 
 | Field | Type | Default | Published values | Examples | Notes |
 |---|---|---|---|---|---|
-| engineComponentKeys | `List<string>` | `new List<string> { "Engine" }` | 2 to 4 items | `[EnginePort, EngineStarboard]`: C295_Transport; `[EngineOuterPort, EngineInnerPort, En…`: Hercules_Transport | The engines (component keys). Two on the Warthog: it can taxi and fly on either one. |
+| engineComponentKeys | `List<string>` | `new List<string> { "Engine" }` | 1 to 4 items | `[EnginePort, EngineStarboard]`: C295_Transport; `[EngineOuterPort, EngineInnerPort, En…`: Hercules_Transport; `[Engine]`: PC12_Transport | The engines (component keys). Two on the Warthog: it can taxi and fly on either one. |
 | frontNozzles | `List<Vector2>` | `new List<Vector2>()` |  |  |  |
 | rearNozzles | `List<Vector2>` | `new List<Vector2>()` |  |  |  |
-| nozzleFlameSize | `float` | `0.7f` | `0` | `0`: C295_Transport, Hercules_Transport |  |
+| nozzleFlameSize | `float` | `0.7f` | `0` | `0`: C295_Transport, Hercules_Transport +1 |  |
 | plumeBack | `float` | `0.35f` |  |  | How far behind each rear nozzle the glow sits: plumeBack at idle plus plumeBackPerThrottle at full power (cells). The Harrier's 0.35 + 0.4 put the A-10's glow under its tailplane, so the A-10 keeps it right at the exhaust, in the gap before the tail. |
 | plumeBackPerThrottle | `float` | `0.4f` |  |  |  |
-| nozzleGlowSize | `float` | `0f` | `0` | `0`: C295_Transport, Hercules_Transport | The size of the dull glow on each rear nozzle (0 = none). |
+| nozzleGlowSize | `float` | `0f` | `0` | `0`: C295_Transport, Hercules_Transport +1 | The size of the dull glow on each rear nozzle (0 = none). |
 | nozzleGlowAlpha | `float` | `0.4f` |  |  | Strength of that glow at full power (0 to 1). |
 | groundGlowFactor | `float` | `0.8f` |  |  | Nozzle glow brightness, as a share of the base glow: on the ground with the engines running (idling, taxiing, spooling), on the take-off roll, and in the air (climb-out, flight, landing). |
 | takeoffRollGlowFactor | `float` | `1.15f` |  |  |  |
 | flightGlowFactor | `float` | `1f` |  |  |  |
-| shimmerLength | `float` | `0f` | `0` | `0`: C295_Transport, Hercules_Transport | How far the heat shimmer trails behind each rear nozzle, in cells (0 = none). |
+| shimmerLength | `float` | `0f` | `0` | `0`: C295_Transport, Hercules_Transport +1 | How far the heat shimmer trails behind each rear nozzle, in cells (0 = none). |
 | shimmerWidth | `float` | `0.6f` |  |  | The shimmer's width just behind the nozzle; it spreads to about twice this at its end. |
 | shimmerAlpha | `float` | `0.25f` |  |  | Strength of the shimmer at full power (0 to 1). |
-| washRadius | `float` | `3.5f` | `5` to `6` | `5`: C295_Transport; `6`: Hercules_Transport |  |
-| washIntensity | `float` | `1f` | `1.1` to `1.2` | `1.1`: C295_Transport; `1.2`: Hercules_Transport |  |
+| washRadius | `float` | `3.5f` | `3` to `6` | `3`: PC12_Transport; `5`: C295_Transport; `6`: Hercules_Transport |  |
+| washIntensity | `float` | `1f` | `0.8` to `1.2` | `0.8`: PC12_Transport; `1.1`: C295_Transport; `1.2`: Hercules_Transport |  |
 | roughLandingDamageFactor | `float` | `2f` |  |  | Multiplies the framework's rough-landing hull damage (touchdown and trees in the rollout). |
 | roughLandingWrecksEngine | `bool` | `true` |  |  | A rough landing leaves the engine at 0 health, to be repaired before the aircraft can taxi or fly. |
 | hitSpreadChance | `float` | `0.4f` |  |  | From the Prowler (with and without CE): chance a hit goes to a component other than the airframe (HitSpread.cs); 0 = Vehicle Framework's own rule. |
-| hitSpreadBodyKey | `string` | `"Body"` | `Body` | `Body`: C295_Transport, Hercules_Transport |  |
+| hitSpreadBodyKey | `string` | `"Body"` | `Body` | `Body`: C295_Transport, Hercules_Transport +1 |  |
 | strayHitMask | `List<string>` |  |  |  | Without CE, a shot at the jet that rolls a miss still hits it when it is aimed into a cell the drawn airframe covers, with that cell's cover as the chance (StrayHits.cs). One row per cell, nose row first, a digit 0 (none) to 9 (all) per cell; centred on the sprite (ArtSource/stray_mask.py). |
 | strayHitFactor | `float` | `1f` |  |  |  |
-| defaultStrayCover | `float` | `0.5f` | `0.5` | `0.5`: C295_Transport, Hercules_Transport | 20d: without a strayHitMask, the cover of every footprint cell (0 = no stray hits). |
+| defaultStrayCover | `float` | `0.5f` | `0.5` | `0.5`: C295_Transport, Hercules_Transport +1 | 20d: without a strayHitMask, the cover of every footprint cell (0 = no stray hits). |
 | lowTechImmuneUpTo | `RimWorld.TechLevel` | `RimWorld.TechLevel.Medieval` |  |  | Without CE, hits from weapons of this tech level or below (and bare hands) do nothing; Undefined turns it off. |
 | roughLandingBlastRadius | `float` | `1.9f` |  |  | The small explosion on a rough touchdown (radius in cells; blast damage to things nearby, not the jet). |
 | roughLandingBlastDamage | `int` | `8` |  |  |  |
@@ -1590,23 +1642,23 @@ In the published mods: C-130 & C-295.
 | engineFireBelow | `float` | `0.2f` |  |  |  |
 | airframeSmokeBelow | `float` | `0.5f` |  |  |  |
 | airframeHeavyBelow | `float` | `0.35f` |  |  |  |
-| crashRadius | `float` | `2.9f` | `3.9` to `4.9` | `3.9`: C295_Transport; `4.9`: Hercules_Transport |  |
-| crashDamage | `int` | `30` | `35` to `40` | `35`: C295_Transport; `40`: Hercules_Transport |  |
+| crashRadius | `float` | `2.9f` | `2.2` to `4.9` | `2.2`: PC12_Transport; `3.9`: C295_Transport; `4.9`: Hercules_Transport |  |
+| crashDamage | `int` | `30` | `25` to `40` | `25`: PC12_Transport; `35`: C295_Transport; `40`: Hercules_Transport |  |
 | crashFireChance | `float` | `0.8f` |  |  |  |
 | crashLandingHullDamage | `float` | `0.15f` |  |  | Hull damage of a crash landing after the cockpit is lost, as a fraction of the jet's hit points. |
 | crashLandingPartDamageMin | `float` | `0.2f` |  |  | Share of its full health every working part loses in a crash landing (a random amount between the two). |
 | crashLandingPartDamageMax | `float` | `0.3f` |  |  |  |
-| cockpitComponentKey | `string` | `"Cockpit"` | `Cockpit` | `Cockpit`: C295_Transport, Hercules_Transport |  |
+| cockpitComponentKey | `string` | `"Cockpit"` | `Cockpit` | `Cockpit`: C295_Transport, Hercules_Transport +1 |  |
 | pacifistsOffWeaponSeats | `bool` | `true` |  |  | 20d (Prowler 06zg): pawns incapable of violence can't take a gunner's seat (CrewSeats.cs). |
-| standardLoadoutNode | `string` |  | `C295_PaintGrey`, `Hercules_PaintGrey` | `C295_PaintGrey`: C295_Transport; `Hercules_PaintGrey`: Hercules_Transport | 20d (A-10 Cannon Only): the upgrade node that counts as fitted when no other loadout is (UpgradeTree.cs). |
+| standardLoadoutNode | `string` |  | `C295_PaintGrey`, `Hercules_PaintGrey`, `PC12_PaintGrey` | `C295_PaintGrey`: C295_Transport; `Hercules_PaintGrey`: Hercules_Transport; `PC12_PaintGrey`: PC12_Transport | 20d (A-10 Cannon Only): the upgrade node that counts as fitted when no other loadout is (UpgradeTree.cs). |
 | armourFuelNodes | `List<string>` | `new List<string>()` |  |  | 20d (A-10/Harrier Plasteel Armour): upgrade nodes that raise local-map fuel burn by armourFuelFactor (ArmourFuel.cs). |
 | armourFuelFactor | `float` | `1.15f` |  |  |  |
-| cookOffComponentKey | `string` | `"Body"` | `Body` | `Body`: C295_Transport, Hercules_Transport |  |
-| cookOffBelow | `float` | `0.2f` | `0.1` | `0.1`: C295_Transport, Hercules_Transport |  |
-| cookOffTicks | `int` | `360` | `420` | `420`: C295_Transport, Hercules_Transport |  |
-| cookOffRadius | `float` | `4.9f` | `5.4` to `6.9` | `5.4`: C295_Transport; `6.9`: Hercules_Transport |  |
-| cookOffDamage | `int` | `40` | `40` to `45` | `40`: C295_Transport; `45`: Hercules_Transport |  |
-| cookOffFireChance | `float` | `0.5f` | `0.6` | `0.6`: C295_Transport, Hercules_Transport |  |
+| cookOffComponentKey | `string` | `"Body"` | `Body` | `Body`: C295_Transport, Hercules_Transport +1 |  |
+| cookOffBelow | `float` | `0.2f` | `0.1` | `0.1`: C295_Transport, Hercules_Transport +1 |  |
+| cookOffTicks | `int` | `360` | `420` | `420`: C295_Transport, Hercules_Transport +1 |  |
+| cookOffRadius | `float` | `4.9f` | `2.8` to `6.9` | `2.8`: PC12_Transport; `5.4`: C295_Transport; `6.9`: Hercules_Transport |  |
+| cookOffDamage | `int` | `40` | `25` to `45` | `25`: PC12_Transport; `40`: C295_Transport; `45`: Hercules_Transport |  |
+| cookOffFireChance | `float` | `0.5f` | `0.6` | `0.6`: C295_Transport, Hercules_Transport +1 |  |
 | cookOffBlastDamage | `int` | `8` |  |  |  |
 | cookOffCrewHits | `IntRange` | `new IntRange(1, 3)` |  |  | Hits taken by crew thrown clear when it blows up in the air. |
 | cookOffCrewDamage | `FloatRange` | `new FloatRange(4f, 10f)` |  |  |  |
@@ -1698,9 +1750,9 @@ In the published mods: C-130 & C-295 (imported).
 
 | Field | Type | Default | Published values | Examples | Notes |
 |---|---|---|---|---|---|
-| wingSpan | `int` | `23` | `15` to `23` | `15`: C295_Transport; `23`: Hercules_Transport | Width in cells of the strip the wings sweep, centred on the runway. |
+| wingSpan | `int` | `23` | `9.3` to `23` | `9.3`: PC12_Transport; `15`: C295_Transport; `23`: Hercules_Transport | Width in cells of the strip the wings sweep, centred on the runway. |
 | tallFillPercent | `float` | `0.75f` |  |  | Buildings at least this full block the wings (walls 1.0, sandbags 0.65, tables 0.4). |
-| wingAftAlong | `int` | `0` | `0` | `0`: C295_Transport, Hercules_Transport | Where the wing zone starts, in cells ahead of the aircraft's centre: the wings' trailing edge. |
+| wingAftAlong | `int` | `0` | `0` | `0`: C295_Transport, Hercules_Transport +1 | Where the wing zone starts, in cells ahead of the aircraft's centre: the wings' trailing edge. |
 
 #### `VTOLSupplemental.FixedWing.CrashFireExtension`
 
@@ -1732,18 +1784,19 @@ In the published mods: C-130 & C-295 (imported).
 
 | Field | Type | Default | Published values | Examples | Notes |
 |---|---|---|---|---|---|
-| offsets | `List<Vector2>` | `new List<Vector2>()` | 2 to 4 items | `[(-1.925, 2.641), (1.962, 2.641)]`: C295_Transport; `[(-5.838, 3.381), (-2.934, 3.381), (2…`: Hercules_Transport | Hub positions, cells from the body centre (x starboard, y forward), as drawn at full size. |
-| drawSize | `float` | `2.262f` | `2.089` to `2.451` | `2.089`: C295_Transport; `2.451`: Hercules_Transport |  |
-| sharpPath | `string` | `"VSF/FixedWing/Props/Sharp_"` | `C295/Props/Sharp_` | `C295/Props/Sharp_`: C295_Transport |  |
+| offsets | `List<Vector2>` | `new List<Vector2>()` | 1 to 4 items | `[(-1.925, 2.641), (1.962, 2.641)]`: C295_Transport; `[(-5.838, 3.381), (-2.934, 3.381), (2…`: Hercules_Transport; `[(-0.012, 3.856)]`: PC12_Transport | Hub positions, cells from the body centre (x starboard, y forward), as drawn at full size. |
+| drawSize | `float` | `2.262f` | `1.528` to `2.451` | `1.528`: PC12_Transport; `2.089`: C295_Transport; `2.451`: Hercules_Transport |  |
+| sharpPath | `string` | `"VSF/FixedWing/Props/Sharp_"` | `C295/Props/Sharp_`, `PC12/Props/Sharp_` | `C295/Props/Sharp_`: C295_Transport; `PC12/Props/Sharp_`: PC12_Transport |  |
 | sharpFrames | `int` | `12` |  |  |  |
-| blurPath | `string` | `"VSF/FixedWing/Props/Blur_"` | `C295/Props/Blur_` | `C295/Props/Blur_`: C295_Transport |  |
+| blurPath | `string` | `"VSF/FixedWing/Props/Blur_"` | `C295/Props/Blur_`, `PC12/Props/Blur_` | `C295/Props/Blur_`: C295_Transport; `PC12/Props/Blur_`: PC12_Transport |  |
 | blurFrames | `int` | `6` |  |  |  |
-| smoothPath | `string` | `"VSF/FixedWing/Props/Blur_Smooth"` | `C295/Props/Blur_Smooth` | `C295/Props/Blur_Smooth`: C295_Transport |  |
+| smoothPath | `string` | `"VSF/FixedWing/Props/Blur_Smooth"` | `C295/Props/Blur_Smooth`, `PC12/Props/Blur_Smooth` | `C295/Props/Blur_Smooth`: C295_Transport; `PC12/Props/Blur_Smooth`: PC12_Transport |  |
 | smoothBetween | `FloatRange` | `new FloatRange(0.8f, 0.97f)` |  |  | The steady band takes over from the cycling blur between these spin factors. |
-| degreesPerTick | `float` | `40f` | `20` | `20`: C295_Transport | Degrees of propeller turn per tick at full spin (the framework's spin factor, 0 to 1, each tick). |
+| degreesPerTick | `float` | `40f` | `20` to `40` | `20`: C295_Transport; `40`: PC12_Transport | Degrees of propeller turn per tick at full spin (the framework's spin factor, 0 to 1, each tick). |
 | blurBetween | `FloatRange` | `new FloatRange(0.35f, 0.75f)` |  |  | The blur takes over between these spin factors. |
 | altitudeOffset | `float` | `0.05f` |  |  |  |
 | colourTint | `bool` | `true` |  |  | Tint the blades by the sky in colour (true) or by brightness only (the Twin Otter's original look). |
+| mirrored | `List<int>` | `new List<int>()` |  |  | 07a: offsets (by index) whose propeller is drawn mirrored, so it turns the other way, as a mirror image of the others (the A400M's two propellers on each wing turn opposite ways). |
 
 #### `VTOLSupplemental.FixedWing.LandingRollExtension`
 
@@ -1755,8 +1808,8 @@ In the published mods: C-130 & C-295 (imported).
 
 | Field | Type | Default | Published values | Examples | Notes |
 |---|---|---|---|---|---|
-| holdSpeedFactor | `float` | `0.8f` | `0.8` | `0.8`: C295_Transport | Share of the touchdown speed still there when the firm braking starts. |
-| brakeShare | `float` | `0.33f` | `0.33` | `0.33`: C295_Transport | Share of the roll (from touchdown to the stop) spent on the firm braking at the end. |
+| holdSpeedFactor | `float` | `0.8f` | `0.8` | `0.8`: C295_Transport, PC12_Transport | Share of the touchdown speed still there when the firm braking starts. |
+| brakeShare | `float` | `0.33f` | `0.33` | `0.33`: C295_Transport, PC12_Transport | Share of the roll (from touchdown to the stop) spent on the firm braking at the end. |
 
 #### `VTOLSupplemental.FixedWing.StrafeOverWallsExtension`
 
@@ -1782,6 +1835,26 @@ In the published mods: A-10 & Su-25 (own copy), Harrier (own copy).
 |---|---|---|---|---|---|
 | fallTicks | `int` | `84` | `60` to `170` | `60`: CAS_Projectile_Bomb500lb, HFW_Projectile_Bomb500lb; `130`: Frogfoot_Projectile_FAB250Bomb, Warthog_Projectile_Mk84Incendiary +5; `170`: Frogfoot_Projectile_RBK250Bomb, Warthog_Projectile_ClusterBomb; 1 more value |  |
 | easePower | `float` | `3f` | `3` | `3`: CAS_Projectile_Bomb500lb, Frogfoot_Projectile_FAB250Bomb +15 |  |
+
+#### `VTOLSupplemental.FixedWing.TaildraggerExtension`
+
+Kind: def extension. File: `Source/VTOLSupplemental/FixedWing/TaildraggerStance.cs`.
+
+In the published mods: not set yet.
+
+| Field | Type | Default | Published values | Examples | Notes |
+|---|---|---|---|---|---|
+| mainWheels | `float` |  |  |  | The main wheels (the pivot), in cells from the vehicle centre along the body, nose +. |
+| tailWheel | `float` | `-3f` |  |  | The tail wheel, in cells from the vehicle centre (nose +). |
+| tailEnd | `float` | `float.NaN` |  |  | The rearmost drawn point of the tail (the warp narrows the tail toward it). Default: the tail wheel. |
+| pitch | `float` | `12f` |  |  | Nose-up pitch sitting on the ground, in degrees. |
+| warp | `float` |  |  |  | Strength of the optional depth warp of the body: 0 (default) draws the body as is and only the shadow shows the stance; 1 = tail 7% shorter and up to 8% narrower, nose 3% larger, with the pitch's foreshortening. |
+| pivotHeight | `float` | `0.8f` |  |  | Height of the airframe over the main wheels, in cells. The lower, the sooner the tail's shadow meets the tail and the further the nose's shadow falls out. |
+| tailLiftStart | `float` | `0.2f` |  |  | Share of the rotate speed at which the tail starts to lift on the take-off roll, and is level. |
+| tailLiftEnd | `float` | `0.55f` |  |  |  |
+| settleSeconds | `float` | `1f` |  |  | Fastest change of the stance: seconds for the full pitch. |
+| upgradeNode | `string` |  |  |  | Only while this upgrade node is fitted (the wheels, not floats or skis). Empty: always. |
+| TailEnd | `float` | `> float.IsNaN(tailEnd) ? tailWheel : tailEnd` |  |  |  |
 
 #### `VTOLSupplemental.FixedWing.VtolCrewTransferProperties`
 
@@ -1823,6 +1896,7 @@ In the published mods: C-130 & C-295 (own copy).
 | passengerRoles | `List<string>` | `new List<string> { "Passenger" }` |  |  |  |
 | loadmasterRole | `string` | `"Loadmaster"` |  |  | The seat whose crewman runs the drop; empty for none needed. |
 | loadSpacing | `float` | `1f` |  |  | Gap between two loads along the drop line (cells): more loads than fit go on another pass. |
+| vehiclesPerPass | `int` | `0` |  |  | 07a two-vehicle holds: vehicles a pass (0 = as many as fit along the drop line, the rear one first). |
 | minLength | `float` | `4f` |  |  | The drop line: at least this long; a plain click makes one this long per load, up to clickLength. |
 | clickLength | `float` | `24f` |  |  |  |
 | leadIn | `float` | `20f` |  |  | Straight flight before and after the drop line (cells), to line up and to pull away. |
@@ -1860,8 +1934,8 @@ In the published mods: C-130 & C-295 (own copy).
 
 | Field | Type | Default | Published values | Examples | Notes |
 |---|---|---|---|---|---|
-| fuselageWidth | `int` | `7` | `5` to `7` | `5`: C295_Transport_Blueprint; `7`: Hercules_Transport_Blueprint | Cells across the wing axis, centred, that need the def's own terrain affordance. |
-| wingAffordance | `TerrainAffordanceDef` |  | `Light` | `Light`: C295_Transport_Blueprint, Hercules_Transport_Blueprint | What the rest of the footprint (the wings) needs. |
+| fuselageWidth | `int` | `7` | `3` to `7` | `3`: PC12_Transport_Blueprint; `5`: C295_Transport_Blueprint; `7`: Hercules_Transport_Blueprint | Cells across the wing axis, centred, that need the def's own terrain affordance. |
+| wingAffordance | `TerrainAffordanceDef` |  | `Light` | `Light`: C295_Transport_Blueprint, Hercules_Transport_Blueprint +1 | What the rest of the footprint (the wings) needs. |
 
 #### `VTOLSupplemental.Roles.CompProperties_HerculesDev`
 
@@ -1908,10 +1982,10 @@ In the published mods: C-130 & C-295 (own copy).
 | gunshipRetexture | `RetextureDef` |  | 1 different values | `Hercules_Retexture_Gunship`: Hercules_Transport |  |
 | sprayerKey | `string` | `"Hercules_SprayerConversion"` | `C295_SprayerConversion` | `C295_SprayerConversion`: C295_Transport | The sprayer conversion's paint (the transport's own, with the spray booms on the wings). |
 | sprayerRetexture | `RetextureDef` |  | 2 different values | `C295_Retexture_Sprayer`: C295_Transport; `Hercules_Retexture_Sprayer`: Hercules_Transport |  |
-| paints | `List<string>` | `new List<string>()` | 7 to 8 items | `[SEACamo, DesertTan, DesertCamo, Whit…`: C295_Transport; `[SEACamo, DesertTan, DesertCamo, Whit…`: Hercules_Transport | 05w paint schemes (2026-12-06): node Hercules_Paint<scheme>, retextures Hercules_Retexture_<Transport/Gunship/Sprayer>_<scheme>; Grey (no entry) is the def's own body. |
-| paintNodePrefix | `string` | `"Hercules_Paint"` | `C295_Paint` | `C295_Paint`: C295_Transport |  |
-| paintRetexturePrefix | `string` | `"Hercules_Retexture_"` | `C295_Retexture_` | `C295_Retexture_`: C295_Transport | Paint retextures: <prefix><Transport/Gunship/Sprayer>_<scheme> (Kingfisher: C295_Retexture_). A gunship with no retexture of its own in a scheme wears the transport's (the Kingfisher's guns sit in its own doors). |
-| standardNodes | `List<string>` | `new List<string> { "Hercules_StandardCabin" }` | 1 item | `[C295_StandardCabin]`: C295_Transport | 05x (2026-12-06): nodes fitted whenever nothing that rules them out is (the Standard Cabin), as the Chinook's troop seats; the framework's one standard-loadout slot already holds the Grey paint. |
+| paints | `List<string>` | `new List<string>()` | 7 to 8 items | `[SEACamo, DesertTan, DesertCamo, Whit…`: C295_Transport, PC12_Transport; `[SEACamo, DesertTan, DesertCamo, Whit…`: Hercules_Transport | 05w paint schemes (2026-12-06): node Hercules_Paint<scheme>, retextures Hercules_Retexture_<Transport/Gunship/Sprayer>_<scheme>; Grey (no entry) is the def's own body. |
+| paintNodePrefix | `string` | `"Hercules_Paint"` | `C295_Paint`, `PC12_Paint` | `C295_Paint`: C295_Transport; `PC12_Paint`: PC12_Transport |  |
+| paintRetexturePrefix | `string` | `"Hercules_Retexture_"` | `C295_Retexture_`, `PC12_Retexture_` | `C295_Retexture_`: C295_Transport; `PC12_Retexture_`: PC12_Transport | Paint retextures: <prefix><Transport/Gunship/Sprayer>_<scheme> (Kingfisher: C295_Retexture_). A gunship with no retexture of its own in a scheme wears the transport's (the Kingfisher's guns sit in its own doors). |
+| standardNodes | `List<string>` | `new List<string> { "Hercules_StandardCabin" }` | 2 items | `[C295_StandardCabin, C295_StandardGea…`: C295_Transport; `[Hercules_StandardCabin, Hercules_Sta…`: Hercules_Transport; `[PC12_StandardCabin, PC12_StandardGea…`: PC12_Transport | 05x (2026-12-06): nodes fitted whenever nothing that rules them out is (the Standard Cabin), as the Chinook's troop seats; the framework's one standard-loadout slot already holds the Grey paint. |
 | minRadius | `float` | `30f` | `30` | `30`: C295_Transport, Hercules_Transport | Orbit radius (cells), dragged out when the orbit is placed (2026-12-05, option A): held between minRadius (about the tightest turn at orbit speed) and maxRadius; a plain click keeps the last one. |
 | maxRadius | `float` | `70f` | `70` | `70`: C295_Transport, Hercules_Transport |  |
 | defaultRadius | `float` | `40f` | `40` | `40`: C295_Transport, Hercules_Transport |  |
@@ -2164,6 +2238,9 @@ In the published mods: C-130 & C-295 (own copy).
 | residue | `ThingDef` |  | 2 different values | `Hercules_RetardantResidue`: Hercules_FireRetardant; `Hercules_PesticideResidue`: Hercules_Pesticide |  |
 | groundHediff | `HediffDef` |  | `ToxicBuildup` | `ToxicBuildup`: Hercules_Pesticide | Pesticide: anyone on the ground while it is active builds up this much groundHediff a day (fresh ground; less as protectTicks run out), x (1 - toxic environment resistance), steadily, as on polluted ground. |
 | groundDosePerDay | `float` |  | `0.4` | `0.4`: Hercules_Pesticide |  |
+| scooped | `bool` |  |  |  | 06s: filled by scooping water (Scoop.cs), never hauled or drained into drums. |
+| mistFleck | `FleckDef` |  |  |  | 06u: the puffs a run throws as it lets this substance go (null: the sprayer's own mistFleck, else Smoke). Scooped water's are a short white curtain, gone in about a second, so the splash where it lands shows. |
+| cellsPerDrum | `float` |  |  |  | 06s: cells a drum of this covers; 0 = the sprayer's own cellsPerDrum. |
 | iconPath | `string` |  | 5 different values | `Hercules/UI/Substance_AgentOrange`: Hercules_AgentOrange; `Hercules/UI/Substance_FireRetardant`: Hercules_FireRetardant; `Hercules/UI/Substance_Chlorine`: Hercules_Chlorine; 2 more values | Icon for the substance button (the drum's own texture when not set). |
 | effectKey | `string` |  | 5 different values | `Hercules_SprayEffect_AgentOrange`: Hercules_AgentOrange; `Hercules_SprayEffect_FireRetardant`: Hercules_FireRetardant; `Hercules_SprayEffect_Chlorine`: Hercules_Chlorine; 2 more values | Keyed text saying what the substance does. |
 | EffectText | `string` | `> effectKey.NullOrEmpty() ? "" : effectKey.Translate().To...` |  |  |  |
@@ -2196,6 +2273,20 @@ In the published mods: C-130 & C-295 (own copy).
 | lineIconPath | `string` | `"VSF/Roles/UI/SprayLine"` |  |  | 05y line mode (2026-12-06): button icon, shortest line, and the line a plain click lays out. |
 | minLineLength | `float` | `8f` |  |  |  |
 | clickLineLength | `float` | `30f` |  |  |  |
+| builtIn | `bool` |  |  |  | 06s: a tank built into the aircraft, always there (no upgrade node). |
+| salvo | `bool` |  |  |  | 06s: offer the salvo: the whole load let go along a dragged line, salvoWidth cells wide. |
+| salvoWidth | `float` | `8f` |  |  |  |
+| salvoIconPath | `string` | `"VSF/Roles/UI/SprayDrop"` |  |  |  |
+| scoopAgent | `ThingDef` |  |  |  | 06s: fill the tank with this (a scooped substance) by skimming open water (Scoop.cs). Null: no scoop. |
+| scoopLength | `float` | `24f` |  |  | Cells of skimming that fill an empty tank; the shortest stretch accepted; the width of clear water needed. |
+| scoopMinLength | `float` | `12f` |  |  |  |
+| scoopClearWidth | `float` | `3f` |  |  |  |
+| scoopIconPath | `string` | `"VSF/Roles/UI/Scoop"` |  |  |  |
+| scoopSound | `SoundDef` |  |  |  | Played where the hull first touches the water on a scoop. |
+| watchMinRadius | `float` | `20f` |  |  | 06z: the fire watch (FireWatch.cs; offered with scoopAgent): the circle's radius limits and default, and the button's icon. |
+| watchMaxRadius | `float` | `60f` |  |  |  |
+| watchDefaultRadius | `float` | `35f` |  |  |  |
+| watchIconPath | `string` | `"VSF/Roles/UI/FireWatch"` |  |  |  |
 
 #### `VTOLSupplemental.Roles.HerculesEitherOrExtension`
 
@@ -2229,6 +2320,9 @@ In the published mods: C-130 & C-295 (own copy).
 | upgradeKey | `string` | `"Hercules_CargoConfiguration"` | `C295_CargoConfiguration` | `C295_CargoConfiguration`: C295_Transport | The upgrade that makes room for a vehicle (the Cargo Configuration only). |
 | maxWidth | `int` | `2` | `2` | `2`: C295_Transport | Largest vehicle footprint (narrow side x long side). |
 | maxLength | `int` | `6` | `4` | `4`: C295_Transport |  |
+| maxVehicles | `int` | `1` |  |  | 07a: vehicles the hold takes, one behind the other (each within maxWidth x maxLength). |
+| vehicleGap | `float` | `0.4f` |  |  | 07a: gap between two vehicles in the hold (cells). |
+| alwaysFitted | `bool` |  |  |  | 07a: the hold is always there (no cabin upgrade needed; upgradeKey is not read). |
 | rampAft | `float` | `9f` |  |  | The foot of the lowered ramp: cells behind the aircraft's centre at referenceDrawSize. |
 | referenceDrawSize | `float` | `24.13f` |  |  |  |
 | atRamp | `float` | `2.5f` |  |  | A driving vehicle is aboard once its nearest cell is this close to the foot of the ramp (cells). |
@@ -2470,6 +2564,23 @@ In the published mods: A-10 & Su-25 (own copy), Harrier (own copy), Prowler (own
 
 ### Upgrade tree
 
+#### `VTOLSupplemental.Upgrades.CompProperties_AircraftShield`
+
+Kind: comp. File: `Source/VTOLSupplemental/Upgrades/AircraftShield.cs`.
+
+In the published mods: C-130 & C-295, Type 6 Shuttlecraft (own copy).
+
+| Field | Type | Default | Published values | Examples | Notes |
+|---|---|---|---|---|---|
+| artRadius | `float` | `-1f` | `2.85` | `2.85`: Type6_Shuttle | Circle: tiles from the sprite's centre to its farthest visible pixel at normal size. |
+| artHalfWidth | `float` | `-1f` | `4.66` to `11.75` | `4.66`: PC12_Transport; `7.5`: C295_Transport; `11.75`: Hercules_Transport | Oval (with artHalfLength): tiles from the sprite's centre to its farthest visible pixel across the craft. |
+| artHalfLength | `float` | `-1f` | `4.19` to `9.1` | `4.19`: PC12_Transport; `7.25`: C295_Transport; `9.1`: Hercules_Transport | Oval (with artHalfWidth): tiles from the sprite's centre to its farthest visible pixel along the craft. |
+| radiusMargin | `float` | `1f` | `1` | `1`: C295_Transport, Hercules_Transport +2 | Tiles the bubble clears the art by. |
+| crewRoleKeys | `List<string>` |  | 2 items | `[Pilot, CoPilot]`: C295_Transport, Hercules_Transport +1; `[Pilot, Copilot]`: Type6_Shuttle | Seats that keep the shield running (role keys); none: every role that handles movement or turrets. |
+| upgradeNode | `string` |  | `C295_Shield`, `Hercules_Shield`, `PC12_Shield` | `C295_Shield`: C295_Transport; `Hercules_Shield`: Hercules_Transport; `PC12_Shield`: PC12_Transport | Upgrade node key: the shield exists only while it is fitted. Empty: always fitted. |
+| shieldUpgrades | `List<AircraftShieldUpgrade>` |  |  |  | Upgrade nodes that change the shield while fitted (06w); later entries win. |
+| Oval | `bool` | `> artHalfWidth > 0f && artHalfLength > 0f` |  |  |  |
+
 #### `VTOLSupplemental.Upgrades.ResearchNeededLineExtension`
 
 Kind: def extension. File: `Source/VTOLSupplemental/Upgrades/ResearchNeededLine.cs`.
@@ -2514,7 +2625,7 @@ These go in `thingClass`, `driverClass`, `giverClass`, `placeWorkers` or a turre
   - Transport: `WorkGiver_LoadFlares`
   - Roles: `WorkGiver_ServiceSprayTank`, `WorkGiver_LoadFlareRack`
   - ElectronicWarfare: `WorkGiver_ProwlerMissileParts`, `WorkGiver_ProwlerLoadEWPods`
-- **Framework defs** (use these names; an aircraft mod needs no copies): jobs and work givers `VSF_LoadSprayTank`, `VSF_DrainSprayTank`, `VSF_ServiceSprayTank`, `VSF_LoadFlareRack`, `VSF_LoadMissileParts`, `VSF_LoadEWPods`; hediffs `VSF_Jammed` and `VSF_EjectionShock`; thought `VSF_PrisonersVanished`; ejection parachutes `VSF_EjectionChute` and `VSF_SpentParachute`; research tab `VSF_AircraftIndustries`. Under Combat Extended, the shared bomb items `VSFW_Bomb500lb` (Mk. 82) and `VSFW_FAB250Bomb` (FAB-250).
+- **Framework defs** (use these names; an aircraft mod needs no copies): jobs and work givers `VSF_LoadSprayTank`, `VSF_DrainSprayTank`, `VSF_ServiceSprayTank`, `VSF_LoadFlareRack`, `VSF_LoadMissileParts`, `VSF_LoadEWPods`; hediffs `VSF_Jammed` and `VSF_EjectionShock`; thought `VSF_PrisonersVanished`; ejection parachutes `VSF_EjectionChute` and `VSF_SpentParachute`; research tab `VSF_AircraftIndustries` and the shield project `VSF_AircraftShields`; landing light glowers `VSF_LandingLightGlow` and `VSF_LandingLightGlowSmall`; scooped water `VSF_ScoopedWater` and its mist fleck `VSFR_WaterCurtain`; the scouted-area world object `VSF_ScoutedArea` (class `VTOLSupplemental.FixedWing.ScoutedArea`). Under Combat Extended, the shared bomb items `VSFW_Bomb500lb` (Mk. 82) and `VSFW_FAB250Bomb` (FAB-250).
 - **Place workers:** `PlaceWorker_FwaAirfieldBeacon`, `PlaceWorker_FwaPadSpacing` and `PlaceWorker_FwaTakeoffSpacing` (FixedWing), and `PlaceWorker_CargoNet` (Transport).
 - **Shared airfield buildings:** `AircraftParkingSpot`, take-off points (5x3, 7x3, 9x3) and runway beacons. Their def names are identical across the jet mods, so all the copies load as one.
 
